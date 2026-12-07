@@ -14,6 +14,7 @@ scripts that call `pnpm` themselves, e.g. `test:e2e`, then fail: run their parts
 | `pnpm dev:visualisation` (`configurator`, `simulator`) | Vite dev server of one app, proxies `/ws` to the gateway |
 | `pnpm build` | Builds the three apps' `dist` (shared settings `scripts/web-app-build.mjs`) |
 | `pnpm build:bridge` | Builds the .NET ADS bridge (`apps/ads-bridge`, .NET 9 SDK) |
+| `pnpm --filter @rpp/logix generate` | Writes the Logix L5X from the PLCopen export (`.claude/rules/logix.md`) |
 | `pnpm start -- --driver ads --ams-net-id <id>` | Serves the built apps and the WebSocket on one port |
 | `pnpm package` | Local Windows package `dist/rpp-visualisation-<version>-win-x64.zip`, for trying out only |
 

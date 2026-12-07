@@ -22,7 +22,7 @@ Logix has no methods, inheritance, pointers, enums or instance paths, so:
 
 The UDTs are generated from a PLCopen XML export of `Syn_Visu`, so TwinCAT stays the one truth for the structures.
 The AOI logic cannot be translated automatically and is written by hand as Logix ST in `logix/`, outside `plc/`, whose
-files only the TwinCAT tools change. A Node generator in `scripts/` assembles UDTs and AOIs into the L5X.
+files only the TwinCAT tools change. A Node generator in `logix/` assembles UDTs and AOIs into the L5X.
 
 ## Considered Options
 

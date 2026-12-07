@@ -27,7 +27,8 @@ before and after. For several steps, state a short plan with a check per step.
 
 - **English** for everything in the repo: code, identifiers, comments, docs, ADRs, glossary, issues, PRs and commit
   messages, also when the conversation is in German.
-- **PLC code** (`plc/`) is read and changed only through the TwinCAT MCP tools, never with file tools or scripts.
+- **PLC code** (`plc/`) is read and changed only through the TwinCAT MCP tools, never with file tools or scripts;
+  only the Logix generator writes its L5X into `plc/library/`.
 - **Tests live at the seams.** Each area's rules name its seams; test through them, not past them.
 - **One truth per contract.** The PLC libraries, their TypeScript side and their contract docs change together
   (`docs/plc-contract.md`, `docs/config-contract.md`); a contract change bumps the protocol version on both sides.
@@ -36,7 +37,7 @@ before and after. For several steps, state a short plan with a check per step.
 ## Where to look
 
 The area rules in `.claude/rules/` load by themselves when you work on their paths: protocol, gateway, parameter sets
-and recipes, machine-view (scene; panels and live sources), visualisation, configurator, Simulator, PLC, tests.
+and recipes, machine-view (scene; panels and live sources), visualisation, configurator, Simulator, PLC, Logix, tests.
 
 Read when the task needs it:
 

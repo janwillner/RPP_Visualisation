@@ -1,0 +1,3978 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="Beckhoff Automation GmbH" productName="TwinCAT PLC Control" productVersion="3.5.21.61" creationDateTime="2026-12-07T17:16:36.1449962" />
+  <contentHeader name="Syn_Visu_Demo" modificationDateTime="2026-12-07T17:16:36.1469943">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes>
+      <dataType name="E_VisuBodyRole">
+        <baseType>
+          <enum>
+            <values>
+              <value name="STRUCTURE" value="0" />
+              <value name="SENSOR" value="1" />
+              <value name="BEAM" value="2" />
+              <value name="FIELD_OF_VIEW" value="3" />
+            </values>
+            <baseType>
+              <UINT />
+            </baseType>
+          </enum>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+            <EnumValueDocumentation>
+              <EnumValue>
+                <Name>STRUCTURE</Name>
+                <Documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> machine part: lit, with shadow</xhtml>
+                </Documentation>
+              </EnumValue>
+              <EnumValue>
+                <Name>SENSOR</Name>
+                <Documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> sensing part, e.g. a lens or a light barrier head: lit, in its own colour</xhtml>
+                </Documentation>
+              </EnumValue>
+              <EnumValue>
+                <Name>BEAM</Name>
+                <Documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> overlay on the zones layer, lights up while active</xhtml>
+                </Documentation>
+              </EnumValue>
+              <EnumValue>
+                <Name>FIELD_OF_VIEW</Name>
+                <Documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> overlay on the zones layer, lights up while active</xhtml>
+                </Documentation>
+              </EnumValue>
+            </EnumValueDocumentation>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+            <Attributes>
+              <Attribute Name="qualified_only" Value="" />
+              <Attribute Name="strict" Value="" />
+            </Attributes>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE E_VisuBodyRole :
+(
+	(* Values are part of the gateway contract: append, never renumber. What a body stands for sets its look. *)
+	STRUCTURE := 0,		// machine part: lit, with shadow
+	SENSOR := 1,		// sensing part, e.g. a lens or a light barrier head: lit, in its own colour
+	BEAM := 2,			// overlay on the zones layer, lights up while active
+	FIELD_OF_VIEW := 3	// overlay on the zones layer, lights up while active
+) UINT;
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>098f8cfe-181b-495b-8461-8c1761723639</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="E_VisuBodyShape">
+        <baseType>
+          <enum>
+            <values>
+              <value name="BOX" value="0" />
+              <value name="CYLINDER" value="1" />
+              <value name="FRUSTUM" value="2" />
+            </values>
+            <baseType>
+              <UINT />
+            </baseType>
+          </enum>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+            <EnumValueDocumentation>
+              <EnumValue>
+                <Name>BOX</Name>
+                <Documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> box: fLength x fWidth x fHeight</xhtml>
+                </Documentation>
+              </EnumValue>
+              <EnumValue>
+                <Name>CYLINDER</Name>
+                <Documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> cylinder: fLength and fWidth are its two diameters</xhtml>
+                </Documentation>
+              </EnumValue>
+              <EnumValue>
+                <Name>FRUSTUM</Name>
+                <Documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> rectangular pyramid stump: bottom fLength x fWidth, top fTopLength x fTopWidth</xhtml>
+                </Documentation>
+              </EnumValue>
+            </EnumValueDocumentation>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+            <Attributes>
+              <Attribute Name="qualified_only" Value="" />
+              <Attribute Name="strict" Value="" />
+            </Attributes>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE E_VisuBodyShape :
+(
+	(* Values are part of the gateway contract: append, never renumber. *)
+	BOX := 0,			// box: fLength x fWidth x fHeight
+	CYLINDER := 1,		// cylinder: fLength and fWidth are its two diameters
+	FRUSTUM := 2		// rectangular pyramid stump: bottom fLength x fWidth, top fTopLength x fTopWidth
+) UINT;
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>cef3152e-33d9-4752-a82d-81dbb85c25fd</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="E_VisuCartesianAxes">
+        <baseType>
+          <enum>
+            <values>
+              <value name="XYZ" value="0" />
+              <value name="XZ" value="1" />
+              <value name="XY" value="2" />
+            </values>
+            <baseType>
+              <UINT />
+            </baseType>
+          </enum>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+            <EnumValueDocumentation>
+              <EnumValue>
+                <Name>XYZ</Name>
+                <Documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> rails along local Y, bridge (Y), carriage (X) and column (Z)</xhtml>
+                </Documentation>
+              </EnumValue>
+              <EnumValue>
+                <Name>XZ</Name>
+                <Documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> no Y axis: a fixed beam along local X at fRailHeight, carriage (X) and column (Z); Y is always 0</xhtml>
+                </Documentation>
+              </EnumValue>
+              <EnumValue>
+                <Name>XY</Name>
+                <Documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> no Z axis: rails, bridge (Y) and carriage (X); the column has a fixed length, the flange stays at fZMin</xhtml>
+                </Documentation>
+              </EnumValue>
+            </EnumValueDocumentation>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+            <Attributes>
+              <Attribute Name="qualified_only" Value="" />
+              <Attribute Name="strict" Value="" />
+            </Attributes>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE E_VisuCartesianAxes :
+(
+	(* Values are part of the gateway contract: append, never renumber. Which axes a Cartesian robot has. *)
+	XYZ := 0,	// rails along local Y, bridge (Y), carriage (X) and column (Z)
+	XZ := 1,	// no Y axis: a fixed beam along local X at fRailHeight, carriage (X) and column (Z); Y is always 0
+	XY := 2		// no Z axis: rails, bridge (Y) and carriage (X); the column has a fixed length, the flange stays at fZMin
+) UINT;
+END_TYPE
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>0eaa9017-b9fd-4527-b199-c75a0e309528</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="E_VisuComponentType">
+        <baseType>
+          <enum>
+            <values>
+              <value name="NONE" value="0" />
+              <value name="CONVEYOR" value="1" />
+              <value name="DELTA" value="2" />
+              <value name="XTS_GANTRY" value="3" />
+              <value name="XTS_LOOP" value="4" />
+              <value name="CARTESIAN" value="5" />
+              <value name="VISION" value="6" />
+              <value name="SENSOR" value="7" />
+              <value name="STATION" value="8" />
+            </values>
+            <baseType>
+              <UINT />
+            </baseType>
+          </enum>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+            <EnumValueDocumentation>
+              <EnumValue>
+                <Name>NONE</Name>
+                <Documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Values are part of the gateway contract: append, never renumber. </xhtml>
+                </Documentation>
+              </EnumValue>
+            </EnumValueDocumentation>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+            <Attributes>
+              <Attribute Name="qualified_only" Value="" />
+              <Attribute Name="strict" Value="" />
+            </Attributes>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE E_VisuComponentType :
+(
+	(* Values are part of the gateway contract: append, never renumber. *)
+	NONE := 0,
+	CONVEYOR := 1,
+	DELTA := 2,
+	XTS_GANTRY := 3,
+	XTS_LOOP := 4,
+	CARTESIAN := 5,
+	VISION := 6,
+	SENSOR := 7,
+	STATION := 8
+) UINT;
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>5fe424ae-47e7-4347-ba43-b69ed2ed1896</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="E_VisuMessageSeverity">
+        <baseType>
+          <enum>
+            <values>
+              <value name="ERROR" value="0" />
+              <value name="WARNING" value="1" />
+              <value name="INFO" value="2" />
+            </values>
+            <baseType>
+              <UINT />
+            </baseType>
+          </enum>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+            <EnumValueDocumentation>
+              <EnumValue>
+                <Name>ERROR</Name>
+                <Documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Values are part of the gateway contract: append, never renumber. </xhtml>
+                </Documentation>
+              </EnumValue>
+            </EnumValueDocumentation>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+            <Attributes>
+              <Attribute Name="qualified_only" Value="" />
+              <Attribute Name="strict" Value="" />
+            </Attributes>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">(* How serious a machine message is (contract, protocol 22): ST_VisuMachineMessage.eSeverity. *)
+{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE E_VisuMessageSeverity :
+(
+	(* Values are part of the gateway contract: append, never renumber. *)
+	ERROR := 0,
+	WARNING := 1,
+	INFO := 2
+) UINT;
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>52572bf1-d1c0-41f6-89c1-9f31aad0fe46</ObjectId>
+          </data>
+        </addData>
+        <documentation>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml"> How serious a machine message is (contract, protocol 22): ST_VisuMachineMessage.eSeverity. </xhtml>
+        </documentation>
+      </dataType>
+      <dataType name="E_VisuModuleKind">
+        <baseType>
+          <enum>
+            <values>
+              <value name="STRAIGHT" value="0" />
+              <value name="CURVE_LEFT" value="1" />
+              <value name="CURVE_RIGHT" value="2" />
+            </values>
+            <baseType>
+              <UINT />
+            </baseType>
+          </enum>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+            <EnumValueDocumentation>
+              <EnumValue>
+                <Name>STRAIGHT</Name>
+                <Documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> straight motor module</xhtml>
+                </Documentation>
+              </EnumValue>
+              <EnumValue>
+                <Name>CURVE_LEFT</Name>
+                <Documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> curve module: turns the track by a quarter circle (90 deg) to the left</xhtml>
+                </Documentation>
+              </EnumValue>
+              <EnumValue>
+                <Name>CURVE_RIGHT</Name>
+                <Documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> curve module: turns the track by a quarter circle (90 deg) to the right</xhtml>
+                </Documentation>
+              </EnumValue>
+            </EnumValueDocumentation>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+            <Attributes>
+              <Attribute Name="qualified_only" Value="" />
+              <Attribute Name="strict" Value="" />
+            </Attributes>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE E_VisuModuleKind :
+(
+	(* Values are part of the gateway contract: append, never renumber. What an XTS track module is. *)
+	STRAIGHT := 0,		// straight motor module
+	CURVE_LEFT := 1,	// curve module: turns the track by a quarter circle (90 deg) to the left
+	CURVE_RIGHT := 2	// curve module: turns the track by a quarter circle (90 deg) to the right
+) UINT;
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>29e1d178-9a17-4c00-846a-0b28501ed928</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="E_VisuProductShape">
+        <baseType>
+          <enum>
+            <values>
+              <value name="BOX" value="0" />
+              <value name="CYLINDER" value="1" />
+              <value name="ROUNDED_BOX" value="2" />
+            </values>
+            <baseType>
+              <UINT />
+            </baseType>
+          </enum>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+            <EnumValueDocumentation>
+              <EnumValue>
+                <Name>BOX</Name>
+                <Documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> box: fLength x fWidth x fHeight</xhtml>
+                </Documentation>
+              </EnumValue>
+              <EnumValue>
+                <Name>CYLINDER</Name>
+                <Documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> cylinder: fLength and fWidth are its diameters along and across the conveying direction</xhtml>
+                </Documentation>
+              </EnumValue>
+              <EnumValue>
+                <Name>ROUNDED_BOX</Name>
+                <Documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> box with rounded vertical edges of fCornerRadius (pouches, flow packs)</xhtml>
+                </Documentation>
+              </EnumValue>
+            </EnumValueDocumentation>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+            <Attributes>
+              <Attribute Name="qualified_only" Value="" />
+              <Attribute Name="strict" Value="" />
+            </Attributes>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE E_VisuProductShape :
+(
+	(* Values are part of the gateway contract: append, never renumber. *)
+	BOX := 0,			// box: fLength x fWidth x fHeight
+	CYLINDER := 1,		// cylinder: fLength and fWidth are its diameters along and across the conveying direction
+	ROUNDED_BOX := 2	// box with rounded vertical edges of fCornerRadius (pouches, flow packs)
+) UINT;
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>0e3ca791-a523-4aa0-961b-9b87f86249eb</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="E_VisuProductState">
+        <baseType>
+          <enum>
+            <values>
+              <value name="DETECTED" value="0" />
+              <value name="ASSIGNED" value="1" />
+              <value name="PICKED" value="2" />
+              <value name="REJECTED" value="3" />
+              <value name="PLACED" value="4" />
+            </values>
+            <baseType>
+              <UINT />
+            </baseType>
+          </enum>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+            <EnumValueDocumentation>
+              <EnumValue>
+                <Name>DETECTED</Name>
+                <Documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Values are part of the gateway contract: append, never renumber. </xhtml>
+                </Documentation>
+              </EnumValue>
+            </EnumValueDocumentation>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+            <Attributes>
+              <Attribute Name="qualified_only" Value="" />
+              <Attribute Name="strict" Value="" />
+            </Attributes>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE E_VisuProductState :
+(
+	(* Values are part of the gateway contract: append, never renumber. *)
+	DETECTED := 0,
+	ASSIGNED := 1,
+	PICKED := 2,
+	REJECTED := 3,
+	PLACED := 4
+) UINT;
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>64577c8c-34a1-4bb1-a1c1-0d44c8d01688</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="E_VisuRunState">
+        <baseType>
+          <enum>
+            <values>
+              <value name="STOPPED" value="0" />
+              <value name="STARTING" value="1" />
+              <value name="RUNNING" value="2" />
+              <value name="STOPPING" value="3" />
+              <value name="FAULT" value="4" />
+            </values>
+            <baseType>
+              <UINT />
+            </baseType>
+          </enum>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/enumvaluedocumentation" handleUnknown="implementation">
+            <EnumValueDocumentation>
+              <EnumValue>
+                <Name>STOPPED</Name>
+                <Documentation>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml"> Values are part of the gateway contract: append, never renumber. </xhtml>
+                </Documentation>
+              </EnumValue>
+            </EnumValueDocumentation>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+            <Attributes>
+              <Attribute Name="qualified_only" Value="" />
+              <Attribute Name="strict" Value="" />
+            </Attributes>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">(* What the application reports its machine is doing (contract, protocol 22): ST_VisuMachine.eRunState. *)
+{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE E_VisuRunState :
+(
+	(* Values are part of the gateway contract: append, never renumber. *)
+	STOPPED := 0,
+	STARTING := 1,
+	RUNNING := 2,
+	STOPPING := 3,
+	FAULT := 4
+) UINT;
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>75cd1946-4b16-47ad-9b0d-d8abfef727b0</ObjectId>
+          </data>
+        </addData>
+        <documentation>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml"> What the application reports its machine is doing (contract, protocol 22): ST_VisuMachine.eRunState. </xhtml>
+        </documentation>
+      </dataType>
+      <dataType name="ST_VisuBody">
+        <baseType>
+          <struct>
+            <variable name="eShape">
+              <type>
+                <derived name="E_VisuBodyShape" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> One solid a component is drawn from, so the visualisation needs no code of its own for it. It stands on
+	   its bottom face and extends along its local +Z. </xhtml>
+              </documentation>
+            </variable>
+            <variable name="eRole">
+              <type>
+                <derived name="E_VisuBodyRole" />
+              </type>
+            </variable>
+            <variable name="stPose">
+              <type>
+                <derived name="ST_VisuPose" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> bottom centre in the component's frame (from its stPose), not MCS</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fLength">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm along the body's local X</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fWidth">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm along the body's local Y</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fHeight">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm along the body's local Z</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fTopLength">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm, top face of a FRUSTUM</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fTopWidth">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm, top face of a FRUSTUM</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuBody :
+STRUCT
+	(* One solid a component is drawn from, so the visualisation needs no code of its own for it. It stands on
+	   its bottom face and extends along its local +Z. *)
+	eShape : E_VisuBodyShape;
+	eRole : E_VisuBodyRole;
+	stPose : ST_VisuPose; // bottom centre in the component's frame (from its stPose), not MCS
+	fLength : LREAL; // mm along the body's local X
+	fWidth : LREAL; // mm along the body's local Y
+	fHeight : LREAL; // mm along the body's local Z
+	fTopLength : LREAL; // mm, top face of a FRUSTUM
+	fTopWidth : LREAL; // mm, top face of a FRUSTUM
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>77269e81-d403-4086-bf58-a193b7f0e425</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuBodyState">
+        <baseType>
+          <struct>
+            <variable name="bActive">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> a BEAM or FIELD_OF_VIEW lights up, e.g. an interrupted light barrier</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuBodyState :
+STRUCT
+	bActive : BOOL; // a BEAM or FIELD_OF_VIEW lights up, e.g. an interrupted light barrier
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>df8561b5-f5e4-4f07-bdec-3ac5c023b39d</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuCartesian">
+        <baseType>
+          <struct>
+            <variable name="stConfig">
+              <type>
+                <derived name="ST_VisuCartesianConfig" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> read at discovery and after nConfigVersion changes</xhtml>
+              </documentation>
+            </variable>
+            <variable name="stState">
+              <type>
+                <derived name="ST_VisuCartesianState" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> read every gateway cycle</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuCartesian :
+STRUCT
+	(* One visualised Cartesian robot. Register the instance's symbol path in the manifest with
+	   eType := E_VisuComponentType.CARTESIAN. *)
+	stConfig : ST_VisuCartesianConfig; // read at discovery and after nConfigVersion changes
+	stState : ST_VisuCartesianState; // read every gateway cycle
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>e64da32a-f121-486e-b094-8e65ebae2406</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuCartesianConfig">
+        <baseType>
+          <struct>
+            <variable name="stPose">
+              <type>
+                <derived name="ST_VisuPose" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> MCS</xhtml>
+              </documentation>
+            </variable>
+            <variable name="eAxes">
+              <type>
+                <derived name="E_VisuCartesianAxes" />
+              </type>
+              <initialValue>
+                <simpleValue value="E_VisuCartesianAxes.XYZ" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> which axes the robot has (set by m_SetKinematics)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fXMin">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm, X stroke</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fXMax">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fYMin">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm, Y stroke</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fYMax">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fZMin">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm, Z stroke</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fZMax">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fRailHeight">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm, top of the rails above the local origin; the bridge sits on them</xhtml>
+              </documentation>
+            </variable>
+            <variable name="stLimitArea">
+              <type>
+                <derived name="ST_VisuLimitArea" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> optional box in the robot frame that further restricts the working area</xhtml>
+              </documentation>
+            </variable>
+            <variable name="stTcpLimitArea">
+              <type>
+                <derived name="ST_VisuLimitArea" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> optional box around the gripper flange, along the robot frame's axes</xhtml>
+              </documentation>
+            </variable>
+            <variable name="nZoneCount">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <variable name="aZones">
+              <type>
+                <array>
+                  <dimension lower="0" upper="(VISU_GlobalConst_Param.VISU_un_MAX_ZONES - 1)" />
+                  <baseType>
+                    <derived name="ST_VisuZone" />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> pick and place zones</xhtml>
+              </documentation>
+            </variable>
+            <variable name="nFingerCount">
+              <type>
+                <UINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> 0 = no gripper definition</xhtml>
+              </documentation>
+            </variable>
+            <variable name="aFingers">
+              <type>
+                <array>
+                  <dimension lower="0" upper="(VISU_GlobalConst_Param.VISU_un_MAX_FINGERS - 1)" />
+                  <baseType>
+                    <derived name="ST_VisuFinger" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="stOriginShift">
+              <type>
+                <derived name="ST_VisuPosition" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm in the local frame from stPose: origin of the robot's coordinate system as shown (origin triad, local
+	   measuring coordinates). The geometry and axis values stay relative to stPose. </xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuCartesianConfig :
+STRUCT
+	(* Cartesian robot: two fixed rails along local +Y, a bridge travelling in Y, a carriage on it travelling in X
+	   and a vertical column (Z) ending at the gripper flange. Local frame: origin at axis X = Y = 0, Z up; the
+	   flange is at (X, Y, Z). Without a Y axis (eAxes XZ) a fixed beam along X at fRailHeight replaces rails and
+	   bridge and Y is 0; without a Z axis (XY) the column has a fixed length and the flange stays at fZMin. *)
+	stPose : ST_VisuPose; // MCS
+	eAxes : E_VisuCartesianAxes := E_VisuCartesianAxes.XYZ; // which axes the robot has (set by m_SetKinematics)
+	fXMin : LREAL; // mm, X stroke
+	fXMax : LREAL; // mm
+	fYMin : LREAL; // mm, Y stroke
+	fYMax : LREAL; // mm
+	fZMin : LREAL; // mm, Z stroke
+	fZMax : LREAL; // mm
+	fRailHeight : LREAL; // mm, top of the rails above the local origin; the bridge sits on them
+	stLimitArea : ST_VisuLimitArea; // optional box in the robot frame that further restricts the working area
+	stTcpLimitArea : ST_VisuLimitArea; // optional box around the gripper flange, along the robot frame's axes
+	nZoneCount : UINT;
+	aZones : ARRAY[0..VISU_GlobalConst_Param.VISU_un_MAX_ZONES - 1] OF ST_VisuZone; // pick and place zones
+	nFingerCount : UINT; // 0 = no gripper definition
+	aFingers : ARRAY[0..VISU_GlobalConst_Param.VISU_un_MAX_FINGERS - 1] OF ST_VisuFinger;
+	(* mm in the local frame from stPose: origin of the robot's coordinate system as shown (origin triad, local
+	   measuring coordinates). The geometry and axis values stay relative to stPose. *)
+	stOriginShift : ST_VisuPosition;
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>18b47416-e1a4-4b01-a968-98fa2be97861</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuCartesianState">
+        <baseType>
+          <struct>
+            <variable name="nTimestamp">
+              <type>
+                <ULINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> DC time of the writing cycle, ns since 2000-01-01 (set by _FB_VisuCartesian)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fX">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm, actual value: the gripper flange</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fY">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm, actual value</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fZ">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm, actual value</xhtml>
+              </documentation>
+            </variable>
+            <variable name="bGripperActive">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> used only when no fingers are configured</xhtml>
+              </documentation>
+            </variable>
+            <variable name="aFingerStates">
+              <type>
+                <array>
+                  <dimension lower="0" upper="(VISU_GlobalConst_Param.VISU_un_MAX_FINGERS - 1)" />
+                  <baseType>
+                    <derived name="ST_VisuFingerState" />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> one per configured finger</xhtml>
+              </documentation>
+            </variable>
+            <variable name="stFault">
+              <type>
+                <derived name="ST_VisuFault" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> fault of the robot (set by _FB_VisuCartesian.m_SetFault)</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuCartesianState :
+STRUCT
+	nTimestamp : ULINT; // DC time of the writing cycle, ns since 2000-01-01 (set by _FB_VisuCartesian)
+	fX : LREAL; // mm, actual value: the gripper flange
+	fY : LREAL; // mm, actual value
+	fZ : LREAL; // mm, actual value
+	bGripperActive : BOOL; // used only when no fingers are configured
+	aFingerStates : ARRAY[0..VISU_GlobalConst_Param.VISU_un_MAX_FINGERS - 1] OF ST_VisuFingerState; // one per configured finger
+	stFault : ST_VisuFault; // fault of the robot (set by _FB_VisuCartesian.m_SetFault)
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>3a3e1534-5861-4f26-8208-f4cbfa684132</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuConveyor">
+        <baseType>
+          <struct>
+            <variable name="stConfig">
+              <type>
+                <derived name="ST_VisuConveyorConfig" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> read at discovery and after nConfigVersion changes</xhtml>
+              </documentation>
+            </variable>
+            <variable name="stState">
+              <type>
+                <derived name="ST_VisuConveyorState" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> read every gateway cycle</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuConveyor :
+STRUCT
+	(* One visualised conveyor. Register the instance's symbol path in the manifest with
+	   eType := E_VisuComponentType.CONVEYOR. *)
+	stConfig : ST_VisuConveyorConfig; // read at discovery and after nConfigVersion changes
+	stState : ST_VisuConveyorState; // read every gateway cycle
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>bd80f3b2-1ef4-41be-952b-58279511f4f9</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuConveyorConfig">
+        <baseType>
+          <struct>
+            <variable name="stPose">
+              <type>
+                <derived name="ST_VisuPose" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> belt start on the belt surface; local +X = conveying direction</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fLength">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fWidth">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="nProductTypeCount">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <variable name="aProductTypes">
+              <type>
+                <array>
+                  <dimension lower="0" upper="(VISU_GlobalConst_Param.VISU_un_MAX_PRODUCT_TYPES - 1)" />
+                  <baseType>
+                    <derived name="ST_VisuProductType" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="bBody">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> TRUE = the belt is drawn as a body; FALSE = a conveyor without one (products, zones and axis only)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="stOriginShift">
+              <type>
+                <derived name="ST_VisuPosition" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm in the local frame from stPose: origin of the conveyor's coordinate system. Belt coordinates (zones'
+	   fStart, fEnd, fCcsOffset) count from this origin. 0 = the belt start. </xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuConveyorConfig :
+STRUCT
+	stPose : ST_VisuPose; // belt start on the belt surface; local +X = conveying direction
+	fLength : LREAL; // mm
+	fWidth : LREAL; // mm
+	nProductTypeCount : UINT;
+	aProductTypes : ARRAY[0..VISU_GlobalConst_Param.VISU_un_MAX_PRODUCT_TYPES - 1] OF ST_VisuProductType;
+	bBody : BOOL := TRUE; // TRUE = the belt is drawn as a body; FALSE = a conveyor without one (products, zones and axis only)
+	(* mm in the local frame from stPose: origin of the conveyor's coordinate system. Belt coordinates (zones'
+	   fStart, fEnd, fCcsOffset) count from this origin. 0 = the belt start. *)
+	stOriginShift : ST_VisuPosition;
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>22a951c6-fa54-4f7b-a3ef-19a9b8153bd3</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuConveyorState">
+        <baseType>
+          <struct>
+            <variable name="nTimestamp">
+              <type>
+                <ULINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> DC time of the writing cycle, ns since 2000-01-01 (set by _FB_VisuConveyor)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fBeltPosition">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> continuous belt surface position, mm, no modulo (see _FB_VisuConveyor.m_SetModuloBeltPosition)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="nProductCount">
+              <type>
+                <UINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> entries [0..nProductCount-1] are evaluated</xhtml>
+              </documentation>
+            </variable>
+            <variable name="aProducts">
+              <type>
+                <array>
+                  <dimension lower="0" upper="(VISU_GlobalConst_Param.VISU_un_MAX_PRODUCTS - 1)" />
+                  <baseType>
+                    <derived name="ST_VisuProduct" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="stFault">
+              <type>
+                <derived name="ST_VisuFault" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> fault of the conveyor (set by _FB_VisuConveyor.m_SetFault)</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuConveyorState :
+STRUCT
+	nTimestamp : ULINT; // DC time of the writing cycle, ns since 2000-01-01 (set by _FB_VisuConveyor)
+	fBeltPosition : LREAL; // continuous belt surface position, mm, no modulo (see _FB_VisuConveyor.m_SetModuloBeltPosition)
+	nProductCount : UINT; // entries [0..nProductCount-1] are evaluated
+	aProducts : ARRAY[0..VISU_GlobalConst_Param.VISU_un_MAX_PRODUCTS - 1] OF ST_VisuProduct;
+	stFault : ST_VisuFault; // fault of the conveyor (set by _FB_VisuConveyor.m_SetFault)
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>8bcd356f-4d63-47a7-a327-a94cf9a0ff2e</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuDelta">
+        <baseType>
+          <struct>
+            <variable name="stConfig">
+              <type>
+                <derived name="ST_VisuDeltaConfig" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> read at discovery and after nConfigVersion changes</xhtml>
+              </documentation>
+            </variable>
+            <variable name="stState">
+              <type>
+                <derived name="ST_VisuDeltaState" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> read every gateway cycle</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuDelta :
+STRUCT
+	(* One visualised Delta robot. Register the instance's symbol path in the manifest with
+	   eType := E_VisuComponentType.DELTA. *)
+	stConfig : ST_VisuDeltaConfig; // read at discovery and after nConfigVersion changes
+	stState : ST_VisuDeltaState; // read every gateway cycle
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>f1ffe7ae-62d8-4786-adbc-0f6bd9b2b7aa</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuDeltaConfig">
+        <baseType>
+          <struct>
+            <variable name="stPose">
+              <type>
+                <derived name="ST_VisuPose" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> base centre in the MCS</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fBaseRadius">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm, base centre to shoulder joint</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fEffectorRadius">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm, effector centre to lower-arm joint</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fUpperArmLength">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fLowerArmLength">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="stWorkingArea">
+              <type>
+                <derived name="ST_VisuWorkingArea" />
+              </type>
+            </variable>
+            <variable name="stLimitArea">
+              <type>
+                <derived name="ST_VisuLimitArea" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> optional box that further restricts the working area</xhtml>
+              </documentation>
+            </variable>
+            <variable name="stTcpLimitArea">
+              <type>
+                <derived name="ST_VisuLimitArea" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> optional box around the TCP, relative to it along the robot frame's axes</xhtml>
+              </documentation>
+            </variable>
+            <variable name="nZoneCount">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <variable name="aZones">
+              <type>
+                <array>
+                  <dimension lower="0" upper="(VISU_GlobalConst_Param.VISU_un_MAX_ZONES - 1)" />
+                  <baseType>
+                    <derived name="ST_VisuZone" />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> pick and place zones</xhtml>
+              </documentation>
+            </variable>
+            <variable name="nFingerCount">
+              <type>
+                <UINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> 0 = no gripper definition</xhtml>
+              </documentation>
+            </variable>
+            <variable name="aFingers">
+              <type>
+                <array>
+                  <dimension lower="0" upper="(VISU_GlobalConst_Param.VISU_un_MAX_FINGERS - 1)" />
+                  <baseType>
+                    <derived name="ST_VisuFinger" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="stOriginShift">
+              <type>
+                <derived name="ST_VisuPosition" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm in the local frame from stPose: origin of the robot's coordinate system as shown (origin triad, local
+	   measuring coordinates). The geometry, working area and limit area stay relative to stPose. </xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuDeltaConfig :
+STRUCT
+	(* Geometry the visualisation uses to derive the arm posture from the TCP.
+	   Arm 1 lies along the base's local +X; arms 2 and 3 follow counter-clockwise
+	   (seen from above) at 120 deg each. *)
+	stPose : ST_VisuPose; // base centre in the MCS
+	fBaseRadius : LREAL; // mm, base centre to shoulder joint
+	fEffectorRadius : LREAL; // mm, effector centre to lower-arm joint
+	fUpperArmLength : LREAL; // mm
+	fLowerArmLength : LREAL; // mm
+	stWorkingArea : ST_VisuWorkingArea;
+	stLimitArea : ST_VisuLimitArea; // optional box that further restricts the working area
+	stTcpLimitArea : ST_VisuLimitArea; // optional box around the TCP, relative to it along the robot frame's axes
+	nZoneCount : UINT;
+	aZones : ARRAY[0..VISU_GlobalConst_Param.VISU_un_MAX_ZONES - 1] OF ST_VisuZone; // pick and place zones
+	nFingerCount : UINT; // 0 = no gripper definition
+	aFingers : ARRAY[0..VISU_GlobalConst_Param.VISU_un_MAX_FINGERS - 1] OF ST_VisuFinger;
+	(* mm in the local frame from stPose: origin of the robot's coordinate system as shown (origin triad, local
+	   measuring coordinates). The geometry, working area and limit area stay relative to stPose. *)
+	stOriginShift : ST_VisuPosition;
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>8de7830b-8fd5-4591-9561-69e8da135fb8</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuDeltaState">
+        <baseType>
+          <struct>
+            <variable name="nTimestamp">
+              <type>
+                <ULINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> DC time of the writing cycle, ns since 2000-01-01 (set by _FB_VisuDelta.m_SetTcp)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="stActualTcp">
+              <type>
+                <derived name="ST_VisuPosition" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> MCS, effector centre (the gripper flange); the visualisation derives the arms from it</xhtml>
+              </documentation>
+            </variable>
+            <variable name="stSetpointTcp">
+              <type>
+                <derived name="ST_VisuPosition" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> MCS</xhtml>
+              </documentation>
+            </variable>
+            <variable name="aFingerStates">
+              <type>
+                <array>
+                  <dimension lower="0" upper="(VISU_GlobalConst_Param.VISU_un_MAX_FINGERS - 1)" />
+                  <baseType>
+                    <derived name="ST_VisuFingerState" />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> one per configured finger</xhtml>
+              </documentation>
+            </variable>
+            <variable name="stFault">
+              <type>
+                <derived name="ST_VisuFault" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> fault of the robot (set by _FB_VisuDelta.m_SetFault)</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuDeltaState :
+STRUCT
+	nTimestamp : ULINT; // DC time of the writing cycle, ns since 2000-01-01 (set by _FB_VisuDelta.m_SetTcp)
+	stActualTcp : ST_VisuPosition; // MCS, effector centre (the gripper flange); the visualisation derives the arms from it
+	stSetpointTcp : ST_VisuPosition; // MCS
+	aFingerStates : ARRAY[0..VISU_GlobalConst_Param.VISU_un_MAX_FINGERS - 1] OF ST_VisuFingerState; // one per configured finger
+	stFault : ST_VisuFault; // fault of the robot (set by _FB_VisuDelta.m_SetFault)
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>b9749b2c-cc76-421c-8b8d-a8b13fe1247b</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuDetector">
+        <baseType>
+          <struct>
+            <variable name="stConfig">
+              <type>
+                <derived name="ST_VisuDetectorConfig" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> read at discovery and after nConfigVersion changes</xhtml>
+              </documentation>
+            </variable>
+            <variable name="stState">
+              <type>
+                <derived name="ST_VisuDetectorState" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> read every gateway cycle</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuDetector :
+STRUCT
+	(* One visualised vision system or product sensor. Register the instance's symbol path in the manifest with
+	   eType := E_VisuComponentType.VISION or SENSOR; both share this structure. *)
+	stConfig : ST_VisuDetectorConfig; // read at discovery and after nConfigVersion changes
+	stState : ST_VisuDetectorState; // read every gateway cycle
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>c9b53f24-1087-4a2e-a3f8-e3fb6b96d78b</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuDetectorConfig">
+        <baseType>
+          <struct>
+            <variable name="stPose">
+              <type>
+                <derived name="ST_VisuPose" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> MCS; a vision system's lens looking along local -Z, a sensor's head</xhtml>
+              </documentation>
+            </variable>
+            <variable name="nZoneCount">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <variable name="aZones">
+              <type>
+                <array>
+                  <dimension lower="0" upper="(VISU_GlobalConst_Param.VISU_un_MAX_ZONES - 1)" />
+                  <baseType>
+                    <derived name="ST_VisuZone" />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> where it detects</xhtml>
+              </documentation>
+            </variable>
+            <variable name="nBodyCount">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <variable name="aBodies">
+              <type>
+                <array>
+                  <dimension lower="0" upper="(VISU_GlobalConst_Param.VISU_un_MAX_BODIES - 1)" />
+                  <baseType>
+                    <derived name="ST_VisuBody" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="stOriginShift">
+              <type>
+                <derived name="ST_VisuPosition" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm in the local frame from stPose: origin of the detector's coordinate system as shown (origin triad, local
+	   measuring coordinates). The bodies stay relative to stPose. </xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuDetectorConfig :
+STRUCT
+	(* A detector (vision system, product sensor): its zones on the conveyors and the bodies it is drawn from. *)
+	stPose : ST_VisuPose; // MCS; a vision system's lens looking along local -Z, a sensor's head
+	nZoneCount : UINT;
+	aZones : ARRAY[0..VISU_GlobalConst_Param.VISU_un_MAX_ZONES - 1] OF ST_VisuZone; // where it detects
+	nBodyCount : UINT;
+	aBodies : ARRAY[0..VISU_GlobalConst_Param.VISU_un_MAX_BODIES - 1] OF ST_VisuBody;
+	(* mm in the local frame from stPose: origin of the detector's coordinate system as shown (origin triad, local
+	   measuring coordinates). The bodies stay relative to stPose. *)
+	stOriginShift : ST_VisuPosition;
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>5516b7a9-7aca-46bc-8552-e9b0d3a35e2f</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuDetectorState">
+        <baseType>
+          <struct>
+            <variable name="nTimestamp">
+              <type>
+                <ULINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> DC time of the writing cycle, ns since 2000-01-01 (set by _FB_VisuDetector)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="aBodyStates">
+              <type>
+                <array>
+                  <dimension lower="0" upper="(VISU_GlobalConst_Param.VISU_un_MAX_BODIES - 1)" />
+                  <baseType>
+                    <derived name="ST_VisuBodyState" />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> one per configured body</xhtml>
+              </documentation>
+            </variable>
+            <variable name="stFault">
+              <type>
+                <derived name="ST_VisuFault" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> fault of the detector (set by _FB_VisuDetector.m_SetFault)</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuDetectorState :
+STRUCT
+	nTimestamp : ULINT; // DC time of the writing cycle, ns since 2000-01-01 (set by _FB_VisuDetector)
+	aBodyStates : ARRAY[0..VISU_GlobalConst_Param.VISU_un_MAX_BODIES - 1] OF ST_VisuBodyState; // one per configured body
+	stFault : ST_VisuFault; // fault of the detector (set by _FB_VisuDetector.m_SetFault)
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>35c3b02e-dfa9-45cc-b473-69194de77248</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuFault">
+        <baseType>
+          <struct>
+            <variable name="bActive">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> TRUE while the fault is active</xhtml>
+              </documentation>
+            </variable>
+            <variable name="sMessage">
+              <type>
+                <string length="80" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> shown to the operator; empty shows 'Fault'</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">(* Fault of a component or an XTS mover: drawn red with sMessage while bActive (contract, protocol 8). *)
+TYPE ST_VisuFault :
+STRUCT
+	bActive : BOOL; // TRUE while the fault is active
+	sMessage : STRING(80); // shown to the operator; empty shows 'Fault'
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>d69f0bfa-abcc-4f92-aef8-59f5c24f1700</ObjectId>
+          </data>
+        </addData>
+        <documentation>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fault of a component or an XTS mover: drawn red with sMessage while bActive (contract, protocol 8). </xhtml>
+        </documentation>
+      </dataType>
+      <dataType name="ST_VisuFinger">
+        <baseType>
+          <struct>
+            <variable name="fDiameter">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fHeight">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="stOffset">
+              <type>
+                <derived name="ST_VisuPlanarPose" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm, degrees</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuFinger :
+STRUCT
+	(* One gripper finger, always drawn as a cylinder. Its frame's origin is the centre of its top face; it extends
+	   along its local -Z. The grip point, where a carried product's top touches, is the centre of its bottom face. *)
+	fDiameter : LREAL; // mm
+	fHeight : LREAL; // mm
+	(* Where the finger's frame lies on the gripper flange (protocol 20, ADR 0018): position in the flange frame and
+	   rotation about its Z. Clients place the finger by it while its state reports no pose (bPoseReported). *)
+	stOffset : ST_VisuPlanarPose; // mm, degrees
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>105d6c3c-073d-47d8-b0c6-24cc6269dbd4</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuFingerState">
+        <baseType>
+          <struct>
+            <variable name="stPose">
+              <type>
+                <derived name="ST_VisuPose" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> MCS, absolute: pose of the finger's frame (centre of its top face)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="bPoseReported">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> The application reported stPose (protocol 20, ADR 0018). FALSE: clients place the finger by its stOffset on
+	   the gripper flange. Set by the library, not by the application. </xhtml>
+              </documentation>
+            </variable>
+            <variable name="bActive">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> the finger grips</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuFingerState :
+STRUCT
+	stPose : ST_VisuPose; // MCS, absolute: pose of the finger's frame (centre of its top face)
+	(* The application reported stPose (protocol 20, ADR 0018). FALSE: clients place the finger by its stOffset on
+	   the gripper flange. Set by the library, not by the application. *)
+	bPoseReported : BOOL;
+	bActive : BOOL; // the finger grips
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>8b376170-d812-4be6-8c74-d7d224b9dfd4</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuGantryMover">
+        <baseType>
+          <struct>
+            <variable name="nId">
+              <type>
+                <UDINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> unique within the gantry, &gt; 0; referenced by a carried product's nMoverId</xhtml>
+              </documentation>
+            </variable>
+            <variable name="bValid">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> invalid entries are not shown</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fPosition">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm along the track (local +Y), actual value</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fX">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm, X axis on the mover, actual value</xhtml>
+              </documentation>
+            </variable>
+            <variable name="bGripperActive">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> used only when no fingers are configured</xhtml>
+              </documentation>
+            </variable>
+            <variable name="aFingerStates">
+              <type>
+                <array>
+                  <dimension lower="0" upper="(VISU_GlobalConst_Param.VISU_un_MAX_FINGERS - 1)" />
+                  <baseType>
+                    <derived name="ST_VisuFingerState" />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> one per configured finger</xhtml>
+              </documentation>
+            </variable>
+            <variable name="stFault">
+              <type>
+                <derived name="ST_VisuFault" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> fault of this mover</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuGantryMover :
+STRUCT
+	nId : UDINT; // unique within the gantry, &gt; 0; referenced by a carried product's nMoverId
+	bValid : BOOL; // invalid entries are not shown
+	fPosition : LREAL; // mm along the track (local +Y), actual value
+	fX : LREAL; // mm, X axis on the mover, actual value
+	bGripperActive : BOOL; // used only when no fingers are configured
+	aFingerStates : ARRAY[0..VISU_GlobalConst_Param.VISU_un_MAX_FINGERS - 1] OF ST_VisuFingerState; // one per configured finger
+	stFault : ST_VisuFault; // fault of this mover
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>ec0d859f-034f-4815-a391-709c45b05754</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuLimitArea">
+        <baseType>
+          <struct>
+            <variable name="fXMin">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fXMax">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fYMin">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fYMax">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fZMin">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm relative to the base or the TCP (below it: negative)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fZMax">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm relative to the base or the TCP</xhtml>
+              </documentation>
+            </variable>
+            <variable name="bActive">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> FALSE: no box, nothing is drawn or checked</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuLimitArea :
+STRUCT
+	(* Axis-aligned box along the robot frame's axes (turned with its stPose). As stLimitArea it lies in the robot
+	   frame (relative to stPose, the frame its working area is given in) and further restricts the working area, e.g.
+	   so that neighbouring robots cannot collide (_FB_VisuRobot.m_SetLimitArea). As stTcpLimitArea it lies around the
+	   TCP (XTS gantry: every mover's gripper flange), relative to it, and moves with it without turning
+	   (_FB_VisuRobot.m_SetTcpLimitArea): the visualisation flags it when it overlaps another robot's limit area or
+	   TCP limit area or leaves its own robot's limit area. Delta, XTS gantry and Cartesian robot; an XTS loop has
+	   neither. *)
+	fXMin : LREAL; // mm
+	fXMax : LREAL; // mm
+	fYMin : LREAL; // mm
+	fYMax : LREAL; // mm
+	fZMin : LREAL; // mm relative to the base or the TCP (below it: negative)
+	fZMax : LREAL; // mm relative to the base or the TCP
+	bActive : BOOL; // FALSE: no box, nothing is drawn or checked
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>2f71bba7-fc76-4d12-b7cf-6688fc968a22</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuLoopMover">
+        <baseType>
+          <struct>
+            <variable name="nId">
+              <type>
+                <UDINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> unique within the loop, &gt; 0; referenced by a carried product's nMoverId</xhtml>
+              </documentation>
+            </variable>
+            <variable name="bValid">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> invalid entries are not shown</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fPosition">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm along the loop from the start of the lower straight, in the conveying direction</xhtml>
+              </documentation>
+            </variable>
+            <variable name="aFingerStates">
+              <type>
+                <array>
+                  <dimension lower="0" upper="(VISU_GlobalConst_Param.VISU_un_MAX_FINGERS - 1)" />
+                  <baseType>
+                    <derived name="ST_VisuFingerState" />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> one per configured finger</xhtml>
+              </documentation>
+            </variable>
+            <variable name="stFault">
+              <type>
+                <derived name="ST_VisuFault" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> fault of this mover</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuLoopMover :
+STRUCT
+	nId : UDINT; // unique within the loop, &gt; 0; referenced by a carried product's nMoverId
+	bValid : BOOL; // invalid entries are not shown
+	fPosition : LREAL; // mm along the loop from the start of the lower straight, in the conveying direction
+	aFingerStates : ARRAY[0..VISU_GlobalConst_Param.VISU_un_MAX_FINGERS - 1] OF ST_VisuFingerState; // one per configured finger
+	stFault : ST_VisuFault; // fault of this mover
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>8151884f-2382-4790-8709-2c76349c6e2f</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuMachine">
+        <baseType>
+          <struct>
+            <variable name="eRunState">
+              <type>
+                <derived name="E_VisuRunState" />
+              </type>
+            </variable>
+            <variable name="sRunStateText">
+              <type>
+                <string length="80" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> what the application says about its run state, e.g. why it is in a fault</xhtml>
+              </documentation>
+            </variable>
+            <variable name="bSimulation">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> TRUE: the application runs without real hardware (simulation mode)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="nMessageCount">
+              <type>
+                <UINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> entries [0..nMessageCount-1] are listed</xhtml>
+              </documentation>
+            </variable>
+            <variable name="aMessages">
+              <type>
+                <array>
+                  <dimension lower="0" upper="(VISU_GlobalConst_Param.VISU_un_MAX_MACHINE_MESSAGES - 1)" />
+                  <baseType>
+                    <derived name="ST_VisuMachineMessage" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">(* The machine entry (contract, protocol 22, ADR 0021): what the application reports about its whole machine. The
+   application declares one instance next to its manifest, GVL_Visu.stMachine, and sets it with _FB_VisuMachine every
+   cycle; the gateway reads it when it is there. It is not a component: no manifest entry, no pose, no body. *)
+TYPE ST_VisuMachine :
+STRUCT
+	eRunState : E_VisuRunState;
+	sRunStateText : STRING(80); // what the application says about its run state, e.g. why it is in a fault
+	bSimulation : BOOL; // TRUE: the application runs without real hardware (simulation mode)
+	nMessageCount : UINT; // entries [0..nMessageCount-1] are listed
+	aMessages : ARRAY[0..VISU_GlobalConst_Param.VISU_un_MAX_MACHINE_MESSAGES - 1] OF ST_VisuMachineMessage;
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>037f9ed4-b68c-467f-b17e-229e82fc7352</ObjectId>
+          </data>
+        </addData>
+        <documentation>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml"> The machine entry (contract, protocol 22, ADR 0021): what the application reports about its whole machine. The
+   application declares one instance next to its manifest, GVL_Visu.stMachine, and sets it with _FB_VisuMachine every
+   cycle; the gateway reads it when it is there. It is not a component: no manifest entry, no pose, no body. </xhtml>
+        </documentation>
+      </dataType>
+      <dataType name="ST_VisuMachineMessage">
+        <baseType>
+          <struct>
+            <variable name="nId">
+              <type>
+                <UDINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> the application's number of the message, &gt; 0, unique in the register</xhtml>
+              </documentation>
+            </variable>
+            <variable name="eSeverity">
+              <type>
+                <derived name="E_VisuMessageSeverity" />
+              </type>
+            </variable>
+            <variable name="sText">
+              <type>
+                <string length="80" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> shown to the operator; empty shows 'Message &lt;nId&gt;'</xhtml>
+              </documentation>
+            </variable>
+            <variable name="nTime">
+              <type>
+                <ULINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> [ns] DC time when the message appeared last (since 2000-01-01)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="bActive">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> FALSE: gone, kept until its place in the register is needed</xhtml>
+              </documentation>
+            </variable>
+            <variable name="nComponentId">
+              <type>
+                <UDINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> manifest id of the component it is about, 0 = the whole machine</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">(* One machine message in the register of ST_VisuMachine (contract, protocol 22). Set with _FB_VisuMachine.m_SetMessage. *)
+TYPE ST_VisuMachineMessage :
+STRUCT
+	nId : UDINT; // the application's number of the message, &gt; 0, unique in the register
+	eSeverity : E_VisuMessageSeverity;
+	sText : STRING(80); // shown to the operator; empty shows 'Message &lt;nId&gt;'
+	nTime : ULINT; // [ns] DC time when the message appeared last (since 2000-01-01)
+	bActive : BOOL; // FALSE: gone, kept until its place in the register is needed
+	nComponentId : UDINT; // manifest id of the component it is about, 0 = the whole machine
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>c413f05a-b053-48f4-bc1d-2716d0a6cddc</ObjectId>
+          </data>
+        </addData>
+        <documentation>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml"> One machine message in the register of ST_VisuMachine (contract, protocol 22). Set with _FB_VisuMachine.m_SetMessage. </xhtml>
+        </documentation>
+      </dataType>
+      <dataType name="ST_VisuManifest">
+        <baseType>
+          <struct>
+            <variable name="nProtocolVersion">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="VISU_GlobalConst.VISU_un_PROTOCOL_VERSION" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Discovery entry point. The application declares one instance at the fixed symbol
+	   GVL_Visu.stManifest; the gateway starts reading there. </xhtml>
+              </documentation>
+            </variable>
+            <variable name="nConfigVersion">
+              <type>
+                <UDINT />
+              </type>
+              <initialValue>
+                <simpleValue value="1" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Increment after any change to the manifest or to a component's stConfig. </xhtml>
+              </documentation>
+            </variable>
+            <variable name="nCount">
+              <type>
+                <UINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> entries [0..nCount-1] are evaluated</xhtml>
+              </documentation>
+            </variable>
+            <variable name="aEntries">
+              <type>
+                <array>
+                  <dimension lower="0" upper="(VISU_GlobalConst_Param.VISU_un_MAX_MANIFEST_ENTRIES - 1)" />
+                  <baseType>
+                    <derived name="ST_VisuManifestEntry" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="sLibraryVersion">
+              <type>
+                <string length="15" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Version of the Syn_Visu library actually running, e.g. '5.1.0', shown by the visualisation. Since 5.1.0;
+	   last, so the members before it keep their place. </xhtml>
+              </documentation>
+            </variable>
+            <variable name="aMarkNames">
+              <type>
+                <array>
+                  <dimension lower="1" upper="VISU_GlobalConst.VISU_un_MAX_MARKS" />
+                  <baseType>
+                    <string length="31" />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> What each product mark means for the whole PLC, e.g. 'Sample'; empty = unnamed. Set with _FC_VisuSetMarkName,
+	   which bumps nConfigVersion on a change. Since protocol 21. </xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuManifest :
+STRUCT
+	(* Discovery entry point. The application declares one instance at the fixed symbol
+	   GVL_Visu.stManifest; the gateway starts reading there. *)
+	nProtocolVersion : UINT := VISU_GlobalConst.VISU_un_PROTOCOL_VERSION;
+	(* Increment after any change to the manifest or to a component's stConfig. *)
+	nConfigVersion : UDINT := 1;
+	nCount : UINT; // entries [0..nCount-1] are evaluated
+	aEntries : ARRAY[0..VISU_GlobalConst_Param.VISU_un_MAX_MANIFEST_ENTRIES - 1] OF ST_VisuManifestEntry;
+	(* Version of the Syn_Visu library actually running, e.g. '5.1.0', shown by the visualisation. Since 5.1.0;
+	   last, so the members before it keep their place. *)
+	sLibraryVersion : STRING(15);
+	(* What each product mark means for the whole PLC, e.g. 'Sample'; empty = unnamed. Set with _FC_VisuSetMarkName,
+	   which bumps nConfigVersion on a change. Since protocol 21. *)
+	aMarkNames : ARRAY[1..VISU_GlobalConst.VISU_un_MAX_MARKS] OF STRING(31);
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>f2970120-750e-4367-80cb-e76dd2e1d114</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuManifestEntry">
+        <baseType>
+          <struct>
+            <variable name="nId">
+              <type>
+                <UDINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> unique within the manifest, &gt; 0; used for all cross-references</xhtml>
+              </documentation>
+            </variable>
+            <variable name="eType">
+              <type>
+                <derived name="E_VisuComponentType" />
+              </type>
+            </variable>
+            <variable name="sName">
+              <type>
+                <string length="80" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> display name</xhtml>
+              </documentation>
+            </variable>
+            <variable name="sPath">
+              <type>
+                <string length="255" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> symbol path of the ST_VisuConveyor / ST_VisuDelta instance, e.g. 'MAIN.stInfeed'</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuManifestEntry :
+STRUCT
+	nId : UDINT; // unique within the manifest, &gt; 0; used for all cross-references
+	eType : E_VisuComponentType;
+	sName : STRING(80); // display name
+	sPath : STRING(255); // symbol path of the ST_VisuConveyor / ST_VisuDelta instance, e.g. 'MAIN.stInfeed'
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>c2d04939-117c-4835-b659-8fbbadb68549</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuPlanarPose">
+        <baseType>
+          <struct>
+            <variable name="fX">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fY">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fZ">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fRz">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> degrees</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuPlanarPose :
+STRUCT
+	(* Position plus rotation about Z: a product's latch pose (in the conveyor's coordinate system), a finger's offset
+	   on its gripper flange. *)
+	fX : LREAL; // mm
+	fY : LREAL; // mm
+	fZ : LREAL; // mm
+	fRz : LREAL; // degrees
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>7d4ef9b3-977d-4a92-ae2d-76dab781ea87</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuPose">
+        <baseType>
+          <struct>
+            <variable name="fX">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fY">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fZ">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fRx">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> degrees</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fRy">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> degrees</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fRz">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> degrees</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuPose :
+STRUCT
+	(* Pose in the MCS: right-handed, Z up, X in product flow direction.
+	   Rotation order R = Rz(fRz) * Ry(fRy) * Rx(fRx). *)
+	fX : LREAL; // mm
+	fY : LREAL; // mm
+	fZ : LREAL; // mm
+	fRx : LREAL; // degrees
+	fRy : LREAL; // degrees
+	fRz : LREAL; // degrees
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>40d26850-cdd1-4e05-a2c6-166fa3367ab7</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuPosition">
+        <baseType>
+          <struct>
+            <variable name="fX">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fY">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fZ">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuPosition :
+STRUCT
+	(* A point in the MCS, e.g. a Delta's TCP. *)
+	fX : LREAL; // mm
+	fY : LREAL; // mm
+	fZ : LREAL; // mm
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>d5e714bc-cb69-41a3-b67b-65a62f692fb9</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuProduct">
+        <baseType>
+          <struct>
+            <variable name="nId">
+              <type>
+                <UDINT />
+              </type>
+            </variable>
+            <variable name="bValid">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> invalid entries are not shown</xhtml>
+              </documentation>
+            </variable>
+            <variable name="stLatchPose">
+              <type>
+                <derived name="ST_VisuPlanarPose" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> conveyor coordinate system (stPose + stOriginShift), bottom centre at latch time</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fLatchBeltPosition">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> conveyor fBeltPosition at latch time, mm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="eState">
+              <type>
+                <derived name="E_VisuProductState" />
+              </type>
+            </variable>
+            <variable name="ePreviousState">
+              <type>
+                <derived name="E_VisuProductState" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> state before the last change; equals eState until the first change</xhtml>
+              </documentation>
+            </variable>
+            <variable name="nLastClientId">
+              <type>
+                <UDINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Manifest id of the client that made the last change: the detector or station that latched it, the robot it
+	   is assigned to, picked by or placed by, the station that rejected it; 0 = none given. </xhtml>
+              </documentation>
+            </variable>
+            <variable name="nMoverId">
+              <type>
+                <UDINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mover of an XTS gantry or loop carrying the product, 0 = none</xhtml>
+              </documentation>
+            </variable>
+            <variable name="nFingerId">
+              <type>
+                <UDINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> gripper finger (1-based) the product hangs from while picked, 0 = the gripper flange</xhtml>
+              </documentation>
+            </variable>
+            <variable name="nProductType">
+              <type>
+                <UDINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> id in the conveyor's aProductTypes</xhtml>
+              </documentation>
+            </variable>
+            <variable name="nMark">
+              <type>
+                <UINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> product mark 1..VISU_un_MAX_MARKS singling the product out, 0 = none (m_SetProductMark)</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuProduct :
+STRUCT
+	nId : UDINT;
+	bValid : BOOL; // invalid entries are not shown
+	stLatchPose : ST_VisuPlanarPose; // conveyor coordinate system (stPose + stOriginShift), bottom centre at latch time
+	fLatchBeltPosition : LREAL; // conveyor fBeltPosition at latch time, mm
+	eState : E_VisuProductState;
+	ePreviousState : E_VisuProductState; // state before the last change; equals eState until the first change
+	(* Manifest id of the client that made the last change: the detector or station that latched it, the robot it
+	   is assigned to, picked by or placed by, the station that rejected it; 0 = none given. *)
+	nLastClientId : UDINT;
+	nMoverId : UDINT; // mover of an XTS gantry or loop carrying the product, 0 = none
+	nFingerId : UDINT; // gripper finger (1-based) the product hangs from while picked, 0 = the gripper flange
+	nProductType : UDINT; // id in the conveyor's aProductTypes
+	nMark : UINT; // product mark 1..VISU_un_MAX_MARKS singling the product out, 0 = none (m_SetProductMark)
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>e2da59ee-c73b-414a-81df-1b52d5414d95</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuProductType">
+        <baseType>
+          <struct>
+            <variable name="nId">
+              <type>
+                <UDINT />
+              </type>
+            </variable>
+            <variable name="fLength">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm, along the conveying direction</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fWidth">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fHeight">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="eShape">
+              <type>
+                <derived name="E_VisuProductShape" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> solid of the product</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fCornerRadius">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm, rounded vertical edges of a ROUNDED_BOX</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuProductType :
+STRUCT
+	nId : UDINT;
+	fLength : LREAL; // mm, along the conveying direction
+	fWidth : LREAL; // mm
+	fHeight : LREAL; // mm
+	eShape : E_VisuProductShape; // solid of the product
+	fCornerRadius : LREAL; // mm, rounded vertical edges of a ROUNDED_BOX
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>4c0ceea2-04cb-411e-be16-0cab79c0df6b</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuStation">
+        <baseType>
+          <struct>
+            <variable name="stConfig">
+              <type>
+                <derived name="ST_VisuStationConfig" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> read at discovery and after nConfigVersion changes</xhtml>
+              </documentation>
+            </variable>
+            <variable name="stState">
+              <type>
+                <derived name="ST_VisuStationState" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> read every gateway cycle</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuStation :
+STRUCT
+	(* One visualised station. Register the instance's symbol path in the manifest with
+	   eType := E_VisuComponentType.STATION. *)
+	stConfig : ST_VisuStationConfig; // read at discovery and after nConfigVersion changes
+	stState : ST_VisuStationState; // read every gateway cycle
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>caa877bf-3613-4095-b747-1fa9c26c66d1</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuStationConfig">
+        <baseType>
+          <struct>
+            <variable name="stPose">
+              <type>
+                <derived name="ST_VisuPose" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> MCS, the station's origin; its bodies are placed relative to it</xhtml>
+              </documentation>
+            </variable>
+            <variable name="nZoneCount">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <variable name="aZones">
+              <type>
+                <array>
+                  <dimension lower="0" upper="(VISU_GlobalConst_Param.VISU_un_MAX_ZONES - 1)" />
+                  <baseType>
+                    <derived name="ST_VisuZone" />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> where it works on products</xhtml>
+              </documentation>
+            </variable>
+            <variable name="nBodyCount">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <variable name="aBodies">
+              <type>
+                <array>
+                  <dimension lower="0" upper="(VISU_GlobalConst_Param.VISU_un_MAX_BODIES - 1)" />
+                  <baseType>
+                    <derived name="ST_VisuBody" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="stOriginShift">
+              <type>
+                <derived name="ST_VisuPosition" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm in the local frame from stPose: origin of the station's coordinate system as shown (origin triad, local
+	   measuring coordinates). The bodies stay relative to stPose. </xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuStationConfig :
+STRUCT
+	(* A station (reject unit, labeller, printer, check weigher): its zones on the conveyors and the bodies it is
+	   drawn from. *)
+	stPose : ST_VisuPose; // MCS, the station's origin; its bodies are placed relative to it
+	nZoneCount : UINT;
+	aZones : ARRAY[0..VISU_GlobalConst_Param.VISU_un_MAX_ZONES - 1] OF ST_VisuZone; // where it works on products
+	nBodyCount : UINT;
+	aBodies : ARRAY[0..VISU_GlobalConst_Param.VISU_un_MAX_BODIES - 1] OF ST_VisuBody;
+	(* mm in the local frame from stPose: origin of the station's coordinate system as shown (origin triad, local
+	   measuring coordinates). The bodies stay relative to stPose. *)
+	stOriginShift : ST_VisuPosition;
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>3c119141-19e8-44c3-b372-b47e50144695</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuStationState">
+        <baseType>
+          <struct>
+            <variable name="nTimestamp">
+              <type>
+                <ULINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> DC time of the writing cycle, ns since 2000-01-01 (set by _FB_VisuStation)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="aBodyStates">
+              <type>
+                <array>
+                  <dimension lower="0" upper="(VISU_GlobalConst_Param.VISU_un_MAX_BODIES - 1)" />
+                  <baseType>
+                    <derived name="ST_VisuBodyState" />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> one per configured body; an active body lights up</xhtml>
+              </documentation>
+            </variable>
+            <variable name="stFault">
+              <type>
+                <derived name="ST_VisuFault" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> fault of the station (set by _FB_VisuStation.m_SetFault)</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuStationState :
+STRUCT
+	nTimestamp : ULINT; // DC time of the writing cycle, ns since 2000-01-01 (set by _FB_VisuStation)
+	aBodyStates : ARRAY[0..VISU_GlobalConst_Param.VISU_un_MAX_BODIES - 1] OF ST_VisuBodyState; // one per configured body; an active body lights up
+	stFault : ST_VisuFault; // fault of the station (set by _FB_VisuStation.m_SetFault)
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>2c658328-7d99-4aea-a8be-23a6c37e8180</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuTrackModule">
+        <baseType>
+          <struct>
+            <variable name="eKind">
+              <type>
+                <derived name="E_VisuModuleKind" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> One XTS motor module of a track, in the order the movers run along it. Each module starts where the one
+	   before it ends; a curve module is drawn as a quarter circle as long as fLength. </xhtml>
+              </documentation>
+            </variable>
+            <variable name="fLength">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm along the track (track positions), VISU_GlobalConst.VISU_lr_XTS_MODULE_LENGTH for an XTS module</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuTrackModule :
+STRUCT
+	(* One XTS motor module of a track, in the order the movers run along it. Each module starts where the one
+	   before it ends; a curve module is drawn as a quarter circle as long as fLength. *)
+	eKind : E_VisuModuleKind;
+	fLength : LREAL; // mm along the track (track positions), VISU_GlobalConst.VISU_lr_XTS_MODULE_LENGTH for an XTS module
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>56b61815-b9fa-4405-9904-64488335639b</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuTrackModuleState">
+        <baseType>
+          <struct>
+            <variable name="stFault">
+              <type>
+                <derived name="ST_VisuFault" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> fault of this track module (set by _FB_VisuXtsTrack.m_SetModuleFault)</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuTrackModuleState :
+STRUCT
+	stFault : ST_VisuFault; // fault of this track module (set by _FB_VisuXtsTrack.m_SetModuleFault)
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>d4ccfc84-8dcd-4636-9428-e0a151dd28ba</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuWorkingArea">
+        <baseType>
+          <struct>
+            <variable name="fRadius">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fZMin">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm relative to the base (below the base: negative)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fZMax">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm relative to the base</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fConeHeight">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm below fZMin; 0 = no cone</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fConeBottomRadius">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuWorkingArea :
+STRUCT
+	(* Limit shape the PLC enforces: vertical cylinder in the robot frame, optional cone below. *)
+	fRadius : LREAL; // mm
+	fZMin : LREAL; // mm relative to the base (below the base: negative)
+	fZMax : LREAL; // mm relative to the base
+	fConeHeight : LREAL; // mm below fZMin; 0 = no cone
+	fConeBottomRadius : LREAL; // mm
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>9cfdc47d-038c-4f90-a1af-2c4015c0e979</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuXtsGantry">
+        <baseType>
+          <struct>
+            <variable name="stConfig">
+              <type>
+                <derived name="ST_VisuXtsGantryConfig" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> read at discovery and after nConfigVersion changes</xhtml>
+              </documentation>
+            </variable>
+            <variable name="stState">
+              <type>
+                <derived name="ST_VisuXtsGantryState" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> read every gateway cycle</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuXtsGantry :
+STRUCT
+	(* One visualised XTS gantry (e.g. IDH). Register the instance's symbol path in the manifest with
+	   eType := E_VisuComponentType.XTS_GANTRY. *)
+	stConfig : ST_VisuXtsGantryConfig; // read at discovery and after nConfigVersion changes
+	stState : ST_VisuXtsGantryState; // read every gateway cycle
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>4b6fcae5-7e81-4610-9da1-6ce7c703ab41</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuXtsGantryConfig">
+        <baseType>
+          <struct>
+            <variable name="stPose">
+              <type>
+                <derived name="ST_VisuPose" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> MCS</xhtml>
+              </documentation>
+            </variable>
+            <variable name="nModuleCount">
+              <type>
+                <UINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> entries [0..nModuleCount-1] are evaluated</xhtml>
+              </documentation>
+            </variable>
+            <variable name="aModules">
+              <type>
+                <array>
+                  <dimension lower="0" upper="(VISU_GlobalConst_Param.VISU_un_MAX_MODULES - 1)" />
+                  <baseType>
+                    <derived name="ST_VisuTrackModule" />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> from the track start along local +Y</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fXMin">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm, X stroke</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fXMax">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fZMin">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm, Z stroke</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fZMax">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fToolOffsetX">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm, gripper flange ahead of the X axis zero along local +X</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fToolOffsetZ">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm, gripper flange relative to the mover top (below: negative)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fMoverLength">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm, along the track</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fMoverWidth">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="stLimitArea">
+              <type>
+                <derived name="ST_VisuLimitArea" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> optional box in the gantry frame that further restricts the working area</xhtml>
+              </documentation>
+            </variable>
+            <variable name="stTcpLimitArea">
+              <type>
+                <derived name="ST_VisuLimitArea" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> optional box around every mover's gripper flange, along the gantry frame's axes</xhtml>
+              </documentation>
+            </variable>
+            <variable name="nZoneCount">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <variable name="aZones">
+              <type>
+                <array>
+                  <dimension lower="0" upper="(VISU_GlobalConst_Param.VISU_un_MAX_ZONES - 1)" />
+                  <baseType>
+                    <derived name="ST_VisuZone" />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> pick and place zones</xhtml>
+              </documentation>
+            </variable>
+            <variable name="nFingerCount">
+              <type>
+                <UINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> fingers of every mover's gripper, 0 = no gripper definition</xhtml>
+              </documentation>
+            </variable>
+            <variable name="aFingers">
+              <type>
+                <array>
+                  <dimension lower="0" upper="(VISU_GlobalConst_Param.VISU_un_MAX_FINGERS - 1)" />
+                  <baseType>
+                    <derived name="ST_VisuFinger" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="stOriginShift">
+              <type>
+                <derived name="ST_VisuPosition" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm in the local frame from stPose: origin of the gantry's coordinate system as shown (origin triad, local
+	   measuring coordinates). The geometry and mover positions stay relative to stPose. </xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuXtsGantryConfig :
+STRUCT
+	(* Straight XTS track of track modules, carried by a common Z axis; every mover carries an X axis with a
+	   gripper flange at its end. Local frame: origin at the track start on top of the movers with Z = 0; the track runs
+	   along local +Y, the X axes along local +X, the Z axis along local +Z (up). *)
+	stPose : ST_VisuPose; // MCS
+	nModuleCount : UINT; // entries [0..nModuleCount-1] are evaluated
+	aModules : ARRAY[0..VISU_GlobalConst_Param.VISU_un_MAX_MODULES - 1] OF ST_VisuTrackModule; // from the track start along local +Y
+	fXMin : LREAL; // mm, X stroke
+	fXMax : LREAL; // mm
+	fZMin : LREAL; // mm, Z stroke
+	fZMax : LREAL; // mm
+	fToolOffsetX : LREAL; // mm, gripper flange ahead of the X axis zero along local +X
+	fToolOffsetZ : LREAL; // mm, gripper flange relative to the mover top (below: negative)
+	fMoverLength : LREAL; // mm, along the track
+	fMoverWidth : LREAL; // mm
+	stLimitArea : ST_VisuLimitArea; // optional box in the gantry frame that further restricts the working area
+	stTcpLimitArea : ST_VisuLimitArea; // optional box around every mover's gripper flange, along the gantry frame's axes
+	nZoneCount : UINT;
+	aZones : ARRAY[0..VISU_GlobalConst_Param.VISU_un_MAX_ZONES - 1] OF ST_VisuZone; // pick and place zones
+	nFingerCount : UINT; // fingers of every mover's gripper, 0 = no gripper definition
+	aFingers : ARRAY[0..VISU_GlobalConst_Param.VISU_un_MAX_FINGERS - 1] OF ST_VisuFinger;
+	(* mm in the local frame from stPose: origin of the gantry's coordinate system as shown (origin triad, local
+	   measuring coordinates). The geometry and mover positions stay relative to stPose. *)
+	stOriginShift : ST_VisuPosition;
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>c8acad2a-492e-4cce-85fd-045c31f861e2</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuXtsGantryState">
+        <baseType>
+          <struct>
+            <variable name="nTimestamp">
+              <type>
+                <ULINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> DC time of the writing cycle, ns since 2000-01-01 (set by _FB_VisuXtsGantry)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fZ">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm, common Z axis, actual value</xhtml>
+              </documentation>
+            </variable>
+            <variable name="nMoverCount">
+              <type>
+                <UINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> entries [0..nMoverCount-1] are evaluated</xhtml>
+              </documentation>
+            </variable>
+            <variable name="aMovers">
+              <type>
+                <array>
+                  <dimension lower="0" upper="(VISU_GlobalConst_Param.VISU_un_MAX_MOVERS - 1)" />
+                  <baseType>
+                    <derived name="ST_VisuGantryMover" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aModuleStates">
+              <type>
+                <array>
+                  <dimension lower="0" upper="(VISU_GlobalConst_Param.VISU_un_MAX_MODULES - 1)" />
+                  <baseType>
+                    <derived name="ST_VisuTrackModuleState" />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> index as in stConfig.aModules</xhtml>
+              </documentation>
+            </variable>
+            <variable name="stFault">
+              <type>
+                <derived name="ST_VisuFault" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> fault of the whole gantry (set by _FB_VisuXtsGantry.m_SetFault)</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuXtsGantryState :
+STRUCT
+	nTimestamp : ULINT; // DC time of the writing cycle, ns since 2000-01-01 (set by _FB_VisuXtsGantry)
+	fZ : LREAL; // mm, common Z axis, actual value
+	nMoverCount : UINT; // entries [0..nMoverCount-1] are evaluated
+	aMovers : ARRAY[0..VISU_GlobalConst_Param.VISU_un_MAX_MOVERS - 1] OF ST_VisuGantryMover;
+	aModuleStates : ARRAY[0..VISU_GlobalConst_Param.VISU_un_MAX_MODULES - 1] OF ST_VisuTrackModuleState; // index as in stConfig.aModules
+	stFault : ST_VisuFault; // fault of the whole gantry (set by _FB_VisuXtsGantry.m_SetFault)
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>62cc2a4c-89f4-4659-8699-e54ffb3ac860</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuXtsLoop">
+        <baseType>
+          <struct>
+            <variable name="stConfig">
+              <type>
+                <derived name="ST_VisuXtsLoopConfig" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> read at discovery and after nConfigVersion changes</xhtml>
+              </documentation>
+            </variable>
+            <variable name="stState">
+              <type>
+                <derived name="ST_VisuXtsLoopState" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> read every gateway cycle</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuXtsLoop :
+STRUCT
+	(* One visualised XTS loop (e.g. Fxx). Register the instance's symbol path in the manifest with
+	   eType := E_VisuComponentType.XTS_LOOP. *)
+	stConfig : ST_VisuXtsLoopConfig; // read at discovery and after nConfigVersion changes
+	stState : ST_VisuXtsLoopState; // read every gateway cycle
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>b772884f-7335-4b6f-9d5e-b7296aeff97a</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuXtsLoopConfig">
+        <baseType>
+          <struct>
+            <variable name="stPose">
+              <type>
+                <derived name="ST_VisuPose" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> MCS</xhtml>
+              </documentation>
+            </variable>
+            <variable name="nModuleCount">
+              <type>
+                <UINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> entries [0..nModuleCount-1] are evaluated</xhtml>
+              </documentation>
+            </variable>
+            <variable name="aModules">
+              <type>
+                <array>
+                  <dimension lower="0" upper="(VISU_GlobalConst_Param.VISU_un_MAX_MODULES - 1)" />
+                  <baseType>
+                    <derived name="ST_VisuTrackModule" />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> the chain should end where it starts</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fToolOffset">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm, gripper flange (tool point) of a mover outwards from the track</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fMoverLength">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm, along the track</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fMoverWidth">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm</xhtml>
+              </documentation>
+            </variable>
+            <variable name="nZoneCount">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <variable name="aZones">
+              <type>
+                <array>
+                  <dimension lower="0" upper="(VISU_GlobalConst_Param.VISU_un_MAX_ZONES - 1)" />
+                  <baseType>
+                    <derived name="ST_VisuZone" />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> pick and place zones</xhtml>
+              </documentation>
+            </variable>
+            <variable name="nFingerCount">
+              <type>
+                <UINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> fingers of every mover's gripper, 0 = no gripper definition</xhtml>
+              </documentation>
+            </variable>
+            <variable name="aFingers">
+              <type>
+                <array>
+                  <dimension lower="0" upper="(VISU_GlobalConst_Param.VISU_un_MAX_FINGERS - 1)" />
+                  <baseType>
+                    <derived name="ST_VisuFinger" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="stOriginShift">
+              <type>
+                <derived name="ST_VisuPosition" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm in the local frame from stPose: origin of the loop's coordinate system as shown (origin triad, local
+	   measuring coordinates). The geometry and mover positions stay relative to stPose. </xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuXtsLoopConfig :
+STRUCT
+	(* Closed XTS loop of track modules standing in the local X-Z plane, e.g. two straights joined at each end by two
+	   CURVE_LEFT modules. Local frame: origin at the start of the first module, which runs along local +X in the
+	   conveying direction; a left curve turns up towards +Z. *)
+	stPose : ST_VisuPose; // MCS
+	nModuleCount : UINT; // entries [0..nModuleCount-1] are evaluated
+	aModules : ARRAY[0..VISU_GlobalConst_Param.VISU_un_MAX_MODULES - 1] OF ST_VisuTrackModule; // the chain should end where it starts
+	fToolOffset : LREAL; // mm, gripper flange (tool point) of a mover outwards from the track
+	fMoverLength : LREAL; // mm, along the track
+	fMoverWidth : LREAL; // mm
+	nZoneCount : UINT;
+	aZones : ARRAY[0..VISU_GlobalConst_Param.VISU_un_MAX_ZONES - 1] OF ST_VisuZone; // pick and place zones
+	nFingerCount : UINT; // fingers of every mover's gripper, 0 = no gripper definition
+	aFingers : ARRAY[0..VISU_GlobalConst_Param.VISU_un_MAX_FINGERS - 1] OF ST_VisuFinger;
+	(* mm in the local frame from stPose: origin of the loop's coordinate system as shown (origin triad, local
+	   measuring coordinates). The geometry and mover positions stay relative to stPose. *)
+	stOriginShift : ST_VisuPosition;
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>2c040c9d-8608-4a3d-a9ac-0693e5ee6642</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuXtsLoopState">
+        <baseType>
+          <struct>
+            <variable name="nTimestamp">
+              <type>
+                <ULINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> DC time of the writing cycle, ns since 2000-01-01 (set by _FB_VisuXtsLoop)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="nMoverCount">
+              <type>
+                <UINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> entries [0..nMoverCount-1] are evaluated</xhtml>
+              </documentation>
+            </variable>
+            <variable name="aMovers">
+              <type>
+                <array>
+                  <dimension lower="0" upper="(VISU_GlobalConst_Param.VISU_un_MAX_MOVERS - 1)" />
+                  <baseType>
+                    <derived name="ST_VisuLoopMover" />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aModuleStates">
+              <type>
+                <array>
+                  <dimension lower="0" upper="(VISU_GlobalConst_Param.VISU_un_MAX_MODULES - 1)" />
+                  <baseType>
+                    <derived name="ST_VisuTrackModuleState" />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> index as in stConfig.aModules</xhtml>
+              </documentation>
+            </variable>
+            <variable name="stFault">
+              <type>
+                <derived name="ST_VisuFault" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> fault of the whole loop (set by _FB_VisuXtsLoop.m_SetFault)</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuXtsLoopState :
+STRUCT
+	nTimestamp : ULINT; // DC time of the writing cycle, ns since 2000-01-01 (set by _FB_VisuXtsLoop)
+	nMoverCount : UINT; // entries [0..nMoverCount-1] are evaluated
+	aMovers : ARRAY[0..VISU_GlobalConst_Param.VISU_un_MAX_MOVERS - 1] OF ST_VisuLoopMover;
+	aModuleStates : ARRAY[0..VISU_GlobalConst_Param.VISU_un_MAX_MODULES - 1] OF ST_VisuTrackModuleState; // index as in stConfig.aModules
+	stFault : ST_VisuFault; // fault of the whole loop (set by _FB_VisuXtsLoop.m_SetFault)
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>4b93e942-c04d-4fb0-b5d8-af292e3f82d4</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="ST_VisuZone">
+        <baseType>
+          <struct>
+            <variable name="nConveyorId">
+              <type>
+                <UDINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> manifest id of the conveyor</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fStart">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm along the conveyor's local X (belt coordinates, not MCS)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fEnd">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm along the conveyor's local X</xhtml>
+              </documentation>
+            </variable>
+            <variable name="fAllocationOffset">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm before fEnd, against the conveying direction: the robot may allocate products in the zone only up to
+	   fEnd - fAllocationOffset, so it does not move out of the zone while approaching. 0 = no allocation limit. </xhtml>
+              </documentation>
+            </variable>
+            <variable name="fCcsOffset">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm along the conveyor's local X, like fStart / fEnd: position of the robot's conveyor coordinate system (CCS)
+	   on this conveyor. Drawn as a solid line across the zone; may lie outside the zone, but on the belt. </xhtml>
+              </documentation>
+            </variable>
+            <variable name="fStartY">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> mm along the conveyor's local Y (from its origin, like the products' latch pose): the zone's sides across
+	   the belt, in any order. fStartY = fEndY = the whole belt width. Clipped to the belt when drawn. </xhtml>
+              </documentation>
+            </variable>
+            <variable name="fEndY">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE ST_VisuZone :
+STRUCT
+	(* A stretch of a conveyor that belongs to a component: where a robot picks or places, where a detector
+	   detects. The visualisation draws every zone alike; fStart = fEnd is a line across the belt. *)
+	nConveyorId : UDINT; // manifest id of the conveyor
+	fStart : LREAL; // mm along the conveyor's local X (belt coordinates, not MCS)
+	fEnd : LREAL; // mm along the conveyor's local X
+	(* mm before fEnd, against the conveying direction: the robot may allocate products in the zone only up to
+	   fEnd - fAllocationOffset, so it does not move out of the zone while approaching. 0 = no allocation limit. *)
+	fAllocationOffset : LREAL;
+	(* mm along the conveyor's local X, like fStart / fEnd: position of the robot's conveyor coordinate system (CCS)
+	   on this conveyor. Drawn as a solid line across the zone; may lie outside the zone, but on the belt. *)
+	fCcsOffset : LREAL;
+	(* mm along the conveyor's local Y (from its origin, like the products' latch pose): the zone's sides across
+	   the belt, in any order. fStartY = fEndY = the whole belt width. Clipped to the belt when drawn. *)
+	fStartY : LREAL;
+	fEndY : LREAL;
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>0a88d6bc-bd16-493d-b476-096429b44384</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+    </dataTypes>
+    <pous />
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/globalvars" handleUnknown="implementation">
+      <globalVars name="VISU_GlobalConst" constant="true">
+        <variable name="VISU_un_PROTOCOL_VERSION">
+          <type>
+            <UINT />
+          </type>
+          <initialValue>
+            <simpleValue value="22" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Version of the PLC &lt;-&gt; gateway contract. The gateway refuses to read a PLC whose manifest
+	   reports a different value. Bump together with PROTOCOL_VERSION in the gateway.
+	   2: the Delta reports only its TCP; the visualisation derives the arm posture.
+	   3: work area renamed to working area, windows to zones.
+	   4: XTS gantry and XTS loop, product nMoverId, fEncoder renamed to fBeltPosition.
+	   5: Cartesian robot.
+	   6: Delta limit area, zone allocation offset.
+	   7: gripper fingers; tool rotations (Delta rz, IDH C, Cartesian C/A and tool length) removed.
+	   8: faults of components and XTS movers (stFault).
+	   9: zone fCcsOffset, stOriginShift in every config.
+	   10: product type eShape and fCornerRadius.
+	   11: zones without kind, product nDetectorId, vision system and product sensor (ST_VisuDetector).
+	   12: XTS tracks as chains of track modules (straight, quarter curves) with a fault per module.
+	   13: product nLastClientId and ePreviousState instead of nRobotId and nDetectorId; station (ST_VisuStation).
+	   14: product stLatchPose in the conveyor's coordinate system instead of the MCS.
+	   15: zone fStartY and fEndY, the zone's sides across the belt.
+	   16: conveyor bBody, a conveyor may have no body.
+	   17: Cartesian robot eAxes (E_VisuCartesianAxes): X, Y, Z or without the Y or the Z axis.
+	   18: stLimitArea for the XTS gantry and the Cartesian robot too, not only the Delta.
+	   19: stTcpLimitArea, a box around the TCP, for the Delta, the XTS gantry and the Cartesian robot.
+	   20: finger stOffset on the gripper flange, finger state bPoseReported (ADR 0018).
+	   21: product marks: product nMark, manifest aMarkNames.
+	   22: the machine entry ST_VisuMachine (run state, simulation mode, machine messages) next to the manifest;
+	       the gateway still reads 21, which lacks only that. </xhtml>
+          </documentation>
+        </variable>
+        <variable name="VISU_str_LIBRARY_VERSION">
+          <type>
+            <string length="15" />
+          </type>
+          <initialValue>
+            <simpleValue value="'10.0.0'" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Version of this library as the visualisation shows it (manifest sLibraryVersion). Bump together with
+	   _FC_GetVersionSynVisu and the project version. </xhtml>
+          </documentation>
+        </variable>
+        <variable name="VISU_un_MAX_MARKS">
+          <type>
+            <UINT />
+          </type>
+          <initialValue>
+            <simpleValue value="4" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> [-] product marks</xhtml>
+          </documentation>
+        </variable>
+        <variable name="VISU_lr_DEG_TO_RAD">
+          <type>
+            <LREAL />
+          </type>
+          <initialValue>
+            <simpleValue value="0.017453292519943295" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> [rad/deg] pi / 180</xhtml>
+          </documentation>
+        </variable>
+        <variable name="VISU_lr_XTS_MODULE_LENGTH">
+          <type>
+            <LREAL />
+          </type>
+          <initialValue>
+            <simpleValue value="250" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> [mm] length of an XTS motor module along the track, straight or curve</xhtml>
+          </documentation>
+        </variable>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+            <Attributes>
+              <Attribute Name="qualified_only" Value="" />
+            </Attributes>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">(****************************************************************************************************&lt;br&gt;
+© Syntegon Group.&lt;br&gt;
+All rights reserved, also regarding any disposal, exploitation, reproduction, editing, distribution,&lt;br&gt;
+as well as in the event of applications for industrial property rights.&lt;br&gt;
+*****************************************************************************************************&lt;br&gt;
+DESCRIPTION:&lt;br&gt;
+Global constants of the Syn_Visu library.&lt;br&gt;
+****************************************************************************************************)
+{attribute 'qualified_only'}
+VAR_GLOBAL CONSTANT
+	(* Version of the PLC &lt;-&gt; gateway contract. The gateway refuses to read a PLC whose manifest
+	   reports a different value. Bump together with PROTOCOL_VERSION in the gateway.
+	   2: the Delta reports only its TCP; the visualisation derives the arm posture.
+	   3: work area renamed to working area, windows to zones.
+	   4: XTS gantry and XTS loop, product nMoverId, fEncoder renamed to fBeltPosition.
+	   5: Cartesian robot.
+	   6: Delta limit area, zone allocation offset.
+	   7: gripper fingers; tool rotations (Delta rz, IDH C, Cartesian C/A and tool length) removed.
+	   8: faults of components and XTS movers (stFault).
+	   9: zone fCcsOffset, stOriginShift in every config.
+	   10: product type eShape and fCornerRadius.
+	   11: zones without kind, product nDetectorId, vision system and product sensor (ST_VisuDetector).
+	   12: XTS tracks as chains of track modules (straight, quarter curves) with a fault per module.
+	   13: product nLastClientId and ePreviousState instead of nRobotId and nDetectorId; station (ST_VisuStation).
+	   14: product stLatchPose in the conveyor's coordinate system instead of the MCS.
+	   15: zone fStartY and fEndY, the zone's sides across the belt.
+	   16: conveyor bBody, a conveyor may have no body.
+	   17: Cartesian robot eAxes (E_VisuCartesianAxes): X, Y, Z or without the Y or the Z axis.
+	   18: stLimitArea for the XTS gantry and the Cartesian robot too, not only the Delta.
+	   19: stTcpLimitArea, a box around the TCP, for the Delta, the XTS gantry and the Cartesian robot.
+	   20: finger stOffset on the gripper flange, finger state bPoseReported (ADR 0018).
+	   21: product marks: product nMark, manifest aMarkNames.
+	   22: the machine entry ST_VisuMachine (run state, simulation mode, machine messages) next to the manifest;
+	       the gateway still reads 21, which lacks only that. *)
+	VISU_un_PROTOCOL_VERSION			: UINT := 22;
+	(* Version of this library as the visualisation shows it (manifest sLibraryVersion). Bump together with
+	   _FC_GetVersionSynVisu and the project version. *)
+	VISU_str_LIBRARY_VERSION			: STRING(15) := '10.0.0';
+	(* Product marks 1..VISU_un_MAX_MARKS a product can carry (nMark); the visualisation has a colour for each, so it
+	   is part of the contract, not a library parameter. *)
+	VISU_un_MAX_MARKS					: UINT := 4;	// [-] product marks
+	VISU_lr_DEG_TO_RAD					: LREAL := 0.017453292519943295;	// [rad/deg] pi / 180
+	VISU_lr_XTS_MODULE_LENGTH			: LREAL := 250;	// [mm] length of an XTS motor module along the track, straight or curve
+END_VAR</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>0de4c664-1612-4c48-b551-315b2ffe068d</ObjectId>
+          </data>
+        </addData>
+        <documentation>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml">***************************************************************************************************&lt;br&gt;
+© Syntegon Group.&lt;br&gt;
+All rights reserved, also regarding any disposal, exploitation, reproduction, editing, distribution,&lt;br&gt;
+as well as in the event of applications for industrial property rights.&lt;br&gt;
+*****************************************************************************************************&lt;br&gt;
+DESCRIPTION:&lt;br&gt;
+Global constants of the Syn_Visu library.&lt;br&gt;
+***************************************************************************************************</xhtml>
+        </documentation>
+      </globalVars>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/globalvars" handleUnknown="implementation">
+      <globalVars name="VISU_GlobalConst_Param" constant="true">
+        <variable name="VISU_un_MAX_MANIFEST_ENTRIES">
+          <type>
+            <UINT />
+          </type>
+          <initialValue>
+            <simpleValue value="32" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> [-] components in the manifest</xhtml>
+          </documentation>
+        </variable>
+        <variable name="VISU_un_MAX_PRODUCTS">
+          <type>
+            <UINT />
+          </type>
+          <initialValue>
+            <simpleValue value="4800" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> [-] products per conveyor</xhtml>
+          </documentation>
+        </variable>
+        <variable name="VISU_un_PRODUCT_INDEX_SIZE">
+          <type>
+            <UINT />
+          </type>
+          <initialValue>
+            <simpleValue value="16384" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> [-] slots of a conveyor's product index by id: a power of two, at least twice VISU_un_MAX_PRODUCTS</xhtml>
+          </documentation>
+        </variable>
+        <variable name="VISU_un_MAX_PRODUCT_TYPES">
+          <type>
+            <UINT />
+          </type>
+          <initialValue>
+            <simpleValue value="8" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> [-] product types per conveyor</xhtml>
+          </documentation>
+        </variable>
+        <variable name="VISU_un_MAX_ZONES">
+          <type>
+            <UINT />
+          </type>
+          <initialValue>
+            <simpleValue value="8" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> [-] zones per robot or detector</xhtml>
+          </documentation>
+        </variable>
+        <variable name="VISU_un_MAX_MOVERS">
+          <type>
+            <UINT />
+          </type>
+          <initialValue>
+            <simpleValue value="40" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> [-] movers per XTS gantry or loop</xhtml>
+          </documentation>
+        </variable>
+        <variable name="VISU_un_MAX_FINGERS">
+          <type>
+            <UINT />
+          </type>
+          <initialValue>
+            <simpleValue value="8" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> [-] fingers per gripper</xhtml>
+          </documentation>
+        </variable>
+        <variable name="VISU_un_MAX_BODIES">
+          <type>
+            <UINT />
+          </type>
+          <initialValue>
+            <simpleValue value="16" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> [-] bodies per detector</xhtml>
+          </documentation>
+        </variable>
+        <variable name="VISU_un_MAX_MODULES">
+          <type>
+            <UINT />
+          </type>
+          <initialValue>
+            <simpleValue value="64" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> [-] track modules per XTS gantry or loop</xhtml>
+          </documentation>
+        </variable>
+        <variable name="VISU_un_MAX_MACHINE_MESSAGES">
+          <type>
+            <UINT />
+          </type>
+          <initialValue>
+            <simpleValue value="32" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> [-] machine messages, active and gone, in the machine entry</xhtml>
+          </documentation>
+        </variable>
+        <variable name="VISU_un_INSTANCE_PATH_SKIP">
+          <type>
+            <UINT />
+          </type>
+          <initialValue>
+            <simpleValue value="2" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> [-] leading segments of an instance path that are not part of its symbol path: TwinCAT project and PLC project</xhtml>
+          </documentation>
+        </variable>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+            <Attributes>
+              <Attribute Name="qualified_only" Value="" />
+            </Attributes>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">(****************************************************************************************************&lt;br&gt;
+© Syntegon Group.&lt;br&gt;
+All rights reserved, also regarding any disposal, exploitation, reproduction, editing, distribution,&lt;br&gt;
+as well as in the event of applications for industrial property rights.&lt;br&gt;
+*****************************************************************************************************&lt;br&gt;
+DESCRIPTION:&lt;br&gt;
+Library parameters of Syn_Visu: array sizes of the interface structures.&lt;br&gt;
+****************************************************************************************************)
+{attribute 'qualified_only'}
+VAR_GLOBAL CONSTANT
+	VISU_un_MAX_MANIFEST_ENTRIES		: UINT := 32;	// [-] components in the manifest
+	VISU_un_MAX_PRODUCTS				: UINT := 4800;	// [-] products per conveyor
+	VISU_un_PRODUCT_INDEX_SIZE			: UINT := 16384;	// [-] slots of a conveyor's product index by id: a power of two, at least twice VISU_un_MAX_PRODUCTS
+	VISU_un_MAX_PRODUCT_TYPES			: UINT := 8;	// [-] product types per conveyor
+	VISU_un_MAX_ZONES					: UINT := 8;	// [-] zones per robot or detector
+	VISU_un_MAX_MOVERS					: UINT := 40;	// [-] movers per XTS gantry or loop
+	VISU_un_MAX_FINGERS					: UINT := 8;	// [-] fingers per gripper
+	VISU_un_MAX_BODIES					: UINT := 16;	// [-] bodies per detector
+	VISU_un_MAX_MODULES					: UINT := 64;	// [-] track modules per XTS gantry or loop
+	VISU_un_MAX_MACHINE_MESSAGES		: UINT := 32;	// [-] machine messages, active and gone, in the machine entry
+	VISU_un_INSTANCE_PATH_SKIP			: UINT := 2;	// [-] leading segments of an instance path that are not part of its symbol path: TwinCAT project and PLC project
+END_VAR</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>89ac434b-5a22-4258-bea0-17e2e37767be</ObjectId>
+          </data>
+        </addData>
+        <documentation>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml">***************************************************************************************************&lt;br&gt;
+© Syntegon Group.&lt;br&gt;
+All rights reserved, also regarding any disposal, exploitation, reproduction, editing, distribution,&lt;br&gt;
+as well as in the event of applications for industrial property rights.&lt;br&gt;
+*****************************************************************************************************&lt;br&gt;
+DESCRIPTION:&lt;br&gt;
+Library parameters of Syn_Visu: array sizes of the interface structures.&lt;br&gt;
+***************************************************************************************************</xhtml>
+        </documentation>
+      </globalVars>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Folder Name="DUTs">
+          <Object Name="E_VisuBodyRole" ObjectId="098f8cfe-181b-495b-8461-8c1761723639" />
+          <Object Name="E_VisuBodyShape" ObjectId="cef3152e-33d9-4752-a82d-81dbb85c25fd" />
+          <Object Name="E_VisuCartesianAxes" ObjectId="0eaa9017-b9fd-4527-b199-c75a0e309528" />
+          <Object Name="E_VisuComponentType" ObjectId="5fe424ae-47e7-4347-ba43-b69ed2ed1896" />
+          <Object Name="E_VisuMessageSeverity" ObjectId="52572bf1-d1c0-41f6-89c1-9f31aad0fe46" />
+          <Object Name="E_VisuModuleKind" ObjectId="29e1d178-9a17-4c00-846a-0b28501ed928" />
+          <Object Name="E_VisuProductShape" ObjectId="0e3ca791-a523-4aa0-961b-9b87f86249eb" />
+          <Object Name="E_VisuProductState" ObjectId="64577c8c-34a1-4bb1-a1c1-0d44c8d01688" />
+          <Object Name="E_VisuRunState" ObjectId="75cd1946-4b16-47ad-9b0d-d8abfef727b0" />
+          <Object Name="ST_VisuBody" ObjectId="77269e81-d403-4086-bf58-a193b7f0e425" />
+          <Object Name="ST_VisuBodyState" ObjectId="df8561b5-f5e4-4f07-bdec-3ac5c023b39d" />
+          <Object Name="ST_VisuCartesian" ObjectId="e64da32a-f121-486e-b094-8e65ebae2406" />
+          <Object Name="ST_VisuCartesianConfig" ObjectId="18b47416-e1a4-4b01-a968-98fa2be97861" />
+          <Object Name="ST_VisuCartesianState" ObjectId="3a3e1534-5861-4f26-8208-f4cbfa684132" />
+          <Object Name="ST_VisuConveyor" ObjectId="bd80f3b2-1ef4-41be-952b-58279511f4f9" />
+          <Object Name="ST_VisuConveyorConfig" ObjectId="22a951c6-fa54-4f7b-a3ef-19a9b8153bd3" />
+          <Object Name="ST_VisuConveyorState" ObjectId="8bcd356f-4d63-47a7-a327-a94cf9a0ff2e" />
+          <Object Name="ST_VisuDelta" ObjectId="f1ffe7ae-62d8-4786-adbc-0f6bd9b2b7aa" />
+          <Object Name="ST_VisuDeltaConfig" ObjectId="8de7830b-8fd5-4591-9561-69e8da135fb8" />
+          <Object Name="ST_VisuDeltaState" ObjectId="b9749b2c-cc76-421c-8b8d-a8b13fe1247b" />
+          <Object Name="ST_VisuDetector" ObjectId="c9b53f24-1087-4a2e-a3f8-e3fb6b96d78b" />
+          <Object Name="ST_VisuDetectorConfig" ObjectId="5516b7a9-7aca-46bc-8552-e9b0d3a35e2f" />
+          <Object Name="ST_VisuDetectorState" ObjectId="35c3b02e-dfa9-45cc-b473-69194de77248" />
+          <Object Name="ST_VisuFault" ObjectId="d69f0bfa-abcc-4f92-aef8-59f5c24f1700" />
+          <Object Name="ST_VisuFinger" ObjectId="105d6c3c-073d-47d8-b0c6-24cc6269dbd4" />
+          <Object Name="ST_VisuFingerState" ObjectId="8b376170-d812-4be6-8c74-d7d224b9dfd4" />
+          <Object Name="ST_VisuGantryMover" ObjectId="ec0d859f-034f-4815-a391-709c45b05754" />
+          <Object Name="ST_VisuLimitArea" ObjectId="2f71bba7-fc76-4d12-b7cf-6688fc968a22" />
+          <Object Name="ST_VisuLoopMover" ObjectId="8151884f-2382-4790-8709-2c76349c6e2f" />
+          <Object Name="ST_VisuMachine" ObjectId="037f9ed4-b68c-467f-b17e-229e82fc7352" />
+          <Object Name="ST_VisuMachineMessage" ObjectId="c413f05a-b053-48f4-bc1d-2716d0a6cddc" />
+          <Object Name="ST_VisuManifest" ObjectId="f2970120-750e-4367-80cb-e76dd2e1d114" />
+          <Object Name="ST_VisuManifestEntry" ObjectId="c2d04939-117c-4835-b659-8fbbadb68549" />
+          <Object Name="ST_VisuPlanarPose" ObjectId="7d4ef9b3-977d-4a92-ae2d-76dab781ea87" />
+          <Object Name="ST_VisuPose" ObjectId="40d26850-cdd1-4e05-a2c6-166fa3367ab7" />
+          <Object Name="ST_VisuPosition" ObjectId="d5e714bc-cb69-41a3-b67b-65a62f692fb9" />
+          <Object Name="ST_VisuProduct" ObjectId="e2da59ee-c73b-414a-81df-1b52d5414d95" />
+          <Object Name="ST_VisuProductType" ObjectId="4c0ceea2-04cb-411e-be16-0cab79c0df6b" />
+          <Object Name="ST_VisuStation" ObjectId="caa877bf-3613-4095-b747-1fa9c26c66d1" />
+          <Object Name="ST_VisuStationConfig" ObjectId="3c119141-19e8-44c3-b372-b47e50144695" />
+          <Object Name="ST_VisuStationState" ObjectId="2c658328-7d99-4aea-a8be-23a6c37e8180" />
+          <Object Name="ST_VisuTrackModule" ObjectId="56b61815-b9fa-4405-9904-64488335639b" />
+          <Object Name="ST_VisuTrackModuleState" ObjectId="d4ccfc84-8dcd-4636-9428-e0a151dd28ba" />
+          <Object Name="ST_VisuXtsGantry" ObjectId="4b6fcae5-7e81-4610-9da1-6ce7c703ab41" />
+          <Object Name="ST_VisuXtsGantryConfig" ObjectId="c8acad2a-492e-4cce-85fd-045c31f861e2" />
+          <Object Name="ST_VisuXtsGantryState" ObjectId="62cc2a4c-89f4-4659-8699-e54ffb3ac860" />
+          <Object Name="ST_VisuXtsLoop" ObjectId="b772884f-7335-4b6f-9d5e-b7296aeff97a" />
+          <Object Name="ST_VisuXtsLoopConfig" ObjectId="2c040c9d-8608-4a3d-a9ac-0693e5ee6642" />
+          <Object Name="ST_VisuXtsLoopState" ObjectId="4b93e942-c04d-4fb0-b5d8-af292e3f82d4" />
+          <Object Name="ST_VisuZone" ObjectId="0a88d6bc-bd16-493d-b476-096429b44384" />
+          <Object Name="ST_VisuWorkingArea" ObjectId="9cfdc47d-038c-4f90-a1af-2c4015c0e979" />
+        </Folder>
+        <Folder Name="GVLs">
+          <Object Name="VISU_GlobalConst" ObjectId="0de4c664-1612-4c48-b551-315b2ffe068d" />
+          <Object Name="VISU_GlobalConst_Param" ObjectId="89ac434b-5a22-4258-bea0-17e2e37767be" />
+        </Folder>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>
