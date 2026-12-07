@@ -107,6 +107,7 @@ step("Adding install scripts and docs");
 for (const file of ["install.ps1", "uninstall.ps1"]) cpSync(join(root, "deploy/windows", file), join(out, file));
 cpSync(join(root, "docs/deployment.md"), join(out, "DEPLOYMENT.md"));
 cpSync(join(root, "LICENSE"), join(out, "LICENSE"));
+cpSync(join(root, "THIRD-PARTY-NOTICES.txt"), join(out, "THIRD-PARTY-NOTICES.txt"));
 writeFileSync(join(out, "VERSION"), `${version}\n`);
 
 mkdirSync(join(out, "plc"));
