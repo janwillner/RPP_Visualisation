@@ -41,7 +41,7 @@ Figures of the last minute counted from what happened to the products: what each
 _Avoid_: KPIs, OEE (the visualisation does not know the machine's availability or quality)
 
 **Source**:
-One PLC runtime the visualisation reads, identified by its AmsNetId and ADS port. A machine may span several sources; all of them report in the same MCS, and component ids are unique only within one source.
+One PLC runtime the visualisation reads: a TwinCAT runtime identified by its AmsNetId and ADS port, or a Logix controller identified by its IP address and CIP path. A machine may span several sources; all of them report in the same MCS, and component ids are unique only within one source.
 _Avoid_: connection, target, IPC (an IPC may run several sources)
 
 **Manifest**:
@@ -62,6 +62,10 @@ The values of a component that change every PLC cycle, such as the belt position
 **PLC library guide**:
 What the gateway serves at `/docs` for PLC programmers: how to use the library `Syn_Visu` of the version it runs, with diagrams and the reference of every method. Programs that read the gateway get the JSON Schema of its messages at `/docs/schema.json`.
 _Avoid_: API documentation, API spec, Swagger
+
+**Logix library**:
+The library `Syn_Visu` for Rockwell Logix controllers: the same contract and methods as Add-On Instructions, of the same version, without XTS.
+_Avoid_: Rockwell library, AOI library, L5X (that is only its file format)
 
 ## Conveyors and products
 
