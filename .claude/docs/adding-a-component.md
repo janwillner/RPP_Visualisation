@@ -41,6 +41,9 @@ PLC steps go through the TwinCAT MCP tools. The compiler asks for most table ent
    `apps/gateway/test/fixture-machine.ts`.
 6. **Tests**: config and state arrive; `buildScene` tests for what it draws.
 
+A type that Logix machines have also gets a container in `CONTAINERS` (`logix/src/l5x.ts`), its AOIs and a new
+export and L5X (`.claude/rules/logix.md`); `logix/test/l5x.test.ts` fails for a non-XTS type without it.
+
 ## Configurator and parameter sets (ADR 0016, 0017)
 
 1. **Protocol**: the `COMPONENT_SCHEMAS` entry lists its `parameters` (pose, origin shift and what is set up per
