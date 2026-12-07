@@ -20,14 +20,15 @@ internal static class ValueConverter
             // No type information (e.g. type not in the loader): fall back on the type name.
             return ConvertPrimitive(symbol.TypeName, data) ?? throw new InvalidOperationException($"No type information for {symbol.TypeName}");
         }
-        if (!changes || !symbol.CountedArrays.Any(a => a.IdOffset != null)) return Convert(symbol.DataType, data);
+        var read = symbol.Read;
+        if (!changes || !read.Arrays.Any(a => a.IdOffset != null)) return Convert(symbol.DataType, data);
         var type = symbol.DataType;
         while (type is IAliasType alias && alias.BaseType != null) type = alias.BaseType;
         if (type is not IStructType structure) return Convert(symbol.DataType, data);
         return ConvertStruct(structure, data, (IMember member, ReadOnlySpan<byte> slice, int count) =>
         {
-            int k = symbol.CountedArrays.ToList().FindIndex(a => a.Offset == member.ByteOffset && a.IdOffset != null);
-            return k < 0 ? null : ChangedEntries((IArrayType)member.DataType!, slice, count, symbol.CountedArrays[k].IdOffset!.Value, symbol.PreviousEntries[k]);
+            int k = read.Arrays.ToList().FindIndex(a => a.Offset == member.ByteOffset && a.IdOffset != null);
+            return k < 0 ? null : ChangedEntries((IArrayType)member.DataType!, slice, count, read.Arrays[k].IdOffset!.Value, read.Previous(k));
         });
     }
 
@@ -78,44 +79,11 @@ internal static class ValueConverter
         return obj;
     }
 
-    /// <summary>A counted array of an ADS symbol as changes.</summary>
+    /// <summary>A counted array of an ADS symbol as changes (<see cref="CountedRead.Changes"/>).</summary>
     private static JsonObject ChangedEntries(IArrayType arrayType, ReadOnlySpan<byte> data, int count, int idOffset, Dictionary<uint, byte[]> previous)
     {
         var elementType = arrayType.ElementType ?? throw new InvalidOperationException($"No element type for {arrayType.Name}");
-        return ChangedEntries(data, count, elementType.ByteSize, idOffset, previous, entry => Convert(elementType, entry));
-    }
-
-    /// <summary>Converts one entry of a register.</summary>
-    public delegate JsonNode? EntryConverter(ReadOnlySpan<byte> entry);
-
-    /// <summary>
-    /// A register of entries of <paramref name="size"/> bytes as changes (ADR 0013), whatever the PLC's type system:
-    /// the ids of its first <paramref name="count"/> entries and the entries whose bytes differ from
-    /// <paramref name="previous"/>, converted by <paramref name="convert"/>; <paramref name="previous"/> then holds this
-    /// read's entries.
-    /// </summary>
-    public static JsonObject ChangedEntries(ReadOnlySpan<byte> data, int count, int size, int idOffset, Dictionary<uint, byte[]> previous, EntryConverter convert)
-    {
-        count = Math.Min(count, data.Length / size);
-        var ids = new JsonArray();
-        var changed = new JsonArray();
-        var next = new Dictionary<uint, byte[]>(count);
-        for (int i = 0; i < count; i++)
-        {
-            var entry = data.Slice(i * size, size);
-            uint id = BinaryPrimitives.ReadUInt32LittleEndian(entry[idOffset..]);
-            ids.Add(JsonValue.Create(id));
-            if (previous.TryGetValue(id, out var before) && entry.SequenceEqual(before))
-            {
-                next[id] = before;
-                continue;
-            }
-            next[id] = entry.ToArray();
-            changed.Add(convert(entry));
-        }
-        previous.Clear();
-        foreach (var (id, bytes) in next) previous[id] = bytes;
-        return new JsonObject { ["$ids"] = ids, ["$changed"] = changed };
+        return CountedRead.Changes(data, count, elementType.ByteSize, idOffset, previous, entry => Convert(elementType, entry));
     }
 
     /// <summary>The first <paramref name="limit"/> entries of an array (all of them if it is larger than the array).</summary>
@@ -140,19 +108,8 @@ internal static class ValueConverter
         if (CountMemberName(arrayName) is not { } countName) return int.MaxValue;
         var countMember = members.FirstOrDefault(m => string.Equals(m.InstanceName, countName, StringComparison.OrdinalIgnoreCase));
         if (countMember?.DataType == null || countMember.ByteOffset + countMember.ByteSize > data.Length) return int.MaxValue;
-        var raw = data.Slice(countMember.ByteOffset, countMember.ByteSize);
         bool signed = countMember.DataType.Name.ToUpperInvariant() is "SINT" or "INT" or "DINT" or "LINT";
-        long value = (raw.Length, signed) switch
-        {
-            (1, true) => (sbyte)raw[0],
-            (1, false) => raw[0],
-            (2, true) => BinaryPrimitives.ReadInt16LittleEndian(raw),
-            (2, false) => BinaryPrimitives.ReadUInt16LittleEndian(raw),
-            (4, true) => BinaryPrimitives.ReadInt32LittleEndian(raw),
-            (4, false) => BinaryPrimitives.ReadUInt32LittleEndian(raw),
-            _ => long.MaxValue, // not an integer count: keep the whole array
-        };
-        return (int)Math.Clamp(value, 0, int.MaxValue);
+        return Counts.Read(data.Slice(countMember.ByteOffset, countMember.ByteSize), signed);
     }
 
     /// <summary>

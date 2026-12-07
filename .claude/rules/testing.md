@@ -29,7 +29,8 @@ page), never on internals. Commands: `.claude/docs/commands.md`.
   component type, gripper layout, live reconciliation, writing) over `FakeGateway`; drafts and fake PLCs hold the
   components of `test/sample-components.ts`.
 - **Simulator**: the `Simulator` (`simulator.test.ts`) over `FakeGateway`.
-- **Bridge** (xUnit, `pnpm test:bridge`): the EtherNet/IP driver through its requests against `FakeController`
+- **Bridge** (xUnit, `pnpm test:bridge`): the counted read at its interface (`CountedReadTests`), and the
+  EtherNet/IP driver through its requests against `FakeController`
   (`apps/ads-bridge-tests`), which answers listings, templates and tag bytes in libplctag's layout.
   `apps/gateway/test/eip-bridge.test.ts` runs the built bridge against libplctag's `ab_server` when `AB_SERVER`
   names it.

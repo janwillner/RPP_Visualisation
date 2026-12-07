@@ -13,4 +13,9 @@
     <PackageReference Include="libplctag" Version="1.6.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- The tests reach the counted read, an internal module, at its own interface. -->
+    <InternalsVisibleTo Include="AdsBridge.Tests" />
+  </ItemGroup>
+
 </Project>

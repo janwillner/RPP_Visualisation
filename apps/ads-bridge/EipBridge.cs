@@ -34,7 +34,7 @@ public sealed class EipBridge(ICipReader cip, TimeProvider? clock = null) : IReq
     private readonly Dictionary<string, (Dictionary<string, LogixTag> Tags, DateTimeOffset Read)> _listings = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<int, LogixTemplate> _templates = new();
     private readonly Dictionary<string, ResolvedTag> _resolved = new();
-    private string? _changesSession;
+    private readonly ChangesSession _session = new();
     private LogixValues? _values;
     private LogixValues Values => _values ??= new(Template);
 
@@ -57,7 +57,7 @@ public sealed class EipBridge(ICipReader cip, TimeProvider? clock = null) : IReq
         _listings.Clear();
         _templates.Clear();
         _resolved.Clear();
-        _changesSession = null;
+        _session.Reset();
         cip.Reset();
     }
 
@@ -126,19 +126,32 @@ public sealed class EipBridge(ICipReader cip, TimeProvider? clock = null) : IReq
             count = member.IsArray ? member.Count : 0;
         }
         string name = Values.NameOf(type);
-        return _resolved[path] = new ResolvedTag(path, type, count, count > 0 ? $"ARRAY [0..{count - 1}] OF {name}" : name, CountedArrays(type, count));
+        // A register is read in blocks of 64 entries: a libplctag tag per element count changes only every few dozen products.
+        var read = new CountedRead(Values.SizeOf(type) * Math.Max(1, count), CountedArrays(type, count), block: 64);
+        return _resolved[path] = new ResolvedTag(path, type, count, count > 0 ? $"ARRAY [0..{count - 1}] OF {name}" : name, read);
     }
 
-    /// <summary>The large counted arrays of a structure, read only as far as their count (see <see cref="ReadPlan"/>).</summary>
-    private List<LogixMember> CountedArrays(ushort type, int count)
+    /// <summary>
+    /// The large counted arrays of a structure, from its template, as the counted read describes them: those with an
+    /// integer count member of 1, 2 or 4 bytes (as over ADS, ReadPlan.CountedArrays).
+    /// </summary>
+    private List<CountedArray> CountedArrays(ushort type, int count)
     {
         if (count != 0 || !CipType.IsStruct(type)) return [];
         var t = Template(CipType.TemplateId(type));
         if (t.IsString) return [];
-        return t.Members
-            .Where(m => m.IsArray && m.Count * Values.SizeOf(m.ElementType) >= ReadPlan.MinSplitBytes
-                && ValueConverter.CountMemberName(m.Name) is { } c && t.Member(c) != null)
-            .ToList();
+        var arrays = new List<CountedArray>();
+        foreach (var m in t.Members)
+        {
+            int elementSize = Values.SizeOf(m.ElementType);
+            if (!m.IsArray || m.Count * elementSize < ReadPlan.MinSplitBytes) continue;
+            if (ValueConverter.CountMemberName(m.Name) is not { } name || t.Member(name) is not { IsArray: false } counter) continue;
+            int countSize = CipType.IsStruct(counter.ElementType) ? 0 : CipType.AtomicSize(counter.ElementType);
+            if (countSize is not (1 or 2 or 4)) continue;
+            bool signed = (byte)counter.ElementType is 0xC2 or 0xC3 or 0xC4;
+            arrays.Add(new CountedArray(m.Name, m.Offset, elementSize, m.Count, counter.Offset, countSize, signed, Values.IdOffset(m.ElementType)));
+        }
+        return arrays;
     }
 
     /// <summary>
@@ -149,19 +162,14 @@ public sealed class EipBridge(ICipReader cip, TimeProvider? clock = null) : IReq
     private JsonArray SumRead(IReadOnlyList<string> paths, string? changes = null)
     {
         var tags = paths.Select(p => Resolve(p) ?? throw new SymbolNotFoundException(p)).ToList();
-        for (bool fits = false; !fits;)
+        CountedRead.ReadUntilCountsFit(tags.Distinct().Select(t => t.Read).ToList(), () =>
         {
             // Each tag once, even when named twice or read as a whole and in parts: one read of a libplctag tag at a time.
             var reads = tags.Distinct().SelectMany(t => t.Parts(Values)).GroupBy(r => (r.Name, r.Count)).ToList();
             var results = Task.WhenAll(reads.Select(g => cip.ReadAsync(g.Key.Name, g.Key.Count))).GetAwaiter().GetResult();
             for (int i = 0; i < reads.Count; i++) foreach (var read in reads[i]) read.Store(results[i]);
-            fits = tags.All(t => t.UpdateEntries(Values));
-        }
-        if (changes != null && changes != _changesSession)
-        {
-            _changesSession = changes;
-            foreach (var t in _resolved.Values) foreach (var previous in t.Previous.Values) previous.Clear();
-        }
+        });
+        _session.Enter(changes, _resolved.Values.Select(t => t.Read));
         var result = new JsonArray();
         foreach (var t in tags) result.Add(t.Convert(Values, changes != null));
         return result;
@@ -171,77 +179,48 @@ public sealed class EipBridge(ICipReader cip, TimeProvider? clock = null) : IReq
 /// <summary>One read of a tag: a name and element count, and where its bytes go.</summary>
 internal sealed record CipRead(string Name, int Count, Action<byte[]> Store);
 
-/// <summary>A resolved tag path: its type, element count (0 = no array), its counted arrays and its last bytes.</summary>
-internal sealed class ResolvedTag(string path, ushort type, int count, string typeName, IReadOnlyList<LogixMember> countedArrays)
+/// <summary>A resolved tag path: its type, element count (0 = no array) and the counted read of its bytes.</summary>
+internal sealed class ResolvedTag(string path, ushort type, int count, string typeName, CountedRead read)
 {
     public string TypeName => typeName;
 
-    /// <summary>Per counted array the entries to read next; the first read takes the reserve only.</summary>
-    private readonly int[] _entries = countedArrays.Select(a => Block(0, a.Count)).ToArray();
+    public CountedRead Read => read;
 
-    /// <summary>
-    /// Entries to read after a count: the reserve, rounded up to blocks of 64, so the read (a libplctag tag per element
-    /// count) changes only every few dozen products, not with every one.
-    /// </summary>
-    private static int Block(int count, int capacity) => Math.Min(capacity, (ReadPlan.WithReserve(count, capacity) + 63) / 64 * 64);
-
-    /// <summary>Per counted array its entries of the previous read as changes, by id (ADR 0013).</summary>
-    public Dictionary<string, Dictionary<uint, byte[]>> Previous { get; } = countedArrays.ToDictionary(a => a.Name, _ => new Dictionary<uint, byte[]>());
-
-    private byte[]? _buffer;
-
+    /// <summary>The reads that fill the buffer: the tag whole, or a structure with a counted array member by member.</summary>
     public IEnumerable<CipRead> Parts(LogixValues values)
     {
-        int size = values.SizeOf(type) * Math.Max(1, count);
-        if (_buffer?.Length != size) _buffer = new byte[size];
-        var buffer = _buffer;
-        if (countedArrays.Count == 0)
+        var buffer = read.Buffer;
+        if (read.Arrays.Count == 0)
         {
-            yield return new CipRead(path, Math.Max(1, count), bytes => Copy(bytes, buffer, 0, size, path));
+            yield return new CipRead(path, Math.Max(1, count), bytes => Copy(bytes, buffer, 0, buffer.Length, path));
             yield break;
         }
-        // Member by member: a counted array as far as needed, every other member whole.
+        // Member by member: a counted array as far as the counted read asks, every other member whole.
         var t = values.TemplateOf(type);
         foreach (var m in t.Members)
         {
             if (m.Hidden) continue;
-            int k = countedArrays.ToList().FindIndex(a => a.Name == m.Name);
             if (m.IsBool)
             {
                 yield return new CipRead($"{path}.{m.Name}", 1, bytes => SetBit(buffer, m, bytes));
                 continue;
             }
             int elementSize = values.SizeOf(m.ElementType);
+            int k = read.Arrays.ToList().FindIndex(a => a.Name == m.Name);
             if (k < 0)
             {
                 yield return new CipRead($"{path}.{m.Name}", m.Count, bytes => Copy(bytes, buffer, m.Offset, m.Count * elementSize, $"{path}.{m.Name}"));
                 continue;
             }
-            int n = _entries[k];
+            int n = read.EntriesToRead(k);
             if (n > 0) yield return new CipRead($"{path}.{m.Name}[0]", n, bytes => Copy(bytes, buffer, m.Offset, n * elementSize, $"{path}.{m.Name}"));
         }
     }
 
-    /// <summary>Takes the counts just read; false if one outgrew the entries read, so the tag must be read again.</summary>
-    public bool UpdateEntries(LogixValues values)
-    {
-        if (countedArrays.Count == 0) return true;
-        var t = values.TemplateOf(type);
-        bool fits = true;
-        for (int k = 0; k < countedArrays.Count; k++)
-        {
-            int capacity = countedArrays[k].Count;
-            int counted = Math.Min(capacity, LogixValues.CountOf(t, countedArrays[k].Name, _buffer!));
-            if (counted > _entries[k]) fits = false;
-            _entries[k] = Block(counted, capacity);
-        }
-        return fits;
-    }
-
     public JsonNode? Convert(LogixValues values, bool changes) =>
-        changes && countedArrays.Count > 0
-            ? values.Struct(values.TemplateOf(type), _buffer!, Previous)
-            : values.Convert(type, _buffer!, count);
+        changes && read.Arrays.Count > 0
+            ? values.Struct(values.TemplateOf(type), read.Buffer, read)
+            : values.Convert(type, read.Buffer, count);
 
     private static void Copy(byte[] bytes, byte[] buffer, int offset, int length, string name)
     {
