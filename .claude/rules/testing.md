@@ -29,6 +29,8 @@ page), never on internals. Commands: `.claude/docs/commands.md`.
   component type, gripper layout, live reconciliation, writing) over `FakeGateway`; drafts and fake PLCs hold the
   components of `test/sample-components.ts`.
 - **Simulator**: the `Simulator` (`simulator.test.ts`) over `FakeGateway`.
+- **Logix**: the generated L5X (`logix/test/l5x.test.ts`), its zero-valued tags mapped by the gateway's own
+  `mapConfig` / `mapState` / `mapPlc`.
 
 `FakeConnection` / `FakeGateway` come from `@rpp/machine-view/testing`: the real `GatewayLive` over a fake socket
 that records commands and answers them. A new configuration makes `GatewayLive` drop that source's parameter sets, as

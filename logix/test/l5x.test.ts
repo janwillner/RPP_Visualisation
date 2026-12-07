@@ -67,6 +67,15 @@ describe("Syn_Visu L5X", () => {
     expect(() => mapPlc(MachineSchema, zero("ST_VisuMachine"))).not.toThrow();
   });
 
+  it("holds every manifest member discovery reads", () => {
+    const members = (type: string) => byName.get(type)?.Members.Member.map((m) => m.Name);
+    // As ST_VisuManifest and ST_VisuManifestEntry in apps/gateway/src/plc-contract.ts.
+    expect(members("ST_VisuManifest")).toEqual(
+      expect.arrayContaining(["nProtocolVersion", "nConfigVersion", "sLibraryVersion", "nCount", "aEntries", "aMarkNames"]),
+    );
+    expect(members("ST_VisuManifestEntry")).toEqual(expect.arrayContaining(["nId", "eType", "sName", "sPath"]));
+  });
+
   it("defines every data type before a member uses it", () => {
     const defined = new Set<string>(["BIT", "SINT", "INT", "DINT", "LINT", "USINT", "UINT", "UDINT", "ULINT", "REAL", "LREAL"]);
     for (const t of dataTypes) {

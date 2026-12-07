@@ -22,6 +22,9 @@ paths:
   structure the gateway reads, and `sPath`, the tag path the application sets.
 - Tags: `GVL_Visu_stManifest`, `GVL_Visu_stMachine` (Logix has no GVL and no dots in tag names).
 - The L5X is one rung (`NOP();`) with every data type and tag as its context: importing the rung adds them.
+- Array capacities are the defaults of `VISU_GlobalConst_Param`; a Logix application cannot change them.
+- Until the AOIs (#68) are in, the L5X in `plc/library/` holds only the data types and is not released: the next
+  `Syn_Visu` release ships the first complete one.
 
 ## Seam and tests
 

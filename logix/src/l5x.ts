@@ -31,7 +31,7 @@ export function generateL5x(exportXml: string): string {
   containers.forEach(([, members]) => members.forEach((m) => visit(m.type)));
   Object.values(TAGS).forEach((t) => visit({ kind: "derived", name: t.type }));
 
-  const toLogix = (type: PlcType): { dataType: string; dimension: number } => {
+  const toLogix = (type: PlcType): LogixType => {
     switch (type.kind) {
       case "atomic":
         return { dataType: type.name, dimension: 0 };
@@ -120,6 +120,12 @@ interface Variable {
   name: string;
   type: PlcType;
   doc: string | undefined;
+}
+
+/** A member's Logix data type and array size (0 = no array). */
+interface LogixType {
+  dataType: string;
+  dimension: number;
 }
 
 interface PlcExport {
@@ -215,16 +221,17 @@ function stringDataType(length: number): string {
 
 const ATOMIC_RADIX: Record<string, string> = { LREAL: "Float", REAL: "Float" };
 
-function structDataType(name: string, members: Variable[], toLogix: (t: PlcType) => { dataType: string; dimension: number }): string {
+function structDataType(name: string, members: Variable[], toLogix: (t: PlcType) => LogixType): string {
   const lines: string[] = [];
+  const attributes = `ExternalAccess="Read/Write"`;
   let host: { name: string; bits: number } | undefined;
   let hosts = 0;
   for (const m of members) {
     const { dataType, dimension } = toLogix(m.type);
-    const attributes = `ExternalAccess="Read/Write"`;
     if (dataType === "BOOL") {
       if (dimension > 0) throw new Error(`${name}.${m.name}: BOOL arrays are not supported`);
-      // Consecutive BOOLs share a hidden SINT, eight to one, as Studio 5000 exports them.
+      // Consecutive BOOLs share a hidden SINT, eight to one, named ZZZZZZZZZZ + the type's start + a counter as
+      // Studio 5000 names them in its own exports.
       if (!host || host.bits === 8) {
         host = { name: `ZZZZZZZZZZ${name.slice(0, 10)}${hosts++}`, bits: 0 };
         lines.push(`<Member Name="${host.name}" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ${attributes}/>`);
