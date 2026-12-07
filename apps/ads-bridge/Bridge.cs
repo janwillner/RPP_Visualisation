@@ -33,28 +33,8 @@ public interface IRequestHandler : IDisposable
     void Reset();
 }
 
-/// <summary>
-/// Address and type information of one resolved symbol, with its counted arrays and how many entries of each the next
-/// read fetches (from the previous count; see <see cref="ReadPlan"/>).
-/// </summary>
-internal sealed record ResolvedSymbol(
-    uint IndexGroup,
-    uint IndexOffset,
-    int ByteSize,
-    string TypeName,
-    IDataType? DataType,
-    IReadOnlyList<CountedArray> CountedArrays,
-    int[] EntriesToRead)
-{
-    /// <summary>
-    /// The symbol's bytes, kept from read to read: a register of a few hundred KB is not allocated anew every cycle.
-    /// Every byte the conversion uses is read again each time; entries beyond a count may be stale but are never used.
-    /// </summary>
-    public byte[] Buffer { get; } = new byte[ByteSize];
-
-    /// <summary>Per counted array its entries of the previous read as changes, by id (ADR 0013).</summary>
-    public Dictionary<uint, byte[]>[] PreviousEntries { get; } = CountedArrays.Select(_ => new Dictionary<uint, byte[]>()).ToArray();
-}
+/// <summary>Address and type information of one resolved symbol, and the counted read of its bytes.</summary>
+internal sealed record ResolvedSymbol(uint IndexGroup, uint IndexOffset, int ByteSize, string TypeName, IDataType? DataType, CountedRead Read);
 
 /// <summary>Handles gateway requests against one ADS target. Not thread-safe; requests are processed in order.</summary>
 public sealed class Bridge(BridgeOptions options) : IRequestHandler
@@ -66,8 +46,7 @@ public sealed class Bridge(BridgeOptions options) : IRequestHandler
     private ISymbolLoader? _loader;
     private readonly Dictionary<string, ResolvedSymbol> _symbols = new();
     private bool _symbolsChanged;
-    /// <summary>The session registers are read as changes in; another one starts with every entry.</summary>
-    private string? _changesSession;
+    private readonly ChangesSession _session = new();
 
     public JsonNode? Handle(JsonObject request)
     {
@@ -86,7 +65,7 @@ public sealed class Bridge(BridgeOptions options) : IRequestHandler
     public void Reset()
     {
         _symbols.Clear();
-        _changesSession = null;
+        _session.Reset();
         _loader = null;
         _client?.Dispose();
         _client = null;
@@ -121,10 +100,8 @@ public sealed class Bridge(BridgeOptions options) : IRequestHandler
         if (error != AdsErrorCode.NoError) throw new AdsErrorException($"Reading symbol {path} failed", error);
         if (symbol == null) return null;
         Loader().DataTypes.TryGetType(symbol.TypeName, out IDataType? dataType);
-        var arrays = ReadPlan.CountedArrays(symbol.IndexGroup, dataType);
-        // The first read takes the reserve only; it learns the counts.
-        var entries = arrays.Select(a => ReadPlan.WithReserve(0, a.Capacity)).ToArray();
-        var resolved = new ResolvedSymbol(symbol.IndexGroup, symbol.IndexOffset, symbol.ByteSize, symbol.TypeName, dataType, arrays, entries);
+        var read = new CountedRead(symbol.ByteSize, ReadPlan.CountedArrays(symbol.IndexGroup, dataType));
+        var resolved = new ResolvedSymbol(symbol.IndexGroup, symbol.IndexOffset, symbol.ByteSize, symbol.TypeName, dataType, read);
         _symbols[path] = resolved;
         return resolved;
     }
@@ -156,40 +133,20 @@ public sealed class Bridge(BridgeOptions options) : IRequestHandler
             throw new InvalidOperationException("PLC symbols changed (download or online change); rediscovering");
         }
         var symbols = paths.Select(Require).ToList();
-        var buffers = symbols.Select(s => s.Buffer).ToList();
+        var buffers = symbols.Select(s => s.Read.Buffer).ToList();
 
-        // One sum-read: each symbol whole, its counted arrays as far as the previous count plus a reserve. If a register
-        // counts more entries than were read (many added at once), everything is read again with the new count: reading
-        // only the missing entries later could mix two PLC cycles, with entries moved up in between.
-        for (bool fits = false; !fits;)
+        // One sum-read: each symbol whole, its counted arrays as far as the counted read asks.
+        CountedRead.ReadUntilCountsFit(symbols.Select(s => s.Read).ToList(), () =>
         {
             var parts = new List<(int Symbol, Segment Segment)>();
             for (int i = 0; i < symbols.Count; i++)
             {
-                foreach (var segment in ReadPlan.Segments(symbols[i].ByteSize, symbols[i].CountedArrays, symbols[i].EntriesToRead))
-                    parts.Add((i, segment));
+                foreach (var segment in ReadPlan.Segments(symbols[i].Read)) parts.Add((i, segment));
             }
             ReadParts(symbols, buffers, parts, paths);
+        });
 
-            fits = true;
-            for (int i = 0; i < symbols.Count; i++)
-            {
-                var arrays = symbols[i].CountedArrays;
-                for (int k = 0; k < arrays.Count; k++)
-                {
-                    // Counts are clamped to the capacity, so a second pass reads at least every counted entry.
-                    int count = arrays[k].CountIn(buffers[i]);
-                    if (count > symbols[i].EntriesToRead[k]) fits = false;
-                    symbols[i].EntriesToRead[k] = ReadPlan.WithReserve(count, arrays[k].Capacity);
-                }
-            }
-        }
-
-        if (changes != null && changes != _changesSession)
-        {
-            _changesSession = changes;
-            foreach (var symbol in _symbols.Values) foreach (var previous in symbol.PreviousEntries) previous.Clear();
-        }
+        _session.Enter(changes, _symbols.Values.Select(s => s.Read));
         var result = new JsonArray();
         for (int i = 0; i < symbols.Count; i++) result.Add(ValueConverter.Convert(symbols[i], buffers[i], changes != null));
         return result;

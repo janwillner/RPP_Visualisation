@@ -22,11 +22,8 @@ internal sealed class LogixValues(Func<int, LogixTemplate> template)
         return array;
     }
 
-    /// <summary>
-    /// A structure whose counted arrays may come as changes: <paramref name="registers"/> holds per array member (by
-    /// name) the entries of the previous read by id, or nothing to convert it whole.
-    /// </summary>
-    public JsonObject Struct(LogixTemplate t, ReadOnlySpan<byte> data, IReadOnlyDictionary<string, Dictionary<uint, byte[]>>? registers = null)
+    /// <summary>A structure whose counted arrays come as changes when a counted read is given (ADR 0013).</summary>
+    public JsonObject Struct(LogixTemplate t, ReadOnlySpan<byte> data, CountedRead? read = null)
     {
         var obj = new JsonObject();
         foreach (var m in t.Members)
@@ -45,8 +42,9 @@ internal sealed class LogixValues(Func<int, LogixTemplate> template)
                 continue;
             }
             int count = Math.Min(m.Count, CountOf(t, m.Name, data));
-            obj[m.Name] = registers != null && registers.TryGetValue(m.Name, out var previous) && IdOffset(m.ElementType) is { } idOffset
-                ? ValueConverter.ChangedEntries(slice, count, size, idOffset, previous, entry => Scalar(m.ElementType, entry))
+            int k = read == null ? -1 : read.Arrays.ToList().FindIndex(a => a.Name == m.Name && a.IdOffset != null);
+            obj[m.Name] = k >= 0
+                ? CountedRead.Changes(slice, count, size, read!.Arrays[k].IdOffset!.Value, read.Previous(k), entry => Scalar(m.ElementType, entry))
                 : Convert(m.ElementType, slice, count);
         }
         return obj;
@@ -72,18 +70,10 @@ internal sealed class LogixValues(Func<int, LogixTemplate> template)
     {
         var member = ValueConverter.CountMemberName(arrayName) is { } name ? t.Member(name) : null;
         if (member == null || member.IsArray || CipType.IsStruct(member.ElementType)) return int.MaxValue;
-        var raw = data.Slice(member.Offset, CipType.AtomicSize(member.ElementType));
-        long value = (byte)member.ElementType switch
-        {
-            0xC2 => (sbyte)raw[0],
-            0xC6 => raw[0],
-            0xC3 => BinaryPrimitives.ReadInt16LittleEndian(raw),
-            0xC7 => BinaryPrimitives.ReadUInt16LittleEndian(raw),
-            0xC4 => BinaryPrimitives.ReadInt32LittleEndian(raw),
-            0xC8 => BinaryPrimitives.ReadUInt32LittleEndian(raw),
-            _ => int.MaxValue, // not an integer count: keep the whole array
-        };
-        return (int)Math.Clamp(value, 0, int.MaxValue);
+        // Only a SINT to UDINT is a count; anything else keeps the whole array.
+        if ((byte)member.ElementType is not (0xC2 or 0xC3 or 0xC4 or 0xC6 or 0xC7 or 0xC8)) return int.MaxValue;
+        bool signed = (byte)member.ElementType is 0xC2 or 0xC3 or 0xC4;
+        return Counts.Read(data.Slice(member.Offset, CipType.AtomicSize(member.ElementType)), signed);
     }
 
     private JsonNode? Scalar(ushort type, ReadOnlySpan<byte> data)
