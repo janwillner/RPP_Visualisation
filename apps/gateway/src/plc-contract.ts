@@ -21,9 +21,15 @@ export const MACHINE_PATH = machinePath(MANIFEST_PATH);
 /** PLC data type of the machine entry, checked during discovery. */
 export const PLC_MACHINE_TYPE = "ST_VisuMachine";
 
-/** The machine entry's symbol path in the GVL of a manifest at `manifestPath`. */
+/**
+ * The manifest of a Logix controller (ADR 0026): a controller tag, as Logix has no GVL and no dots in tag names. Its
+ * machine entry is `GVL_Visu_stMachine`.
+ */
+export const LOGIX_MANIFEST_PATH = "GVL_Visu_stManifest";
+
+/** The machine entry's symbol path in the GVL of a manifest at `manifestPath`, or next to a Logix manifest tag. */
 export function machinePath(manifestPath: string): string {
-  return manifestPath.replace(/[^.]+$/, "stMachine");
+  return manifestPath.includes(".") ? manifestPath.replace(/[^.]+$/, "stMachine") : manifestPath.replace(/stManifest$/, "stMachine");
 }
 
 /** E_VisuComponentType: the manifest's component type; the gateway's `COMPONENTS` says which type each value is. */

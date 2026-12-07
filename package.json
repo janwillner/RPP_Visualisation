@@ -17,6 +17,7 @@
     "test:watch": "vitest",
     "bench": "vitest bench --run",
     "build:bridge": "dotnet build apps/ads-bridge -c Release",
+    "test:bridge": "dotnet test apps/ads-bridge-tests",
     "package": "node scripts/package.mjs",
     "test:e2e": "pnpm --filter @rpp/visualisation test:e2e && pnpm --filter @rpp/configurator test:e2e && pnpm --filter @rpp/simulator test:e2e"
   },

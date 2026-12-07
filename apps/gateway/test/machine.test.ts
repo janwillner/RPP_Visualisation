@@ -3,7 +3,7 @@ import { GatewayMessageSchema, type GatewayMessage, type MachineReport } from "@
 import { createGateway } from "../src/gateway";
 import { InMemoryPlc } from "../src/in-memory-plc";
 import { conveyor, defineMachine, defineMachineEntry, machineMessage, type MachineComponent } from "../src/plc-builders";
-import { E_VisuMessageSeverity, E_VisuRunState, MACHINE_PATH, type ST_VisuMachine } from "../src/plc-contract";
+import { E_VisuMessageSeverity, E_VisuRunState, LOGIX_MANIFEST_PATH, MACHINE_PATH, type ST_VisuMachine } from "../src/plc-contract";
 
 const infeed: MachineComponent = { id: 10, name: "Infeed", path: "MAIN.stInfeed", kind: "conveyor", value: conveyor() };
 
@@ -134,5 +134,18 @@ describe("machine run state and machine messages (protocol 22)", () => {
     expect(config).toMatchObject({ components: [{ id: 10 }] });
     expect(config?.kind === "config" && config.errors.map((e) => e.path)).toEqual([MACHINE_PATH]);
     expect(t.reports()).toEqual([]);
+  });
+
+  it("reads a Logix controller's machine entry, the tag GVL_Visu_stMachine next to GVL_Visu_stManifest (ADR 0026)", async () => {
+    const plc = new InMemoryPlc();
+    defineMachine(plc, [infeed], { manifestPath: LOGIX_MANIFEST_PATH });
+    defineMachineEntry(plc, { eRunState: E_VisuRunState.RUNNING }, "GVL_Visu_stMachine");
+    const gateway = createGateway({ plc, sourceId: "logix", manifestPath: LOGIX_MANIFEST_PATH });
+    const reports: MachineReport[] = [];
+    gateway.subscribe((m) => m.kind === "machine" && reports.push(m));
+
+    await gateway.cycle();
+
+    expect(reports).toMatchObject([{ sourceId: "logix", runState: "running" }]);
   });
 });

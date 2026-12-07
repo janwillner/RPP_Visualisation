@@ -21,6 +21,10 @@ const NODE_VERSION = "v24.22.2";
 const NODE_SHA256 = "1c331340fa6cac5e4294725959070a143fa0507195a78ad77eed7943f719aac9";
 const WINSW_URL = "https://github.com/winsw/winsw/releases/download/v2.12.0/WinSW-x64.exe";
 const WINSW_SHA256 = "05b82d46ad331cc16bdc00de5c6332c1ef818df8ceefcd49c726553209b3a0da";
+// Node's own LICENSE of that version (node.exe and the libraries in it), for the third-party notices.
+const NODE_LICENSE_SHA256 = "5888dbb9a1d2b18f2c3e6c5f6af1b39de658372b402a0577b002777f14c62ace";
+// The npm projects whose production dependencies end up in gateway.mjs and web/.
+const BUNDLED_PROJECTS = ["@rpp/gateway", "@rpp/visualisation", "@rpp/configurator", "@rpp/simulator"];
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 // The guide the gateway shows at /docs and the folder of its diagrams; keep in step with apps/gateway/src/docs-texts.ts.
@@ -93,6 +97,9 @@ run("dotnet", [
   "-o", bridgeOut,
 ]);
 cpSync(join(bridgeOut, "AdsBridge.exe"), join(out, "AdsBridge.exe"));
+// libplctag for EtherNet/IP sources (ADR 0025): written next to the exe once here, so the service never extracts it.
+run(join(bridgeOut, "AdsBridge.exe"), ["--extract-native"]);
+cpSync(join(bridgeOut, "plctag.dll"), join(out, "plctag.dll"));
 
 step(`Adding Node ${NODE_VERSION}`);
 cpSync(await download(`https://nodejs.org/dist/${NODE_VERSION}/win-x64/node.exe`, `node-${NODE_VERSION}.exe`, NODE_SHA256), join(out, "node.exe"));
@@ -104,6 +111,14 @@ step("Adding install scripts and docs");
 for (const file of ["install.ps1", "uninstall.ps1"]) cpSync(join(root, "deploy/windows", file), join(out, file));
 cpSync(join(root, "docs/deployment.md"), join(out, "DEPLOYMENT.md"));
 cpSync(join(root, "LICENSE"), join(out, "LICENSE"));
+const nodeLicense = await download(
+  `https://raw.githubusercontent.com/nodejs/node/${NODE_VERSION}/LICENSE`, `node-${NODE_VERSION}-LICENSE`, NODE_LICENSE_SHA256);
+writeFileSync(join(out, "THIRD-PARTY-NOTICES.txt"), [
+  readFileSync(join(root, "THIRD-PARTY-NOTICES.txt"), "utf8"),
+  `\n\nNode.js ${NODE_VERSION} (node.exe)\n  https://github.com/nodejs/node/blob/${NODE_VERSION}/LICENSE\n\n`,
+  readFileSync(nodeLicense, "utf8"),
+  bundledNpmNotices(),
+].join(""));
 writeFileSync(join(out, "VERSION"), `${version}\n`);
 
 mkdirSync(join(out, "plc"));
@@ -157,6 +172,36 @@ function newestCompiledLibrary(name) {
     .sort((a, b) => b.parts[0] - a.parts[0] || b.parts[1] - a.parts[1] || b.parts[2] - a.parts[2]);
   if (!found.length) fail(`No plc/library/${name}_<version>.compiled-library: export it from XAE first.`);
   return found[0].file;
+}
+
+/** The npm packages bundled into the gateway and the web apps (their production dependencies), with license texts. */
+function bundledNpmNotices() {
+  // npm_execpath is pnpm itself when the script runs as "pnpm package".
+  if (!process.env.npm_execpath) fail("Run this as \"pnpm package\": the notices come from \"pnpm licenses list\".");
+  const pnpm = process.env.npm_execpath;
+  const args = ["licenses", "list", "--prod", "--json", ...BUNDLED_PROJECTS.flatMap((p) => ["--filter", p])];
+  // pnpm is a native executable or a script run by node, depending on how it was installed.
+  const json = pnpm.toLowerCase().endsWith(".exe")
+    ? execFileSync(pnpm, args, { cwd: root, encoding: "utf8" })
+    : execFileSync(process.execPath, [pnpm, ...args], { cwd: root, encoding: "utf8" });
+  const packages = Object.values(JSON.parse(json))
+    .flat()
+    .filter((pkg) => !pkg.name.startsWith("@rpp/"))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const sections = packages.map((pkg) => {
+    const dir = pkg.paths[0];
+    const texts = readdirSync(dir)
+      .filter((file) => /^(licen[cs]e|notice|copying)/i.test(file))
+      .map((file) => readFileSync(join(dir, file), "utf8").trim());
+    const head = `${pkg.name} ${pkg.versions.join(", ")} (${pkg.license})${pkg.homepage ? `\n  ${pkg.homepage}` : ""}`;
+    const body =
+      texts.length > 0
+        ? texts.join("\n\n")
+        : `  Licensed under ${pkg.license}. The package has no license file; its copyright notice and license text are at` +
+          ` its project page${pkg.homepage ? ` (${pkg.homepage})` : ""}.`;
+    return `${head}\n\n${body}`;
+  });
+  return `\n\nnpm packages bundled into gateway.mjs and web/\n\n${sections.join(`\n\n${"-".repeat(80)}\n\n`)}\n`;
 }
 
 function run(command, args, cwd = root, env = {}) {

@@ -28,5 +28,6 @@ EtherNet/IP sources are read-only, so parameter sets, recipes, the configurator 
   package ships `plctag.dll` and the bridge sets `ForceExtractLibrary = false`. libplctag is MPL-2.0 / LGPL.
 - An EtherNet/IP source updates more slowly than ADS (a CIP packet carries about 4 KB); the acquisition loop does not
   overlap, so it simply runs at the rate the controller allows, and the web interpolates as before.
-- The bridge's decoder is tested against `@tags` / `@udt` answers and tag bytes recorded from a controller or Logix
-  Echo; libplctag's `ab_server` knows no nested UDTs and serves only a connection smoke test.
+- The bridge's decoder is tested against `@tags` / `@udt` answers and tag bytes in libplctag's layout, built by the
+  tests until bytes recorded from a controller or Logix Echo replace them; libplctag's `ab_server` knows no nested
+  UDTs and no member paths and serves only a smoke test.

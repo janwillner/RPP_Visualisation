@@ -35,6 +35,7 @@ jobs:
         run: |
           pnpm typecheck
           pnpm test
+          pnpm test:bridge
 
       - name: Package
         run: pnpm package
