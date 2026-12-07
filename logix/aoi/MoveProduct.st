@@ -6,8 +6,6 @@ inout Pose: ST_VisuPlanarPose -- conveyor coordinate system, bottom centre of th
 output Result: BOOL -- TRUE if the product is in the register
 local Find: Visu{{Type}}_FindProduct
 local i: DINT
-local Now: LINT
-local Epoch: LINT
 @*)
 Visu{{Type}}_FindProduct(Find, Component, Id);
 i := Find.Index;
@@ -15,8 +13,5 @@ Result := i >= 0;
 IF Result THEN
     COP(Pose, Component.vo_Visu.stState.aProducts[i].stLatchPose, 1);
     Component.vo_Visu.stState.aProducts[i].fLatchBeltPosition := Component.vo_Visu.stState.fBeltPosition;
-        GSV(WallClockTime, , CurrentValue, Now);
-        Epoch := 946684800;
-        Epoch := Epoch * 1000000;
-        Component.vo_Visu.stState.nTimestamp := (Now - Epoch) * 1000;
+    {{TIMESTAMP Component.vo_Visu.stState.nTimestamp}}
 END_IF;

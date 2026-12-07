@@ -24,21 +24,17 @@ paths:
 - Tags: `GVL_Visu_stManifest`, `GVL_Visu_stMachine` (Logix has no GVL and no dots in tag names).
 - The L5X is one rung (`NOP();`) with every data type and tag as its context: importing the rung adds them.
 - Array capacities are the defaults of `VISU_GlobalConst_Param`; a Logix application cannot change them.
-- The L5X is not released before it imported into Studio 5000 (#66) and its test L5X passed (#69).
+- The L5X is not released before it is imported into Studio 5000 (#66) and its test L5X passed (#69).
 
 ## Add-On Instructions (`logix/aoi/`, `src/aoi.ts`)
 
-- One Logix ST file per method; its `(*@ ... @*)` header gives `types:` (or `name:` for `Visu_GetVersion`,
-  `Visu_SetMarkName`), `description:` and `input` / `output` / `inout` / `local Name: Type -- text` lines. It becomes
-  `Visu<Type>_<Method>` per type, the component `Component : FB_Visu<Type>` first; Machine takes `GVL_Visu_stMachine`
-  (no Register). A method with other code per type has a file per type: `Configure.Delta.st`.
-- Placeholders come from the export: `{{VISU_un_MAX_ZONES}}`, `{{E_VisuProductState.PICKED}}`, `{{ComponentType}}`,
-  `{{Type}}`, `{{VERSION_MAJOR}}`, `{{SET_STRING target 'text'}}`; `//@if Vision Sensor` ... `//@end` keeps lines
-  for those types. A local tag of an AOI type calls it (`VisuConveyor_FindProduct(Find, Component, Id)`, all
-  required parameters in order): the generator orders the AOIs after those they call.
-- Logix ST as the AOIs need it: no pointers, MEMCMP or RETURN; compare member by member, copy with `COP` entry by
-  entry, BOOLs as 1 / 0, array indices in DINT locals, `GSV(WallClockTime)` for timestamps (µs since 1970 to ns since
-  2000). Every config change raises `Manifest.nConfigVersion` (the AOIs take the manifest; no reference is kept).
+- One Logix ST file per method, `Visu<Type>_<Method>` per type with the component first; Machine takes
+  `GVL_Visu_stMachine` (no Register). The header format and the placeholders (constants, enum values, the version, a
+  timestamp, the index slot) are documented in `src/aoi.ts`; values come from the export, never typed in.
+- Logix ST as the AOIs need it: no pointers, MEMCMP or RETURN; compare member by member (BOOLs with XOR), copy with
+  `COP` entry by entry, BOOLs as 1 / 0, array indices in DINT locals. Every config change raises
+  `Manifest.nConfigVersion` (the AOIs take the manifest; no reference is kept). A Logix tag has no initial values:
+  what TwinCAT initialises (a conveyor's `bBody`) Register sets when it adds the component.
 
 ## Seam and tests
 

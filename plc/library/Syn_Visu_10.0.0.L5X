@@ -1548,8 +1548,16 @@
 <LocalTag Name="k" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
 <LocalTag Name="Found" DataType="BOOL" Radix="Decimal" ExternalAccess="None"/>
 <LocalTag Name="Same" DataType="BOOL" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] since 1970-01-01]]>
+</Description>
+</LocalTag>
+<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] from 1970-01-01 to 2000-01-01]]>
+</Description>
+</LocalTag>
 </LocalTags>
 <Routines>
 <Routine Name="Logic" Type="ST">
@@ -1657,8 +1665,16 @@
 </Parameter>
 </Parameters>
 <LocalTags>
-<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] since 1970-01-01]]>
+</Description>
+</LocalTag>
+<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] from 1970-01-01 to 2000-01-01]]>
+</Description>
+</LocalTag>
 </LocalTags>
 <Routines>
 <Routine Name="Logic" Type="ST">
@@ -2570,67 +2586,65 @@
 <Routines>
 <Routine Name="Logic" Type="ST">
 <STContent>
-<Line Number="0"><![CDATA[// A slot is the low bits of Id * 2654435761, as in TwinCAT; 14769 = 2654435761 MOD 16384, so the]]></Line>
-<Line Number="1"><![CDATA[// product of the low bits gives them without a 32-bit overflow.]]></Line>
-<Line Number="2"><![CDATA[Index := -1;]]></Line>
-<Line Number="3"><![CDATA[IF NOT Component.m_bIndexFailed]]></Line>
-<Line Number="4"><![CDATA[    AND (NOT Component.m_bIndexValid OR Component.m_nIndexedCount <> Component.vo_Visu.stState.nProductCount)]]></Line>
-<Line Number="5"><![CDATA[THEN]]></Line>
-<Line Number="6"><![CDATA[    // Rebuild the index from the register, e.g. after products were removed and the register moved up.]]></Line>
-<Line Number="7"><![CDATA[    FLL(0, Component.m_aIndexSlot[0], 16384);]]></Line>
-<Line Number="8"><![CDATA[    Component.m_bIndexValid := 1;]]></Line>
-<Line Number="9"><![CDATA[    i := 0;]]></Line>
-<Line Number="10"><![CDATA[    WHILE Component.m_bIndexValid AND i < Component.vo_Visu.stState.nProductCount DO]]></Line>
-<Line Number="11"><![CDATA[        Slot := ((Component.vo_Visu.stState.aProducts[i].nId AND (16384 - 1)) * 14769) AND (16384 - 1);]]></Line>
-<Line Number="12"><![CDATA[        Inserted := 0;]]></Line>
-<Line Number="13"><![CDATA[        Probe := 0;]]></Line>
-<Line Number="14"><![CDATA[        WHILE NOT Inserted AND Probe < 16384 DO]]></Line>
-<Line Number="15"><![CDATA[            IF Component.m_aIndexSlot[Slot] = 0 THEN]]></Line>
-<Line Number="16"><![CDATA[                Component.m_aIndexSlot[Slot] := i + 1;]]></Line>
-<Line Number="17"><![CDATA[                Inserted := 1;]]></Line>
-<Line Number="18"><![CDATA[            ELSE]]></Line>
-<Line Number="19"><![CDATA[                Slot := (Slot + 1) AND (16384 - 1);]]></Line>
-<Line Number="20"><![CDATA[                Probe := Probe + 1;]]></Line>
-<Line Number="21"><![CDATA[            END_IF;]]></Line>
-<Line Number="22"><![CDATA[        END_WHILE;]]></Line>
-<Line Number="23"><![CDATA[        IF NOT Inserted THEN]]></Line>
-<Line Number="24"><![CDATA[            // The index is too small for the register: give up for good and search linearly.]]></Line>
-<Line Number="25"><![CDATA[            Component.m_bIndexValid := 0;]]></Line>
-<Line Number="26"><![CDATA[            Component.m_bIndexFailed := 1;]]></Line>
-<Line Number="27"><![CDATA[        END_IF;]]></Line>
-<Line Number="28"><![CDATA[        i := i + 1;]]></Line>
-<Line Number="29"><![CDATA[    END_WHILE;]]></Line>
-<Line Number="30"><![CDATA[    Component.m_nIndexedCount := Component.vo_Visu.stState.nProductCount;]]></Line>
-<Line Number="31"><![CDATA[END_IF;]]></Line>
-<Line Number="32"><![CDATA[]]></Line>
-<Line Number="33"><![CDATA[IF Component.m_bIndexValid THEN]]></Line>
-<Line Number="34"><![CDATA[    Slot := ((Id AND (16384 - 1)) * 14769) AND (16384 - 1);]]></Line>
-<Line Number="35"><![CDATA[    Searching := 1;]]></Line>
-<Line Number="36"><![CDATA[    Probe := 0;]]></Line>
-<Line Number="37"><![CDATA[    WHILE Searching AND Probe < 16384 DO]]></Line>
-<Line Number="38"><![CDATA[        Entry := Component.m_aIndexSlot[Slot];]]></Line>
-<Line Number="39"><![CDATA[        IF Entry = 0 THEN]]></Line>
-<Line Number="40"><![CDATA[            Searching := 0;]]></Line>
-<Line Number="41"><![CDATA[        ELSE]]></Line>
-<Line Number="42"><![CDATA[            IF Entry <= Component.vo_Visu.stState.nProductCount THEN]]></Line>
-<Line Number="43"><![CDATA[                IF Component.vo_Visu.stState.aProducts[Entry - 1].nId = Id THEN]]></Line>
-<Line Number="44"><![CDATA[                    Index := Entry - 1;]]></Line>
-<Line Number="45"><![CDATA[                    Searching := 0;]]></Line>
-<Line Number="46"><![CDATA[                END_IF;]]></Line>
-<Line Number="47"><![CDATA[            END_IF;]]></Line>
-<Line Number="48"><![CDATA[            Slot := (Slot + 1) AND (16384 - 1);]]></Line>
-<Line Number="49"><![CDATA[            Probe := Probe + 1;]]></Line>
-<Line Number="50"><![CDATA[        END_IF;]]></Line>
-<Line Number="51"><![CDATA[    END_WHILE;]]></Line>
-<Line Number="52"><![CDATA[ELSE]]></Line>
-<Line Number="53"><![CDATA[    i := 0;]]></Line>
-<Line Number="54"><![CDATA[    WHILE Index < 0 AND i < Component.vo_Visu.stState.nProductCount DO]]></Line>
-<Line Number="55"><![CDATA[        IF Component.vo_Visu.stState.aProducts[i].nId = Id THEN]]></Line>
-<Line Number="56"><![CDATA[            Index := i;]]></Line>
-<Line Number="57"><![CDATA[        END_IF;]]></Line>
-<Line Number="58"><![CDATA[        i := i + 1;]]></Line>
-<Line Number="59"><![CDATA[    END_WHILE;]]></Line>
-<Line Number="60"><![CDATA[END_IF;]]></Line>
+<Line Number="0"><![CDATA[Index := -1;]]></Line>
+<Line Number="1"><![CDATA[IF NOT Component.m_bIndexFailed]]></Line>
+<Line Number="2"><![CDATA[    AND (NOT Component.m_bIndexValid OR Component.m_nIndexedCount <> Component.vo_Visu.stState.nProductCount)]]></Line>
+<Line Number="3"><![CDATA[THEN]]></Line>
+<Line Number="4"><![CDATA[    // Rebuild the index from the register, e.g. after products were removed and the register moved up.]]></Line>
+<Line Number="5"><![CDATA[    FLL(0, Component.m_aIndexSlot[0], 16384);]]></Line>
+<Line Number="6"><![CDATA[    Component.m_bIndexValid := 1;]]></Line>
+<Line Number="7"><![CDATA[    i := 0;]]></Line>
+<Line Number="8"><![CDATA[    WHILE Component.m_bIndexValid AND i < Component.vo_Visu.stState.nProductCount DO]]></Line>
+<Line Number="9"><![CDATA[        Slot := (((Component.vo_Visu.stState.aProducts[i].nId) AND 16383) * 14769) AND 16383;]]></Line>
+<Line Number="10"><![CDATA[        Inserted := 0;]]></Line>
+<Line Number="11"><![CDATA[        Probe := 0;]]></Line>
+<Line Number="12"><![CDATA[        WHILE NOT Inserted AND Probe < 16384 DO]]></Line>
+<Line Number="13"><![CDATA[            IF Component.m_aIndexSlot[Slot] = 0 THEN]]></Line>
+<Line Number="14"><![CDATA[                Component.m_aIndexSlot[Slot] := i + 1;]]></Line>
+<Line Number="15"><![CDATA[                Inserted := 1;]]></Line>
+<Line Number="16"><![CDATA[            ELSE]]></Line>
+<Line Number="17"><![CDATA[                Slot := (Slot + 1) AND (16384 - 1);]]></Line>
+<Line Number="18"><![CDATA[                Probe := Probe + 1;]]></Line>
+<Line Number="19"><![CDATA[            END_IF;]]></Line>
+<Line Number="20"><![CDATA[        END_WHILE;]]></Line>
+<Line Number="21"><![CDATA[        IF NOT Inserted THEN]]></Line>
+<Line Number="22"><![CDATA[            // The index is too small for the register: give up for good and search linearly.]]></Line>
+<Line Number="23"><![CDATA[            Component.m_bIndexValid := 0;]]></Line>
+<Line Number="24"><![CDATA[            Component.m_bIndexFailed := 1;]]></Line>
+<Line Number="25"><![CDATA[        END_IF;]]></Line>
+<Line Number="26"><![CDATA[        i := i + 1;]]></Line>
+<Line Number="27"><![CDATA[    END_WHILE;]]></Line>
+<Line Number="28"><![CDATA[    Component.m_nIndexedCount := Component.vo_Visu.stState.nProductCount;]]></Line>
+<Line Number="29"><![CDATA[END_IF;]]></Line>
+<Line Number="30"><![CDATA[]]></Line>
+<Line Number="31"><![CDATA[IF Component.m_bIndexValid THEN]]></Line>
+<Line Number="32"><![CDATA[    Slot := (((Id) AND 16383) * 14769) AND 16383;]]></Line>
+<Line Number="33"><![CDATA[    Searching := 1;]]></Line>
+<Line Number="34"><![CDATA[    Probe := 0;]]></Line>
+<Line Number="35"><![CDATA[    WHILE Searching AND Probe < 16384 DO]]></Line>
+<Line Number="36"><![CDATA[        Entry := Component.m_aIndexSlot[Slot];]]></Line>
+<Line Number="37"><![CDATA[        IF Entry = 0 THEN]]></Line>
+<Line Number="38"><![CDATA[            Searching := 0;]]></Line>
+<Line Number="39"><![CDATA[        ELSE]]></Line>
+<Line Number="40"><![CDATA[            IF Entry <= Component.vo_Visu.stState.nProductCount THEN]]></Line>
+<Line Number="41"><![CDATA[                IF Component.vo_Visu.stState.aProducts[Entry - 1].nId = Id THEN]]></Line>
+<Line Number="42"><![CDATA[                    Index := Entry - 1;]]></Line>
+<Line Number="43"><![CDATA[                    Searching := 0;]]></Line>
+<Line Number="44"><![CDATA[                END_IF;]]></Line>
+<Line Number="45"><![CDATA[            END_IF;]]></Line>
+<Line Number="46"><![CDATA[            Slot := (Slot + 1) AND (16384 - 1);]]></Line>
+<Line Number="47"><![CDATA[            Probe := Probe + 1;]]></Line>
+<Line Number="48"><![CDATA[        END_IF;]]></Line>
+<Line Number="49"><![CDATA[    END_WHILE;]]></Line>
+<Line Number="50"><![CDATA[ELSE]]></Line>
+<Line Number="51"><![CDATA[    i := 0;]]></Line>
+<Line Number="52"><![CDATA[    WHILE Index < 0 AND i < Component.vo_Visu.stState.nProductCount DO]]></Line>
+<Line Number="53"><![CDATA[        IF Component.vo_Visu.stState.aProducts[i].nId = Id THEN]]></Line>
+<Line Number="54"><![CDATA[            Index := i;]]></Line>
+<Line Number="55"><![CDATA[        END_IF;]]></Line>
+<Line Number="56"><![CDATA[        i := i + 1;]]></Line>
+<Line Number="57"><![CDATA[    END_WHILE;]]></Line>
+<Line Number="58"><![CDATA[END_IF;]]></Line>
 </STContent>
 </Routine>
 </Routines>
@@ -2794,8 +2808,16 @@
 <LocalTag Name="Slot" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
 <LocalTag Name="Probe" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
 <LocalTag Name="Inserted" DataType="BOOL" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] since 1970-01-01]]>
+</Description>
+</LocalTag>
+<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] from 1970-01-01 to 2000-01-01]]>
+</Description>
+</LocalTag>
 </LocalTags>
 <Routines>
 <Routine Name="Logic" Type="ST">
@@ -2823,7 +2845,7 @@
 <Line Number="20"><![CDATA[        Component.vo_Visu.stState.nProductCount := i + 1;]]></Line>
 <Line Number="21"><![CDATA[        // FindProduct brought the index up to the register; the new entry joins it.]]></Line>
 <Line Number="22"><![CDATA[        IF Component.m_bIndexValid AND Component.m_nIndexedCount = i THEN]]></Line>
-<Line Number="23"><![CDATA[            Slot := ((Id AND (16384 - 1)) * 14769) AND (16384 - 1);]]></Line>
+<Line Number="23"><![CDATA[            Slot := (((Id) AND 16383) * 14769) AND 16383;]]></Line>
 <Line Number="24"><![CDATA[            Inserted := 0;]]></Line>
 <Line Number="25"><![CDATA[            Probe := 0;]]></Line>
 <Line Number="26"><![CDATA[            WHILE NOT Inserted AND Probe < 16384 DO]]></Line>
@@ -2842,10 +2864,10 @@
 <Line Number="39"><![CDATA[                Component.m_bIndexFailed := 1;]]></Line>
 <Line Number="40"><![CDATA[            END_IF;]]></Line>
 <Line Number="41"><![CDATA[        END_IF;]]></Line>
-<Line Number="42"><![CDATA[    GSV(WallClockTime, , CurrentValue, Now);]]></Line>
-<Line Number="43"><![CDATA[    Epoch := 946684800;]]></Line>
-<Line Number="44"><![CDATA[    Epoch := Epoch * 1000000;]]></Line>
-<Line Number="45"><![CDATA[    Component.vo_Visu.stState.nTimestamp := (Now - Epoch) * 1000;]]></Line>
+<Line Number="42"><![CDATA[        GSV(WallClockTime, , CurrentValue, Now);]]></Line>
+<Line Number="43"><![CDATA[        Epoch := 946684800;]]></Line>
+<Line Number="44"><![CDATA[        Epoch := Epoch * 1000000;]]></Line>
+<Line Number="45"><![CDATA[        Component.vo_Visu.stState.nTimestamp := (Now - Epoch) * 1000;]]></Line>
 <Line Number="46"><![CDATA[        Result := 1;]]></Line>
 <Line Number="47"><![CDATA[    END_IF;]]></Line>
 <Line Number="48"><![CDATA[END_IF;]]></Line>
@@ -2973,8 +2995,16 @@
 <LocalTags>
 <LocalTag Name="Find" DataType="VisuConveyor_FindProduct" Radix="NullType" ExternalAccess="None"/>
 <LocalTag Name="i" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] since 1970-01-01]]>
+</Description>
+</LocalTag>
+<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] from 1970-01-01 to 2000-01-01]]>
+</Description>
+</LocalTag>
 </LocalTags>
 <Routines>
 <Routine Name="Logic" Type="ST">
@@ -2985,10 +3015,10 @@
 <Line Number="3"><![CDATA[IF Result THEN]]></Line>
 <Line Number="4"><![CDATA[    COP(Pose, Component.vo_Visu.stState.aProducts[i].stLatchPose, 1);]]></Line>
 <Line Number="5"><![CDATA[    Component.vo_Visu.stState.aProducts[i].fLatchBeltPosition := Component.vo_Visu.stState.fBeltPosition;]]></Line>
-<Line Number="6"><![CDATA[        GSV(WallClockTime, , CurrentValue, Now);]]></Line>
-<Line Number="7"><![CDATA[        Epoch := 946684800;]]></Line>
-<Line Number="8"><![CDATA[        Epoch := Epoch * 1000000;]]></Line>
-<Line Number="9"><![CDATA[        Component.vo_Visu.stState.nTimestamp := (Now - Epoch) * 1000;]]></Line>
+<Line Number="6"><![CDATA[    GSV(WallClockTime, , CurrentValue, Now);]]></Line>
+<Line Number="7"><![CDATA[    Epoch := 946684800;]]></Line>
+<Line Number="8"><![CDATA[    Epoch := Epoch * 1000000;]]></Line>
+<Line Number="9"><![CDATA[    Component.vo_Visu.stState.nTimestamp := (Now - Epoch) * 1000;]]></Line>
 <Line Number="10"><![CDATA[END_IF;]]></Line>
 </STContent>
 </Routine>
@@ -3083,8 +3113,16 @@
 <LocalTag Name="k" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
 <LocalTag Name="Found" DataType="BOOL" Radix="Decimal" ExternalAccess="None"/>
 <LocalTag Name="Same" DataType="BOOL" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] since 1970-01-01]]>
+</Description>
+</LocalTag>
+<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] from 1970-01-01 to 2000-01-01]]>
+</Description>
+</LocalTag>
 </LocalTags>
 <Routines>
 <Routine Name="Logic" Type="ST">
@@ -3135,12 +3173,14 @@
 <Line Number="43"><![CDATA[        COP(Path, Manifest.aEntries[i].sPath, 1);]]></Line>
 <Line Number="44"><![CDATA[        Manifest.nCount := Manifest.nCount + 1;]]></Line>
 <Line Number="45"><![CDATA[        Manifest.nConfigVersion := Manifest.nConfigVersion + 1;]]></Line>
-<Line Number="46"><![CDATA[        Result := 1;]]></Line>
-<Line Number="47"><![CDATA[    END_IF;]]></Line>
-<Line Number="48"><![CDATA[    IF Result THEN]]></Line>
-<Line Number="49"><![CDATA[        Component.m_nId := Id;]]></Line>
-<Line Number="50"><![CDATA[    END_IF;]]></Line>
-<Line Number="51"><![CDATA[END_IF;]]></Line>
+<Line Number="46"><![CDATA[        // A Logix tag has no initial value from the library: a new conveyor gets TwinCAT's bBody := TRUE here.]]></Line>
+<Line Number="47"><![CDATA[        Component.vo_Visu.stConfig.bBody := 1;]]></Line>
+<Line Number="48"><![CDATA[        Result := 1;]]></Line>
+<Line Number="49"><![CDATA[    END_IF;]]></Line>
+<Line Number="50"><![CDATA[    IF Result THEN]]></Line>
+<Line Number="51"><![CDATA[        Component.m_nId := Id;]]></Line>
+<Line Number="52"><![CDATA[    END_IF;]]></Line>
+<Line Number="53"><![CDATA[END_IF;]]></Line>
 </STContent>
 </Routine>
 </Routines>
@@ -3180,8 +3220,16 @@
 <LocalTag Name="Find" DataType="VisuConveyor_FindProduct" Radix="NullType" ExternalAccess="None"/>
 <LocalTag Name="i" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
 <LocalTag Name="Last" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] since 1970-01-01]]>
+</Description>
+</LocalTag>
+<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] from 1970-01-01 to 2000-01-01]]>
+</Description>
+</LocalTag>
 </LocalTags>
 <Routines>
 <Routine Name="Logic" Type="ST">
@@ -3197,10 +3245,10 @@
 <Line Number="8"><![CDATA[    Component.vo_Visu.stState.aProducts[Last].bValid := 0;]]></Line>
 <Line Number="9"><![CDATA[    Component.vo_Visu.stState.nProductCount := Last;]]></Line>
 <Line Number="10"><![CDATA[    Component.m_bIndexValid := 0;]]></Line>
-<Line Number="11"><![CDATA[        GSV(WallClockTime, , CurrentValue, Now);]]></Line>
-<Line Number="12"><![CDATA[        Epoch := 946684800;]]></Line>
-<Line Number="13"><![CDATA[        Epoch := Epoch * 1000000;]]></Line>
-<Line Number="14"><![CDATA[        Component.vo_Visu.stState.nTimestamp := (Now - Epoch) * 1000;]]></Line>
+<Line Number="11"><![CDATA[    GSV(WallClockTime, , CurrentValue, Now);]]></Line>
+<Line Number="12"><![CDATA[    Epoch := 946684800;]]></Line>
+<Line Number="13"><![CDATA[    Epoch := Epoch * 1000000;]]></Line>
+<Line Number="14"><![CDATA[    Component.vo_Visu.stState.nTimestamp := (Now - Epoch) * 1000;]]></Line>
 <Line Number="15"><![CDATA[END_IF;]]></Line>
 </STContent>
 </Routine>
@@ -3245,8 +3293,16 @@
 <LocalTag Name="Read" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
 <LocalTag Name="Write" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
 <LocalTag Name="Stays" DataType="BOOL" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] since 1970-01-01]]>
+</Description>
+</LocalTag>
+<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] from 1970-01-01 to 2000-01-01]]>
+</Description>
+</LocalTag>
 </LocalTags>
 <Routines>
 <Routine Name="Logic" Type="ST">
@@ -3274,10 +3330,10 @@
 <Line Number="20"><![CDATA[    END_FOR;]]></Line>
 <Line Number="21"><![CDATA[    Component.vo_Visu.stState.nProductCount := Write;]]></Line>
 <Line Number="22"><![CDATA[    Component.m_bIndexValid := 0;]]></Line>
-<Line Number="23"><![CDATA[        GSV(WallClockTime, , CurrentValue, Now);]]></Line>
-<Line Number="24"><![CDATA[        Epoch := 946684800;]]></Line>
-<Line Number="25"><![CDATA[        Epoch := Epoch * 1000000;]]></Line>
-<Line Number="26"><![CDATA[        Component.vo_Visu.stState.nTimestamp := (Now - Epoch) * 1000;]]></Line>
+<Line Number="23"><![CDATA[    GSV(WallClockTime, , CurrentValue, Now);]]></Line>
+<Line Number="24"><![CDATA[    Epoch := 946684800;]]></Line>
+<Line Number="25"><![CDATA[    Epoch := Epoch * 1000000;]]></Line>
+<Line Number="26"><![CDATA[    Component.vo_Visu.stState.nTimestamp := (Now - Epoch) * 1000;]]></Line>
 <Line Number="27"><![CDATA[END_IF;]]></Line>
 </STContent>
 </Routine>
@@ -3315,17 +3371,25 @@
 </Parameter>
 </Parameters>
 <LocalTags>
-<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] since 1970-01-01]]>
+</Description>
+</LocalTag>
+<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] from 1970-01-01 to 2000-01-01]]>
+</Description>
+</LocalTag>
 </LocalTags>
 <Routines>
 <Routine Name="Logic" Type="ST">
 <STContent>
 <Line Number="0"><![CDATA[Component.vo_Visu.stState.fBeltPosition := Position;]]></Line>
-<Line Number="1"><![CDATA[    GSV(WallClockTime, , CurrentValue, Now);]]></Line>
-<Line Number="2"><![CDATA[    Epoch := 946684800;]]></Line>
-<Line Number="3"><![CDATA[    Epoch := Epoch * 1000000;]]></Line>
-<Line Number="4"><![CDATA[    Component.vo_Visu.stState.nTimestamp := (Now - Epoch) * 1000;]]></Line>
+<Line Number="1"><![CDATA[GSV(WallClockTime, , CurrentValue, Now);]]></Line>
+<Line Number="2"><![CDATA[Epoch := 946684800;]]></Line>
+<Line Number="3"><![CDATA[Epoch := Epoch * 1000000;]]></Line>
+<Line Number="4"><![CDATA[Component.vo_Visu.stState.nTimestamp := (Now - Epoch) * 1000;]]></Line>
 <Line Number="5"><![CDATA[Result := 1;]]></Line>
 </STContent>
 </Routine>
@@ -3333,7 +3397,7 @@
 </AddOnInstructionDefinition>
 <AddOnInstructionDefinition Use="Context" Name="VisuConveyor_SetBodyVisible" Revision="10.0" ExecutePrescan="false" ExecutePostscan="false" ExecuteEnableInFalse="false" SoftwareRevision="v33.00">
 <Description>
-<![CDATA[Sets whether the belt is drawn as a body. A conveyor without one (0) shows only its products, zones and its axis. Default 1 after the first call; Result TRUE if anything changed.]]>
+<![CDATA[Sets whether the belt is drawn as a body. A conveyor without one (0) shows only its products, zones and its axis. A conveyor starts with one: Register sets it when it adds the conveyor to the manifest. Result TRUE if anything changed.]]>
 </Description>
 <Parameters>
 <Parameter Name="EnableIn" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
@@ -3370,7 +3434,7 @@
 <Routines>
 <Routine Name="Logic" Type="ST">
 <STContent>
-<Line Number="0"><![CDATA[Result := Component.vo_Visu.stConfig.bBody <> Visible;]]></Line>
+<Line Number="0"><![CDATA[Result := Component.vo_Visu.stConfig.bBody XOR Visible;]]></Line>
 <Line Number="1"><![CDATA[IF Result THEN]]></Line>
 <Line Number="2"><![CDATA[    Component.vo_Visu.stConfig.bBody := Visible;]]></Line>
 <Line Number="3"><![CDATA[    Manifest.nConfigVersion := Manifest.nConfigVersion + 1;]]></Line>
@@ -3469,8 +3533,16 @@
 <LocalTags>
 <LocalTag Name="Position" DataType="LREAL" Radix="Float" ExternalAccess="None"/>
 <LocalTag Name="Delta" DataType="LREAL" Radix="Float" ExternalAccess="None"/>
-<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] since 1970-01-01]]>
+</Description>
+</LocalTag>
+<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] from 1970-01-01 to 2000-01-01]]>
+</Description>
+</LocalTag>
 </LocalTags>
 <Routines>
 <Routine Name="Logic" Type="ST">
@@ -3489,10 +3561,10 @@
 <Line Number="11"><![CDATA[END_IF;]]></Line>
 <Line Number="12"><![CDATA[Component.m_fLastModuloPosition := ModuloPosition;]]></Line>
 <Line Number="13"><![CDATA[Component.vo_Visu.stState.fBeltPosition := Position;]]></Line>
-<Line Number="14"><![CDATA[    GSV(WallClockTime, , CurrentValue, Now);]]></Line>
-<Line Number="15"><![CDATA[    Epoch := 946684800;]]></Line>
-<Line Number="16"><![CDATA[    Epoch := Epoch * 1000000;]]></Line>
-<Line Number="17"><![CDATA[    Component.vo_Visu.stState.nTimestamp := (Now - Epoch) * 1000;]]></Line>
+<Line Number="14"><![CDATA[GSV(WallClockTime, , CurrentValue, Now);]]></Line>
+<Line Number="15"><![CDATA[Epoch := 946684800;]]></Line>
+<Line Number="16"><![CDATA[Epoch := Epoch * 1000000;]]></Line>
+<Line Number="17"><![CDATA[Component.vo_Visu.stState.nTimestamp := (Now - Epoch) * 1000;]]></Line>
 <Line Number="18"><![CDATA[Result := 1;]]></Line>
 </STContent>
 </Routine>
@@ -3648,8 +3720,16 @@
 <LocalTags>
 <LocalTag Name="Find" DataType="VisuConveyor_FindProduct" Radix="NullType" ExternalAccess="None"/>
 <LocalTag Name="i" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] since 1970-01-01]]>
+</Description>
+</LocalTag>
+<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] from 1970-01-01 to 2000-01-01]]>
+</Description>
+</LocalTag>
 </LocalTags>
 <Routines>
 <Routine Name="Logic" Type="ST">
@@ -3661,10 +3741,10 @@
 <Line Number="4"><![CDATA[    IF i >= 0 THEN]]></Line>
 <Line Number="5"><![CDATA[        IF Component.vo_Visu.stState.aProducts[i].nMark <> Mark THEN]]></Line>
 <Line Number="6"><![CDATA[            Component.vo_Visu.stState.aProducts[i].nMark := Mark;]]></Line>
-<Line Number="7"><![CDATA[        GSV(WallClockTime, , CurrentValue, Now);]]></Line>
-<Line Number="8"><![CDATA[        Epoch := 946684800;]]></Line>
-<Line Number="9"><![CDATA[        Epoch := Epoch * 1000000;]]></Line>
-<Line Number="10"><![CDATA[        Component.vo_Visu.stState.nTimestamp := (Now - Epoch) * 1000;]]></Line>
+<Line Number="7"><![CDATA[            GSV(WallClockTime, , CurrentValue, Now);]]></Line>
+<Line Number="8"><![CDATA[            Epoch := 946684800;]]></Line>
+<Line Number="9"><![CDATA[            Epoch := Epoch * 1000000;]]></Line>
+<Line Number="10"><![CDATA[            Component.vo_Visu.stState.nTimestamp := (Now - Epoch) * 1000;]]></Line>
 <Line Number="11"><![CDATA[        END_IF;]]></Line>
 <Line Number="12"><![CDATA[        Result := 1;]]></Line>
 <Line Number="13"><![CDATA[    END_IF;]]></Line>
@@ -3730,8 +3810,16 @@
 <LocalTags>
 <LocalTag Name="Find" DataType="VisuConveyor_FindProduct" Radix="NullType" ExternalAccess="None"/>
 <LocalTag Name="i" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] since 1970-01-01]]>
+</Description>
+</LocalTag>
+<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] from 1970-01-01 to 2000-01-01]]>
+</Description>
+</LocalTag>
 </LocalTags>
 <Routines>
 <Routine Name="Logic" Type="ST">
@@ -3747,10 +3835,10 @@
 <Line Number="8"><![CDATA[    Component.vo_Visu.stState.aProducts[i].nLastClientId := ClientId;]]></Line>
 <Line Number="9"><![CDATA[    Component.vo_Visu.stState.aProducts[i].nMoverId := MoverId;]]></Line>
 <Line Number="10"><![CDATA[    Component.vo_Visu.stState.aProducts[i].nFingerId := FingerId;]]></Line>
-<Line Number="11"><![CDATA[        GSV(WallClockTime, , CurrentValue, Now);]]></Line>
-<Line Number="12"><![CDATA[        Epoch := 946684800;]]></Line>
-<Line Number="13"><![CDATA[        Epoch := Epoch * 1000000;]]></Line>
-<Line Number="14"><![CDATA[        Component.vo_Visu.stState.nTimestamp := (Now - Epoch) * 1000;]]></Line>
+<Line Number="11"><![CDATA[    GSV(WallClockTime, , CurrentValue, Now);]]></Line>
+<Line Number="12"><![CDATA[    Epoch := 946684800;]]></Line>
+<Line Number="13"><![CDATA[    Epoch := Epoch * 1000000;]]></Line>
+<Line Number="14"><![CDATA[    Component.vo_Visu.stState.nTimestamp := (Now - Epoch) * 1000;]]></Line>
 <Line Number="15"><![CDATA[END_IF;]]></Line>
 </STContent>
 </Routine>
@@ -4267,8 +4355,16 @@
 <LocalTag Name="k" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
 <LocalTag Name="Found" DataType="BOOL" Radix="Decimal" ExternalAccess="None"/>
 <LocalTag Name="Same" DataType="BOOL" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] since 1970-01-01]]>
+</Description>
+</LocalTag>
+<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] from 1970-01-01 to 2000-01-01]]>
+</Description>
+</LocalTag>
 </LocalTags>
 <Routines>
 <Routine Name="Logic" Type="ST">
@@ -4815,8 +4911,16 @@
 </Parameter>
 </Parameters>
 <LocalTags>
-<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] since 1970-01-01]]>
+</Description>
+</LocalTag>
+<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] from 1970-01-01 to 2000-01-01]]>
+</Description>
+</LocalTag>
 </LocalTags>
 <Routines>
 <Routine Name="Logic" Type="ST">
@@ -5154,8 +5258,16 @@
 <LocalTag Name="Found" DataType="BOOL" Radix="Decimal" ExternalAccess="None"/>
 <LocalTag Name="GoneFound" DataType="BOOL" Radix="Decimal" ExternalAccess="None"/>
 <LocalTag Name="Listed" DataType="BOOL" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] since 1970-01-01]]>
+</Description>
+</LocalTag>
+<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] from 1970-01-01 to 2000-01-01]]>
+</Description>
+</LocalTag>
 </LocalTags>
 <Routines>
 <Routine Name="Logic" Type="ST">
@@ -5692,8 +5804,16 @@
 <LocalTag Name="k" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
 <LocalTag Name="Found" DataType="BOOL" Radix="Decimal" ExternalAccess="None"/>
 <LocalTag Name="Same" DataType="BOOL" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] since 1970-01-01]]>
+</Description>
+</LocalTag>
+<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] from 1970-01-01 to 2000-01-01]]>
+</Description>
+</LocalTag>
 </LocalTags>
 <Routines>
 <Routine Name="Logic" Type="ST">
@@ -5797,8 +5917,16 @@
 </Parameters>
 <LocalTags>
 <LocalTag Name="i" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] since 1970-01-01]]>
+</Description>
+</LocalTag>
+<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] from 1970-01-01 to 2000-01-01]]>
+</Description>
+</LocalTag>
 </LocalTags>
 <Routines>
 <Routine Name="Logic" Type="ST">
@@ -6322,8 +6450,16 @@
 <LocalTag Name="k" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
 <LocalTag Name="Found" DataType="BOOL" Radix="Decimal" ExternalAccess="None"/>
 <LocalTag Name="Same" DataType="BOOL" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] since 1970-01-01]]>
+</Description>
+</LocalTag>
+<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] from 1970-01-01 to 2000-01-01]]>
+</Description>
+</LocalTag>
 </LocalTags>
 <Routines>
 <Routine Name="Logic" Type="ST">
@@ -6540,8 +6676,16 @@
 </Parameters>
 <LocalTags>
 <LocalTag Name="i" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] since 1970-01-01]]>
+</Description>
+</LocalTag>
+<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] from 1970-01-01 to 2000-01-01]]>
+</Description>
+</LocalTag>
 </LocalTags>
 <Routines>
 <Routine Name="Logic" Type="ST">
@@ -7208,8 +7352,16 @@
 <LocalTag Name="k" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
 <LocalTag Name="Found" DataType="BOOL" Radix="Decimal" ExternalAccess="None"/>
 <LocalTag Name="Same" DataType="BOOL" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] since 1970-01-01]]>
+</Description>
+</LocalTag>
+<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] from 1970-01-01 to 2000-01-01]]>
+</Description>
+</LocalTag>
 </LocalTags>
 <Routines>
 <Routine Name="Logic" Type="ST">
@@ -7313,8 +7465,16 @@
 </Parameters>
 <LocalTags>
 <LocalTag Name="i" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
-<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] since 1970-01-01]]>
+</Description>
+</LocalTag>
+<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] from 1970-01-01 to 2000-01-01]]>
+</Description>
+</LocalTag>
 </LocalTags>
 <Routines>
 <Routine Name="Logic" Type="ST">

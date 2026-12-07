@@ -6,8 +6,6 @@ output Result: BOOL -- TRUE if removed
 local Find: Visu{{Type}}_FindProduct
 local i: DINT
 local Last: DINT
-local Now: LINT
-local Epoch: LINT
 @*)
 Visu{{Type}}_FindProduct(Find, Component, Id);
 Result := Find.Index >= 0;
@@ -20,8 +18,5 @@ IF Result THEN
     Component.vo_Visu.stState.aProducts[Last].bValid := 0;
     Component.vo_Visu.stState.nProductCount := Last;
     Component.m_bIndexValid := 0;
-        GSV(WallClockTime, , CurrentValue, Now);
-        Epoch := 946684800;
-        Epoch := Epoch * 1000000;
-        Component.vo_Visu.stState.nTimestamp := (Now - Epoch) * 1000;
+    {{TIMESTAMP Component.vo_Visu.stState.nTimestamp}}
 END_IF;

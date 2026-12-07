@@ -14,8 +14,6 @@ local i: DINT
 local Slot: DINT
 local Probe: DINT
 local Inserted: BOOL
-local Now: LINT
-local Epoch: LINT
 @*)
 Result := 0;
 i := Component.vo_Visu.stState.nProductCount;
@@ -40,7 +38,7 @@ IF Id > 0 AND i < {{VISU_un_MAX_PRODUCTS}} THEN
         Component.vo_Visu.stState.nProductCount := i + 1;
         // FindProduct brought the index up to the register; the new entry joins it.
         IF Component.m_bIndexValid AND Component.m_nIndexedCount = i THEN
-            Slot := ((Id AND ({{VISU_un_PRODUCT_INDEX_SIZE}} - 1)) * 14769) AND ({{VISU_un_PRODUCT_INDEX_SIZE}} - 1);
+            Slot := {{INDEX_SLOT Id}};
             Inserted := 0;
             Probe := 0;
             WHILE NOT Inserted AND Probe < {{VISU_un_PRODUCT_INDEX_SIZE}} DO
@@ -59,10 +57,7 @@ IF Id > 0 AND i < {{VISU_un_MAX_PRODUCTS}} THEN
                 Component.m_bIndexFailed := 1;
             END_IF;
         END_IF;
-    GSV(WallClockTime, , CurrentValue, Now);
-    Epoch := 946684800;
-    Epoch := Epoch * 1000000;
-    Component.vo_Visu.stState.nTimestamp := (Now - Epoch) * 1000;
+        {{TIMESTAMP Component.vo_Visu.stState.nTimestamp}}
         Result := 1;
     END_IF;
 END_IF;

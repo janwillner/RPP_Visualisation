@@ -10,8 +10,6 @@ local Entry: DINT
 local Inserted: BOOL
 local Searching: BOOL
 @*)
-// A slot is the low bits of Id * 2654435761, as in TwinCAT; 14769 = 2654435761 MOD {{VISU_un_PRODUCT_INDEX_SIZE}}, so the
-// product of the low bits gives them without a 32-bit overflow.
 Index := -1;
 IF NOT Component.m_bIndexFailed
     AND (NOT Component.m_bIndexValid OR Component.m_nIndexedCount <> Component.vo_Visu.stState.nProductCount)
@@ -21,7 +19,7 @@ THEN
     Component.m_bIndexValid := 1;
     i := 0;
     WHILE Component.m_bIndexValid AND i < Component.vo_Visu.stState.nProductCount DO
-        Slot := ((Component.vo_Visu.stState.aProducts[i].nId AND ({{VISU_un_PRODUCT_INDEX_SIZE}} - 1)) * 14769) AND ({{VISU_un_PRODUCT_INDEX_SIZE}} - 1);
+        Slot := {{INDEX_SLOT Component.vo_Visu.stState.aProducts[i].nId}};
         Inserted := 0;
         Probe := 0;
         WHILE NOT Inserted AND Probe < {{VISU_un_PRODUCT_INDEX_SIZE}} DO
@@ -44,7 +42,7 @@ THEN
 END_IF;
 
 IF Component.m_bIndexValid THEN
-    Slot := ((Id AND ({{VISU_un_PRODUCT_INDEX_SIZE}} - 1)) * 14769) AND ({{VISU_un_PRODUCT_INDEX_SIZE}} - 1);
+    Slot := {{INDEX_SLOT Id}};
     Searching := 1;
     Probe := 0;
     WHILE Searching AND Probe < {{VISU_un_PRODUCT_INDEX_SIZE}} DO

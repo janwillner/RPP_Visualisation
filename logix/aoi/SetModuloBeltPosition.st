@@ -7,8 +7,6 @@ input Reset: BOOL -- 1: restart the belt position at ModuloPosition
 output Result: BOOL -- always 1
 local Position: LREAL
 local Delta: LREAL
-local Now: LINT
-local Epoch: LINT
 @*)
 IF Reset OR NOT Component.m_bModuloInitialised OR ModuloPeriod <= 0 THEN
     Position := ModuloPosition;
@@ -24,8 +22,5 @@ ELSE
 END_IF;
 Component.m_fLastModuloPosition := ModuloPosition;
 Component.vo_Visu.stState.fBeltPosition := Position;
-    GSV(WallClockTime, , CurrentValue, Now);
-    Epoch := 946684800;
-    Epoch := Epoch * 1000000;
-    Component.vo_Visu.stState.nTimestamp := (Now - Epoch) * 1000;
+{{TIMESTAMP Component.vo_Visu.stState.nTimestamp}}
 Result := 1;

@@ -9,8 +9,6 @@ input FingerId: UDINT -- [-] gripper finger (1-based) the product hangs from whi
 output Result: BOOL -- TRUE if the product is in the register
 local Find: Visu{{Type}}_FindProduct
 local i: DINT
-local Now: LINT
-local Epoch: LINT
 @*)
 Visu{{Type}}_FindProduct(Find, Component, Id);
 i := Find.Index;
@@ -23,8 +21,5 @@ IF Result THEN
     Component.vo_Visu.stState.aProducts[i].nLastClientId := ClientId;
     Component.vo_Visu.stState.aProducts[i].nMoverId := MoverId;
     Component.vo_Visu.stState.aProducts[i].nFingerId := FingerId;
-        GSV(WallClockTime, , CurrentValue, Now);
-        Epoch := 946684800;
-        Epoch := Epoch * 1000000;
-        Component.vo_Visu.stState.nTimestamp := (Now - Epoch) * 1000;
+    {{TIMESTAMP Component.vo_Visu.stState.nTimestamp}}
 END_IF;

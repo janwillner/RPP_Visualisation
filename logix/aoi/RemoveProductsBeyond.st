@@ -7,8 +7,6 @@ local Total: DINT
 local Read: DINT
 local Write: DINT
 local Stays: BOOL
-local Now: LINT
-local Epoch: LINT
 @*)
 Total := Component.vo_Visu.stState.nProductCount;
 Write := 0;
@@ -33,8 +31,5 @@ IF Write < Total THEN
     END_FOR;
     Component.vo_Visu.stState.nProductCount := Write;
     Component.m_bIndexValid := 0;
-        GSV(WallClockTime, , CurrentValue, Now);
-        Epoch := 946684800;
-        Epoch := Epoch * 1000000;
-        Component.vo_Visu.stState.nTimestamp := (Now - Epoch) * 1000;
+    {{TIMESTAMP Component.vo_Visu.stState.nTimestamp}}
 END_IF;

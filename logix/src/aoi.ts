@@ -12,12 +12,16 @@
  *     local i: DINT
  *     @*)
  *
- * It becomes `Visu<Type>_<file name>` per type (the name up to its first dot: `Configure.Delta.st`), whose first parameter is the component (`Component : FB_Visu<Type>`)
- * except for `Machine`, which declares its own; a file with `name:` instead of `types:` is one AOI of that name.
+ * It becomes `Visu<Type>_<file name>` per type (the name up to its first dot: `Configure.Delta.st`), whose first
+ * parameter is the component (`Component : FB_Visu<Type>`) except for `Machine`, which declares its own; a file with
+ * `name:` instead of `types:` is one AOI of that name.
+ *
  * Placeholders: `{{Type}}`, `{{ComponentType}}` (its E_VisuComponentType value), `{{E_Enum.VALUE}}`, `{{CONSTANT}}`
- * (a GVL constant), `{{VERSION_MAJOR}}` / `MINOR` / `PATCH` and `{{SET_STRING target 'text'}}` or
- * `{{SET_STRING target CONSTANT}}`, which writes a string's characters and length. Lines between `//@if Type ...`
- * and `//@end` are kept only for those types. A local tag whose type is an AOI calls it: a dependency.
+ * (a GVL constant), `{{VERSION_MAJOR}}` / `MINOR` / `PATCH`; statements: `{{SET_STRING target 'text'}}` or
+ * `{{SET_STRING target CONSTANT}}` (a string's characters and length), `{{TIMESTAMP target}}` on a line of its own
+ * (the current time in ns since 2000 into a ULINT; it declares its locals `Now` and `Epoch`) and the expression
+ * `{{INDEX_SLOT id}}` (the product index's first slot for an id). Lines between `//@if Type ...` and `//@end` are
+ * kept only for those types. A local tag whose type is an AOI calls it: a dependency.
  */
 
 /** One source file of `logix/aoi/`. */
@@ -130,6 +134,10 @@ function definition(
     if (kind === "local") locals.push(declaration);
     else parameters.push({ ...declaration, usage: kind === "input" ? "Input" : kind === "output" ? "Output" : "InOut" });
   }
+  if (/\{\{TIMESTAMP\s/.test(body) && !locals.some((l) => l.name === "Now")) {
+    locals.push({ name: "Now", dataType: "LINT", dimension: 0, description: "[us] since 1970-01-01" });
+    locals.push({ name: "Epoch", dataType: "LINT", dimension: 0, description: "[us] from 1970-01-01 to 2000-01-01" });
+  }
   return {
     name,
     description: fill(description),
@@ -164,10 +172,19 @@ function onlyFor(body: string, type: string | undefined, file: string): string {
 
 function placeholders(text: string, type: string | undefined, context: AoiContext, where: string): string {
   const [major, minor, patch] = context.version.split(".");
-  return text.replace(/\{\{([^}]+)\}\}/g, (_, raw: string) => {
+  // The contract's timestamps count ns since 2000 (TwinCAT's DC time); WallClockTime gives us since 1970, and
+  // 946684800 s lie between the two. In steps, as Logix ST takes no literal that large.
+  const stamped = text.replace(/^([ \t]*)\{\{TIMESTAMP\s+(\S+)\}\}[ \t]*$/gm, (_, indent: string, target: string) =>
+    ["GSV(WallClockTime, , CurrentValue, Now);", "Epoch := 946684800;", "Epoch := Epoch * 1000000;", `${target} := (Now - Epoch) * 1000;`]
+      .map((line) => indent + line)
+      .join("\n"),
+  );
+  return stamped.replace(/\{\{([^}]+)\}\}/g, (_, raw: string) => {
     const name = raw.trim();
     const setString = /^SET_STRING\s+(\S+)\s+(.+)$/.exec(name);
     if (setString) return setStringStatements(setString[1]!, setString[2]!.trim(), context, where);
+    const slot = /^INDEX_SLOT\s+(.+)$/.exec(name);
+    if (slot) return indexSlot(slot[1]!.trim(), Number(value("VISU_un_PRODUCT_INDEX_SIZE")), where);
     if (name === "Type" && type !== undefined) return type;
     if (name === "ComponentType" && type !== undefined) return value(`E_VisuComponentType.${type.toUpperCase()}`);
     if (name === "VERSION_MAJOR") return String(Number(major));
@@ -183,6 +200,17 @@ function placeholders(text: string, type: string | undefined, context: AoiContex
     if (constant !== undefined) return constant;
     throw new Error(`${where}: unknown placeholder {{${name}}}`);
   }
+}
+
+/**
+ * The product index's first slot for an id, as TwinCAT's `_FB_VisuConveyor.m_IndexSlotOf`: the low bits of
+ * id * 2654435761 in 32 bits. Those are the low bits of the product of the factors' low bits, which stays within a DINT.
+ */
+function indexSlot(id: string, size: number, where: string): string {
+  if (size <= 0 || (size & (size - 1)) !== 0) throw new Error(`${where}: the product index size ${size} is no power of two`);
+  const factor = 2654435761 % size;
+  if ((size - 1) * factor >= 2 ** 31) throw new Error(`${where}: the product index size ${size} is too large for a DINT hash`);
+  return `(((${id}) AND ${size - 1}) * ${factor}) AND ${size - 1}`;
 }
 
 /** Statements that write `text` (a 'quoted' literal or a string constant) into a Logix string: characters and length. */

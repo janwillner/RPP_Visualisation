@@ -13,8 +13,6 @@ local Gone: DINT
 local Found: BOOL
 local GoneFound: BOOL
 local Listed: BOOL
-local Now: LINT
-local Epoch: LINT
 @*)
 Result := 0;
 IF Id > 0 THEN
@@ -69,10 +67,7 @@ IF Id > 0 THEN
         IF Listed THEN
             // Appearing, new or again: the message gets the current time; an active one keeps its time.
             IF NOT Machine.aMessages[i].bActive THEN
-                GSV(WallClockTime, , CurrentValue, Now);
-                Epoch := 946684800;
-                Epoch := Epoch * 1000000;
-                Machine.aMessages[i].nTime := (Now - Epoch) * 1000;
+                {{TIMESTAMP Machine.aMessages[i].nTime}}
                 Machine.aMessages[i].bActive := 1;
             END_IF;
             Machine.aMessages[i].eSeverity := Severity;

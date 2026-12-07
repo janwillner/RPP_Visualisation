@@ -11,8 +11,6 @@ local i: DINT
 local k: DINT
 local Found: BOOL
 local Same: BOOL
-local Now: LINT
-local Epoch: LINT
 @*)
 Result := 0;
 // Always report the contract version of the library actually running.
@@ -60,6 +58,10 @@ IF Id > 0 AND Component.sPath.LEN > 0 AND Component.sPath.LEN + Suffix.LEN <= 25
         COP(Path, Manifest.aEntries[i].sPath, 1);
         Manifest.nCount := Manifest.nCount + 1;
         Manifest.nConfigVersion := Manifest.nConfigVersion + 1;
+//@if Conveyor
+        // A Logix tag has no initial value from the library: a new conveyor gets TwinCAT's bBody := TRUE here.
+        Component.vo_Visu.stConfig.bBody := 1;
+//@end
         Result := 1;
     END_IF;
     IF Result THEN
@@ -68,8 +70,5 @@ IF Id > 0 AND Component.sPath.LEN > 0 AND Component.sPath.LEN + Suffix.LEN <= 25
 END_IF;
 //@if Vision Sensor Station
 // It may have no cyclic value of its own to report: this call, made every cycle, stamps its state.
-GSV(WallClockTime, , CurrentValue, Now);
-Epoch := 946684800;
-Epoch := Epoch * 1000000;
-Component.vo_Visu.stState.nTimestamp := (Now - Epoch) * 1000;
+{{TIMESTAMP Component.vo_Visu.stState.nTimestamp}}
 //@end

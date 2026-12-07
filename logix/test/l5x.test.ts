@@ -197,7 +197,7 @@ describe("Syn_Visu L5X Add-On Instructions", () => {
       const text = aoiText(a).replace(/\/\/.*$/gm, "").replace(/\(\*[\s\S]*?\*\)/g, "");
       expect(text, a.Name).not.toMatch(/\{\{|\}\}/);
       for (const [open, close] of [["IF", "END_IF"], ["WHILE", "END_WHILE"], ["FOR", "END_FOR"], ["CASE", "END_CASE"]] as const) {
-        const count = (word: string) => (text.match(new RegExp(`\b${word}\b`, "g")) ?? []).length;
+        const count = (word: string) => (text.match(new RegExp(`\\b${word}\\b`, "g")) ?? []).length;
         expect(count(open), `${a.Name}: ${open}`).toBe(count(close));
       }
     }
