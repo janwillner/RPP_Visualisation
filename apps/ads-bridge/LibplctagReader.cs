@@ -33,12 +33,7 @@ public sealed class LibplctagReader(EipOptions options) : ICipReader
     {
         if (!_tags.TryGetValue((name, count), out var tag))
         {
-            // Another count of the same array replaces its tag: a register's reads follow its count.
-            foreach (var key in _tags.Keys.Where(k => k.Name == name).ToList())
-            {
-                _tags[key].Dispose();
-                _tags.Remove(key);
-            }
+            // A register's reads come in blocks of 64 entries (EipBridge), so an array has few element counts to keep.
             tag = new Tag
             {
                 Name = name,
@@ -62,9 +57,11 @@ public sealed class LibplctagReader(EipOptions options) : ICipReader
         return tag.GetBuffer();
     }
 
-    public void Dispose()
+    public void Reset()
     {
         foreach (var tag in _tags.Values) tag.Dispose();
         _tags.Clear();
     }
+
+    public void Dispose() => Reset();
 }

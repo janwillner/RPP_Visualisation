@@ -12,6 +12,9 @@ public interface ICipReader : IDisposable
     /// controller has no such tag.
     /// </summary>
     Task<byte[]> ReadAsync(string name, int count);
+
+    /// <summary>Drops its tags after an error: the next read starts afresh, with the sizes the controller has now.</summary>
+    void Reset();
 }
 
 /// <summary>
@@ -19,11 +22,18 @@ public interface ICipReader : IDisposable
 /// (<c>GVL_Visu_stManifest</c>, <c>Infeed1.vo_Visu.stState</c>, <c>Program:Line1.Infeed1.vo_Visu</c>); their types
 /// come from the controller's tag listings and templates. Read-only. Not thread-safe; requests are processed in order.
 /// </summary>
-public sealed class EipBridge(ICipReader cip) : IRequestHandler
+public sealed class EipBridge(ICipReader cip, TimeProvider? clock = null) : IRequestHandler
 {
-    private readonly Dictionary<string, Dictionary<string, LogixTag>> _listings = new(StringComparer.OrdinalIgnoreCase);
+    /// <summary>
+    /// A tag missing from a listing older than this reads the listing again, so a component downloaded later is found;
+    /// a younger listing answers at once, as the gateway asks for tags that never exist (Syn_Config) at every discovery.
+    /// </summary>
+    private static readonly TimeSpan ListingMaxAge = TimeSpan.FromSeconds(10);
+
+    private readonly TimeProvider _clock = clock ?? TimeProvider.System;
+    private readonly Dictionary<string, (Dictionary<string, LogixTag> Tags, DateTimeOffset Read)> _listings = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<int, LogixTemplate> _templates = new();
-    private readonly Dictionary<string, ResolvedTag?> _resolved = new();
+    private readonly Dictionary<string, ResolvedTag> _resolved = new();
     private string? _changesSession;
     private LogixValues? _values;
     private LogixValues Values => _values ??= new(Template);
@@ -48,6 +58,7 @@ public sealed class EipBridge(ICipReader cip) : IRequestHandler
         _templates.Clear();
         _resolved.Clear();
         _changesSession = null;
+        cip.Reset();
     }
 
     public void Dispose() => cip.Dispose();
@@ -60,20 +71,26 @@ public sealed class EipBridge(ICipReader cip) : IRequestHandler
 
     private byte[] Read(string name, int count) => cip.ReadAsync(name, count).GetAwaiter().GetResult();
 
-    private Dictionary<string, LogixTag> Listing(string scope)
+    /// <summary>A tag of the controller (<paramref name="scope"/> "") or of a program; null when it has none.</summary>
+    private LogixTag? FindTag(string scope, string name)
     {
-        if (!_listings.TryGetValue(scope, out var tags))
+        if (_listings.TryGetValue(scope, out var listing))
         {
-            var bytes = Read(scope.Length == 0 ? "@tags" : $"{scope}.@tags", 1);
-            tags = LogixTag.ParseListing(bytes).ToDictionary(t => t.Name, StringComparer.OrdinalIgnoreCase);
-            _listings[scope] = tags;
+            if (listing.Tags.TryGetValue(name, out var tag)) return tag;
+            if (_clock.GetUtcNow() - listing.Read < ListingMaxAge) return null;
         }
-        return tags;
+        var bytes = Read(scope.Length == 0 ? "@tags" : $"{scope}.@tags", 1);
+        var tags = LogixTag.ParseListing(bytes).ToDictionary(t => t.Name, StringComparer.OrdinalIgnoreCase);
+        _listings[scope] = (tags, _clock.GetUtcNow());
+        return tags.GetValueOrDefault(name);
     }
 
     private static readonly Regex Segment = new(@"\G(?:\.?([A-Za-z_][A-Za-z0-9_]*)|\[(\d+)\])", RegexOptions.Compiled);
 
-    /// <summary>The tag a path names, walked through its structures' templates; null when there is none.</summary>
+    /// <summary>
+    /// The tag a path names, walked through its structures' templates; null when there is none. Only found tags are
+    /// kept: a missing one may be downloaded later.
+    /// </summary>
     private ResolvedTag? Resolve(string path)
     {
         if (_resolved.TryGetValue(path, out var cached)) return cached;
@@ -87,8 +104,10 @@ public sealed class EipBridge(ICipReader cip) : IRequestHandler
             rest = path[(dot + 1)..];
         }
         var segments = Segment.Matches(rest).Cast<Match>().ToList();
-        if (segments.Count == 0 || segments.Sum(s => s.Length) != rest.Length || !segments[0].Groups[1].Success) return Remember(path, null);
-        if (!Listing(scope).TryGetValue(segments[0].Groups[1].Value, out var tag)) return Remember(path, null);
+        if (segments.Count == 0 || segments.Sum(s => s.Length) != rest.Length || !segments[0].Groups[1].Success) return null;
+        // A controller lists each of its programs as a tag Program:<name>.
+        if (scope.Length > 0 && FindTag("", scope) == null) return null;
+        if (FindTag(scope, segments[0].Groups[1].Value) is not { } tag) return null;
 
         ushort type = tag.ElementType;
         int count = tag.Dimensions.Length == 0 ? 0 : tag.Dimensions.Aggregate(1, (a, d) => a * d);
@@ -96,21 +115,19 @@ public sealed class EipBridge(ICipReader cip) : IRequestHandler
         {
             if (s.Groups[2].Success)
             {
-                if (count == 0 || int.Parse(s.Groups[2].Value) >= count) return Remember(path, null);
+                if (count == 0 || int.Parse(s.Groups[2].Value) >= count) return null;
                 count = 0;
                 continue;
             }
-            if (count != 0 || !CipType.IsStruct(type)) return Remember(path, null);
+            if (count != 0 || !CipType.IsStruct(type)) return null;
             var member = Template(CipType.TemplateId(type)).Member(s.Groups[1].Value);
-            if (member == null) return Remember(path, null);
+            if (member == null) return null;
             type = member.ElementType;
             count = member.IsArray ? member.Count : 0;
         }
         string name = Values.NameOf(type);
-        return Remember(path, new ResolvedTag(path, type, count, count > 0 ? $"ARRAY [0..{count - 1}] OF {name}" : name, CountedArrays(type, count)));
+        return _resolved[path] = new ResolvedTag(path, type, count, count > 0 ? $"ARRAY [0..{count - 1}] OF {name}" : name, CountedArrays(type, count));
     }
-
-    private ResolvedTag? Remember(string path, ResolvedTag? tag) => _resolved[path] = tag;
 
     /// <summary>The large counted arrays of a structure, read only as far as their count (see <see cref="ReadPlan"/>).</summary>
     private List<LogixMember> CountedArrays(ushort type, int count)
@@ -134,15 +151,16 @@ public sealed class EipBridge(ICipReader cip) : IRequestHandler
         var tags = paths.Select(p => Resolve(p) ?? throw new SymbolNotFoundException(p)).ToList();
         for (bool fits = false; !fits;)
         {
-            var reads = tags.SelectMany(t => t.Parts(Values)).ToList();
-            var results = Task.WhenAll(reads.Select(r => cip.ReadAsync(r.Name, r.Count))).GetAwaiter().GetResult();
-            for (int i = 0; i < reads.Count; i++) reads[i].Store(results[i]);
+            // Each tag once, even when named twice or read as a whole and in parts: one read of a libplctag tag at a time.
+            var reads = tags.Distinct().SelectMany(t => t.Parts(Values)).GroupBy(r => (r.Name, r.Count)).ToList();
+            var results = Task.WhenAll(reads.Select(g => cip.ReadAsync(g.Key.Name, g.Key.Count))).GetAwaiter().GetResult();
+            for (int i = 0; i < reads.Count; i++) foreach (var read in reads[i]) read.Store(results[i]);
             fits = tags.All(t => t.UpdateEntries(Values));
         }
         if (changes != null && changes != _changesSession)
         {
             _changesSession = changes;
-            foreach (var t in _resolved.Values.OfType<ResolvedTag>()) foreach (var previous in t.Previous.Values) previous.Clear();
+            foreach (var t in _resolved.Values) foreach (var previous in t.Previous.Values) previous.Clear();
         }
         var result = new JsonArray();
         foreach (var t in tags) result.Add(t.Convert(Values, changes != null));
@@ -159,7 +177,13 @@ internal sealed class ResolvedTag(string path, ushort type, int count, string ty
     public string TypeName => typeName;
 
     /// <summary>Per counted array the entries to read next; the first read takes the reserve only.</summary>
-    private readonly int[] _entries = countedArrays.Select(a => ReadPlan.WithReserve(0, a.Count)).ToArray();
+    private readonly int[] _entries = countedArrays.Select(a => Block(0, a.Count)).ToArray();
+
+    /// <summary>
+    /// Entries to read after a count: the reserve, rounded up to blocks of 64, so the read (a libplctag tag per element
+    /// count) changes only every few dozen products, not with every one.
+    /// </summary>
+    private static int Block(int count, int capacity) => Math.Min(capacity, (ReadPlan.WithReserve(count, capacity) + 63) / 64 * 64);
 
     /// <summary>Per counted array its entries of the previous read as changes, by id (ADR 0013).</summary>
     public Dictionary<string, Dictionary<uint, byte[]>> Previous { get; } = countedArrays.ToDictionary(a => a.Name, _ => new Dictionary<uint, byte[]>());
@@ -209,7 +233,7 @@ internal sealed class ResolvedTag(string path, ushort type, int count, string ty
             int capacity = countedArrays[k].Count;
             int counted = Math.Min(capacity, LogixValues.CountOf(t, countedArrays[k].Name, _buffer!));
             if (counted > _entries[k]) fits = false;
-            _entries[k] = ReadPlan.WithReserve(counted, capacity);
+            _entries[k] = Block(counted, capacity);
         }
         return fits;
     }

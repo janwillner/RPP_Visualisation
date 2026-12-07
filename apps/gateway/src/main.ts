@@ -45,8 +45,7 @@ interface SourceRuntime {
 const runtimes: SourceRuntime[] = options.sources.map((source) => {
   if ("driver" in source) {
     // A Logix controller: the bridge's EtherNet/IP driver, its manifest tag (ADR 0025, 0026).
-    const { gateway, path, plc: kind } = source;
-    const plc = new AdsBridgeSymbolAccess({ bridgePath: options.adsBridge, eip: { gateway, path, plc: kind } });
+    const plc = new AdsBridgeSymbolAccess({ bridgePath: options.adsBridge, eip: source });
     return runtime(source.sourceId, source.name, plc, () => plc.close(), LOGIX_MANIFEST_PATH);
   }
   if (options.driver === "ads") {

@@ -26,7 +26,12 @@ public sealed class FakeController : ICipReader
     /// <summary>A tag in the controller scope (<paramref name="scope"/> "") or a program's (<c>Program:Line1</c>).</summary>
     public void Tag(string scope, string name, ushort type, byte[] image, params int[] dims)
     {
-        if (!_listings.TryGetValue(scope, out var list)) _listings[scope] = list = [];
+        if (!_listings.TryGetValue(scope, out var list))
+        {
+            _listings[scope] = list = [];
+            // A controller lists each program as a tag of its own, Program:<name>.
+            if (scope.Length > 0) Tag("", scope, 0x1068, []);
+        }
         list.Add((name, type, dims));
         _images[scope.Length == 0 ? name : $"{scope}.{name}"] = image;
     }
@@ -40,6 +45,8 @@ public sealed class FakeController : ICipReader
         if (name.StartsWith("@udt/")) return Task.FromResult(TemplateBytes(int.Parse(name[5..])));
         return Task.FromResult(Value(name, count));
     }
+
+    public void Reset() { }
 
     public void Dispose() { }
 

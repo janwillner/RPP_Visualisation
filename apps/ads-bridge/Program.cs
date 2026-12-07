@@ -29,8 +29,9 @@ if (args.Contains("--extract-native"))
     return;
 }
 // The service runs from a read-only folder: use the plctag.dll the package ships instead of extracting one.
-if (EipOptions.Requested(args)) libplctag.NativeImport.plctag.ForceExtractLibrary = false;
-using IRequestHandler bridge = EipOptions.Requested(args)
+bool eip = EipOptions.Requested(args);
+if (eip) libplctag.NativeImport.plctag.ForceExtractLibrary = false;
+using IRequestHandler bridge = eip
     ? new EipBridge(new LibplctagReader(EipOptions.Parse(args)))
     : new Bridge(BridgeOptions.Parse(args));
 using var stdin = new StreamReader(Console.OpenStandardInput());

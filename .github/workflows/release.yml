@@ -35,7 +35,7 @@ jobs:
         run: |
           pnpm typecheck
           pnpm test
-          dotnet test apps/ads-bridge-tests
+          pnpm test:bridge
 
       - name: Package
         run: pnpm package

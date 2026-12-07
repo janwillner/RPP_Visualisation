@@ -64,6 +64,15 @@ public class EipBridgeTests
         Encoding.ASCII.GetBytes(text).CopyTo(image, offset + 4);
     }
 
+    private sealed class ManualClock : TimeProvider
+    {
+        private DateTimeOffset _now = DateTimeOffset.UnixEpoch;
+
+        public override DateTimeOffset GetUtcNow() => _now;
+
+        public void Advance(TimeSpan by) => _now += by;
+    }
+
     private static JsonNode? Request(EipBridge bridge, string json) => bridge.Handle(JsonNode.Parse(json)!.AsObject());
 
     private static void AssertJson(string expected, JsonNode? actual) =>
@@ -107,14 +116,14 @@ public class EipBridgeTests
     }
 
     [Fact]
-    public void Reads_a_register_only_as_far_as_its_count_and_again_when_the_count_outgrew_it()
+    public void Reads_a_register_only_as_far_as_its_count_in_blocks_and_again_when_the_count_outgrew_it()
     {
         var controller = Controller();
         using var bridge = new EipBridge(controller);
         const string state = """{"id":1,"op":"read","path":"Infeed1.vo_Visu.stState"}""";
 
         Request(bridge, state);
-        Assert.Equal([32], controller.Reads.Where(r => r.Name.Contains("aProducts")).Select(r => r.Count));
+        Assert.Equal([64], controller.Reads.Where(r => r.Name.Contains("aProducts")).Select(r => r.Count));
         Assert.DoesNotContain(controller.Reads, r => r.Name == "Infeed1.vo_Visu.stState");
 
         for (int i = 2; i < 100; i++) Product(controller.Image("Infeed1"), i, (uint)(100 + i), true, i);
@@ -123,7 +132,7 @@ public class EipBridgeTests
         var products = Request(bridge, state)!["aProducts"]!.AsArray();
 
         Assert.Equal(100, products.Count);
-        Assert.Equal([34, 157], controller.Reads.Where(r => r.Name.Contains("aProducts")).Select(r => r.Count));
+        Assert.Equal([64, 192], controller.Reads.Where(r => r.Name.Contains("aProducts")).Select(r => r.Count));
     }
 
     [Fact]
@@ -138,6 +147,46 @@ public class EipBridgeTests
         Product(controller.Image("Infeed1"), 1, 8, true, 4);
 
         AssertJson("""{"$ids":[7,8],"$changed":[{"nId":8,"bValid":true,"fX":4}]}""", Request(bridge, state)![0]!["aProducts"]);
+    }
+
+    [Fact]
+    public void Finds_a_tag_the_controller_got_after_the_first_look()
+    {
+        var controller = Controller();
+        var clock = new ManualClock();
+        using var bridge = new EipBridge(controller, clock);
+        const string infeed2 = """{"id":1,"op":"typeOf","path":"Infeed2.vo_Visu"}""";
+        Assert.Null(Request(bridge, infeed2));
+
+        controller.Tag("", "Infeed2", 0x8105, new byte[4996]);
+        // The listing just read still answers, as for the tags the gateway asks for at every discovery...
+        Assert.Null(Request(bridge, infeed2));
+        // ...until it is older than 10 s.
+        clock.Advance(TimeSpan.FromSeconds(11));
+
+        AssertJson("\"ST_VisuConveyor\"", Request(bridge, infeed2));
+    }
+
+    [Fact]
+    public void Knows_no_tag_of_a_program_the_controller_does_not_have()
+    {
+        var controller = Controller();
+        using var bridge = new EipBridge(controller);
+
+        Assert.Null(Request(bridge, """{"id":1,"op":"typeOf","path":"Program:Line2.Outfeed.vo_Visu"}"""));
+        Assert.DoesNotContain(controller.Reads, r => r.Name == "Program:Line2.@tags");
+    }
+
+    [Fact]
+    public void Reads_a_path_named_twice_in_a_request_once()
+    {
+        var controller = Controller();
+        using var bridge = new EipBridge(controller);
+
+        var values = Request(bridge, """{"id":1,"op":"sumRead","paths":["GVL_Visu_stManifest.nConfigVersion","GVL_Visu_stManifest.nConfigVersion"]}""");
+
+        AssertJson("[3,3]", values);
+        Assert.Single(controller.Reads, r => r.Name == "GVL_Visu_stManifest.nConfigVersion");
     }
 
     [Fact]

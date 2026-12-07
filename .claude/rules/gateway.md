@@ -6,7 +6,7 @@ paths:
 
 # Gateway (`apps/gateway`, Node + TypeScript run with tsx)
 
-`createGateway` reads one PLC source (AmsNetId + ADS port):
+`createGateway` reads one PLC source (a TwinCAT runtime over ADS or a Logix controller over EtherNet/IP):
 
 - **Discovery**: the manifest at `GVL_Visu.stManifest` → protocol version check → type check per entry
   (`isExpectedType`; library types may carry their namespace) → each `stConfig`; the machine entry next to it

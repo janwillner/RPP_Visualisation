@@ -3,6 +3,7 @@ import { XMLParser } from "fast-xml-parser";
 import { describe, expect, it } from "vitest";
 import { MachineSchema, type ComponentType } from "@rpp/protocol";
 import { COMPONENTS, mapConfig, mapState } from "../../apps/gateway/src/components";
+import { LOGIX_MANIFEST_PATH, machinePath } from "../../apps/gateway/src/plc-contract";
 import { mapPlc } from "../../apps/gateway/src/plc-mapping";
 import { EXPORT_FILE, l5xFile } from "../src/generate";
 import { generateL5x, libraryVersion } from "../src/l5x";
@@ -60,8 +61,9 @@ describe("Syn_Visu L5X", () => {
   it("holds the manifest and the machine entry as controller tags", () => {
     expect(tags).toEqual(
       expect.arrayContaining([
-        expect.objectContaining({ Name: "GVL_Visu_stManifest", DataType: "ST_VisuManifest" }),
-        expect.objectContaining({ Name: "GVL_Visu_stMachine", DataType: "ST_VisuMachine" }),
+        // Where the gateway looks for them on a Logix source.
+        expect.objectContaining({ Name: LOGIX_MANIFEST_PATH, DataType: "ST_VisuManifest" }),
+        expect.objectContaining({ Name: machinePath(LOGIX_MANIFEST_PATH), DataType: "ST_VisuMachine" }),
       ]),
     );
     expect(() => mapPlc(MachineSchema, zero("ST_VisuMachine"))).not.toThrow();
