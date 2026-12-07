@@ -101,7 +101,7 @@ test("configurator: opens a draft, edits a value, undoes it, saves the draft and
 
 test("configurator: gives a Delta a zone on the conveyor and the conveyor a product type, and warns of a zone past the belt", async ({ page }) => {
   const list = await openDraft(page, "line");
-  await list.getByRole("button", { name: /Delta 2/ }).click();
+  await list.getByRole("button", { name: /^Delta 2/ }).click();
   const properties = page.locator("aside.panel.right");
   await expect(properties.locator("h3")).toHaveText("Delta 2");
 
@@ -220,7 +220,7 @@ test("configurator: writes an XTS gantry's track to the demo PLC", async ({ page
 
 test("configurator: lays out a Delta's gripper fingers in the top view of its flange", async ({ page }) => {
   const list = await openDraft(page, "line");
-  await list.getByRole("button", { name: /Delta 2/ }).click();
+  await list.getByRole("button", { name: /^Delta 2/ }).click();
   const properties = page.locator("aside.panel.right");
   await properties.getByRole("button", { name: "Add finger" }).click();
   await properties.getByRole("button", { name: "Add finger" }).click();
