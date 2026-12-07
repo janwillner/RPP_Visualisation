@@ -88,6 +88,28 @@ One visualisation can show the PLCs of several IPCs in one view.
 
 All PLCs must report positions in the same machine coordinate system (MCS). For a single remote PLC, `.\install.ps1 -AmsNetId 5.12.34.56.1.1` writes the config on first install.
 
+### Rockwell Logix controllers (EtherNet/IP)
+
+A ControlLogix / CompactLogix 5x80 (firmware v33 or later) running the Logix library (`Syn_Visu_<version>.L5X`) is
+read over EtherNet/IP ([ADR 0025](adr/0025-ethernet-ip-through-libplctag-in-the-bridge.md)). It is an entry in
+`sources` with `"driver": "eip"`, next to ADS sources or alone:
+
+```json
+{
+  "port": 8080,
+  "sources": [
+    { "name": "Infeed PLC", "amsNetId": "127.0.0.1.1.1", "adsPort": 851 },
+    { "driver": "eip", "name": "Outfeed CLX", "gateway": "192.168.1.20", "path": "1,0", "plc": "ControlLogix" }
+  ]
+}
+```
+
+`gateway` is the controller's IP address or that of the EtherNet/IP module in front of it, `path` the CIP path from
+there to the controller (default `1,0`: backplane, slot 0), `plc` libplctag's kind (default `ControlLogix`); `name` is
+optional. The PC needs TCP 44818 to the controller, no TwinCAT and no ADS route: a gateway with only Logix sources runs
+on any Windows PC. Such a source is read-only: it has no parameter sets, recipes or Simulator. It updates as fast as the
+controller answers, which may be slower than an ADS source.
+
 ### TwinCAT HMI
 
 1. Add a **Web Browser** control to an HMI content page and make it fill the page.

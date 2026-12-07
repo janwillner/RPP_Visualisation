@@ -6,14 +6,32 @@ import { MANIFEST_PATH } from "./plc-contract";
 const drivers = ["ads", "ads-tcp"] as const;
 export type Driver = (typeof drivers)[number];
 
-/** One PLC runtime the gateway reads: an AmsNetId plus ADS port, reached through the local AMS router. */
-export interface PlcSource {
+/** One PLC the gateway reads: a TwinCAT runtime over ADS or a Logix controller over EtherNet/IP (ADR 0025). */
+export type PlcSource = AdsSource | EipSource;
+
+/** A TwinCAT runtime: an AmsNetId plus ADS port, reached through the local AMS router. */
+export interface AdsSource {
   /** `ads:<AmsNetId>:<port>`; identifies the source in every message. */
   sourceId: string;
   /** Display name; `<AmsNetId>:<port>` when none is configured. */
   name: string;
   amsNetId: string;
   adsPort: number;
+}
+
+/** A Logix controller read over EtherNet/IP through libplctag; read-only, without Syn_Config. */
+export interface EipSource {
+  driver: "eip";
+  /** `eip:<gateway>:<path>`. */
+  sourceId: string;
+  /** Display name; the gateway's address when none is configured. */
+  name: string;
+  /** IP address or host name of the controller or of the EtherNet/IP module in front of it. */
+  gateway: string;
+  /** CIP path from there to the controller, e.g. `1,0` for slot 0 of the backplane. */
+  path: string;
+  /** libplctag's PLC kind, e.g. `ControlLogix`. */
+  plc: string;
 }
 
 export interface GatewayOptions {
@@ -86,7 +104,8 @@ export const OPTION_HELP: readonly OptionHelp[] = [
     text: [
       "ADS target port (default: 851)",
       'Several PLCs: "sources": [{ "name": "...", "amsNetId": "...", "adsPort": 851 }]',
-      "in the config file instead of these two (ads driver only)",
+      "in the config file instead of these two (ads driver only); a Logix controller over",
+      'EtherNet/IP: { "driver": "eip", "gateway": "<ip>", "path": "1,0", "plc": "ControlLogix" }',
     ],
   },
   {
@@ -167,10 +186,18 @@ type Settings = Partial<Record<StringKey, string> & Record<NumberKey, number> & 
 const DEFAULT_AMS_NET_ID = "127.0.0.1.1.1";
 const DEFAULT_ADS_PORT = 851;
 const sourceKeys = ["name", "amsNetId", "adsPort"];
+const eipSourceKeys = ["driver", "name", "gateway", "path", "plc"];
 
-function plcSource(amsNetId: string, adsPort: number, name?: string): PlcSource {
+function plcSource(amsNetId: string, adsPort: number, name?: string): AdsSource {
   return { sourceId: `ads:${amsNetId}:${adsPort}`, name: name ?? `${amsNetId}:${adsPort}`, amsNetId, adsPort };
 }
+
+function eipSource(gateway: string, path = "1,0", plc = "ControlLogix", name?: string): EipSource {
+  return { driver: "eip", sourceId: `eip:${gateway}:${path}`, name: name ?? gateway, gateway, path, plc };
+}
+
+/** How a source is named in errors. */
+const sourceLabel = (s: PlcSource) => ("driver" in s ? `${s.gateway} (${s.path})` : `${s.amsNetId}:${s.adsPort}`);
 
 const kebab = (key: string) => key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 const isOneOf = (list: readonly string[], key: string) => list.includes(key);
@@ -238,7 +265,7 @@ function resolveSources(settings: Settings, driver: Driver): PlcSource[] {
   }
   const seen = new Set<string>();
   for (const source of settings.sources) {
-    if (seen.has(source.sourceId)) throw new OptionsError(`Source ${source.amsNetId}:${source.adsPort} is listed twice`);
+    if (seen.has(source.sourceId)) throw new OptionsError(`Source ${sourceLabel(source)} is listed twice`);
     seen.add(source.sourceId);
   }
   if (settings.sources.length > 1 && driver !== "ads") {
@@ -255,8 +282,17 @@ function parseSources(value: unknown, path: string): PlcSource[] {
     const where = `Config file ${path}: sources[${i}]`;
     if (typeof raw !== "object" || raw === null || Array.isArray(raw)) throw new OptionsError(`${where} must be an object`);
     const entry = raw as Record<string, unknown>;
-    const unknown = Object.keys(entry).find((k) => !sourceKeys.includes(k));
+    if (entry.driver !== undefined && entry.driver !== "eip") throw new OptionsError(`${where}: "driver" must be "eip" or left out`);
+    const unknown = Object.keys(entry).find((k) => !(entry.driver === "eip" ? eipSourceKeys : sourceKeys).includes(k));
     if (unknown) throw new OptionsError(`${where}: unknown key "${unknown}"`);
+    if (entry.driver === "eip") {
+      for (const key of ["gateway", "path", "plc", "name"]) {
+        if (entry[key] !== undefined && typeof entry[key] !== "string") throw new OptionsError(`${where}: "${key}" must be a string`);
+      }
+      if (entry.gateway === undefined) throw new OptionsError(`${where}: "gateway" must be a string`);
+      const s = entry as Record<string, string | undefined>;
+      return eipSource(s.gateway!, s.path, s.plc, s.name);
+    }
     if (typeof entry.amsNetId !== "string") throw new OptionsError(`${where}: "amsNetId" must be a string`);
     if (entry.adsPort !== undefined && !(typeof entry.adsPort === "number" && Number.isFinite(entry.adsPort))) {
       throw new OptionsError(`${where}: "adsPort" must be a number`);

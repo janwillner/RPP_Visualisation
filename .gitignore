@@ -23,6 +23,8 @@ plc/**/.vs/
 # .NET ADS bridge build output
 apps/ads-bridge/bin/
 apps/ads-bridge/obj/
+apps/ads-bridge-tests/bin/
+apps/ads-bridge-tests/obj/
 
 # Packaging download cache
 .cache/

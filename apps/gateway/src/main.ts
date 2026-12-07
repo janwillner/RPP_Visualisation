@@ -5,6 +5,7 @@ import { AdsBridgeSymbolAccess } from "./ads-bridge-symbol-access";
 import { AdsSymbolAccess } from "./ads-symbol-access";
 import { combineGateways, createGateway, type Gateway } from "./gateway";
 import { helpText, OptionsError, resolveGatewayOptions, type GatewayOptions } from "./options";
+import { LOGIX_MANIFEST_PATH } from "./plc-contract";
 import { DOCS_PATH, HEALTH_PATH, startServer, WS_PATH } from "./server";
 import type { SymbolAccess } from "./symbol-access";
 import { APP_VERSION } from "./version";
@@ -42,6 +43,12 @@ interface SourceRuntime {
 }
 
 const runtimes: SourceRuntime[] = options.sources.map((source) => {
+  if ("driver" in source) {
+    // A Logix controller: the bridge's EtherNet/IP driver, its manifest tag (ADR 0025, 0026).
+    const { gateway, path, plc: kind } = source;
+    const plc = new AdsBridgeSymbolAccess({ bridgePath: options.adsBridge, eip: { gateway, path, plc: kind } });
+    return runtime(source.sourceId, source.name, plc, () => plc.close(), LOGIX_MANIFEST_PATH);
+  }
   if (options.driver === "ads") {
     const plc = new AdsBridgeSymbolAccess({
       bridgePath: options.adsBridge,
@@ -60,13 +67,19 @@ const runtimes: SourceRuntime[] = options.sources.map((source) => {
   return runtime(source.sourceId, source.name, plc, () => plc.close());
 });
 
-function runtime(sourceId: string, name: string, plc: SymbolAccess, close: () => Promise<void> | void): SourceRuntime {
+function runtime(
+  sourceId: string,
+  name: string,
+  plc: SymbolAccess,
+  close: () => Promise<void> | void,
+  manifestPath = options.manifestPath,
+): SourceRuntime {
   const gateway = createGateway({
     plc,
     sourceId,
     sourceName: name,
     configRecheckMs: options.configRecheckMs,
-    manifestPath: options.manifestPath,
+    manifestPath,
     configManifestPath: options.configManifestPath,
     allowWrite: options.allowWrite,
   });

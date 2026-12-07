@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <PackageReference Include="Beckhoff.TwinCAT.Ads" Version="7.0.389" />
+    <PackageReference Include="libplctag" Version="1.6.0" />
   </ItemGroup>
 
 </Project>

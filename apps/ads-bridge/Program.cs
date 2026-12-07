@@ -12,6 +12,10 @@
 //                                                               but those in a write's "base", a path the PLC reported)
 //   errors                                                   -> {"id":n,"ok":false,"error":"...","notFound":true|false}
 //
+// With --driver eip --gateway <ip> [--path 1,0] [--plc ControlLogix] it reads a Logix controller over EtherNet/IP
+// through libplctag instead (ADR 0025): paths are tag paths, sumWrite is refused. --extract-native writes libplctag's
+// plctag.dll next to the executable and exits; the package ships it, so nothing is extracted at run time.
+//
 // Values: structs become objects keyed by member name, arrays become arrays, 64-bit integers become decimal
 // strings (JS numbers cannot hold them exactly), enums become their integer value.
 
@@ -19,8 +23,16 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using AdsBridge;
 
-var options = BridgeOptions.Parse(args);
-using var bridge = new Bridge(options);
+if (args.Contains("--extract-native"))
+{
+    libplctag.NativeImport.plctag.plc_tag_check_lib_version(2, 7, 0);
+    return;
+}
+// The service runs from a read-only folder: use the plctag.dll the package ships instead of extracting one.
+if (EipOptions.Requested(args)) libplctag.NativeImport.plctag.ForceExtractLibrary = false;
+using IRequestHandler bridge = EipOptions.Requested(args)
+    ? new EipBridge(new LibplctagReader(EipOptions.Parse(args)))
+    : new Bridge(BridgeOptions.Parse(args));
 using var stdin = new StreamReader(Console.OpenStandardInput());
 var stdout = Console.Out;
 

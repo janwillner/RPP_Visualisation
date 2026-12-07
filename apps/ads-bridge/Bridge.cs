@@ -24,6 +24,15 @@ public sealed record BridgeOptions(string AmsNetId, int AdsPort)
 
 public sealed class SymbolNotFoundException(string path) : Exception($"Symbol not found: {path}");
 
+/// <summary>Answers the gateway's requests for one PLC: over ADS (<see cref="Bridge"/>) or EtherNet/IP (<see cref="EipBridge"/>).</summary>
+public interface IRequestHandler : IDisposable
+{
+    JsonNode? Handle(JsonObject request);
+
+    /// <summary>Drops cached connection and symbol information after an error; the next request starts afresh.</summary>
+    void Reset();
+}
+
 /// <summary>
 /// Address and type information of one resolved symbol, with its counted arrays and how many entries of each the next
 /// read fetches (from the previous count; see <see cref="ReadPlan"/>).
@@ -48,7 +57,7 @@ internal sealed record ResolvedSymbol(
 }
 
 /// <summary>Handles gateway requests against one ADS target. Not thread-safe; requests are processed in order.</summary>
-public sealed class Bridge(BridgeOptions options) : IDisposable
+public sealed class Bridge(BridgeOptions options) : IRequestHandler
 {
     /// <summary>ADSIGRP_SUMUP_READ: several reads in one ADS request.</summary>
     private const uint SumReadIndexGroup = 0xF080;

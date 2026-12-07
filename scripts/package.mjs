@@ -93,6 +93,9 @@ run("dotnet", [
   "-o", bridgeOut,
 ]);
 cpSync(join(bridgeOut, "AdsBridge.exe"), join(out, "AdsBridge.exe"));
+// libplctag for EtherNet/IP sources (ADR 0025): written next to the exe once here, so the service never extracts it.
+run(join(bridgeOut, "AdsBridge.exe"), ["--extract-native"]);
+cpSync(join(bridgeOut, "plctag.dll"), join(out, "plctag.dll"));
 
 step(`Adding Node ${NODE_VERSION}`);
 cpSync(await download(`https://nodejs.org/dist/${NODE_VERSION}/win-x64/node.exe`, `node-${NODE_VERSION}.exe`, NODE_SHA256), join(out, "node.exe"));

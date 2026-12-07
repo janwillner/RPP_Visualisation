@@ -41,6 +41,11 @@ unknown id starts a new session and reads again. Adapters:
   plus a reserve (`ReadPlan.cs`); asked for changes it compares each entry's bytes by `nId` and converts only changed
   ones. It writes in one ADS sum-write (`SumWrite.cs`), mapping indices from 0 to the PLC's lower bound, except in a
   write's `base` (the manifest path the PLC reported, whose indices are its own).
+- The same bridge with `--driver eip` for a source `{ "driver": "eip", gateway, path, plc }` (ADR 0025): `EipBridge.cs`
+  reads a Logix controller through libplctag (`LibplctagReader.cs`, the `ICipReader` seam). Types come from `@tags`
+  and `@udt/<id>` (`LogixTypes.cs`), values are decoded by template offsets (`LogixValues.cs`); a structure with a
+  counted array is read member by member, the array as far as its count plus the reserve. Read-only. Its manifest is
+  the tag `GVL_Visu_stManifest`, the machine entry `GVL_Visu_stMachine` (`LOGIX_MANIFEST_PATH`, ADR 0026).
 - `AdsSymbolAccess` (`--driver ads-tcp`): pure TCP; needs a route or AMS TCP loopback; cannot write.
 - `InMemoryPlc`: the tests' PLC, built with `plc-builders.ts`, registers as changes like the bridge. Tests needing a
   whole machine use `test/fixture-machine.ts`, one component of every type.

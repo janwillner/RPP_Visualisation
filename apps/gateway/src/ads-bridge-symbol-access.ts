@@ -2,19 +2,24 @@ import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
 import { createInterface } from "node:readline";
 import { SymbolNotFoundError, type SumReadOptions, type SymbolAccess, type SymbolWrite } from "./symbol-access";
 
-export interface AdsBridgeOptions {
+export type AdsBridgeOptions = {
   /** The self-contained AdsBridge.exe (packaged) or the built AdsBridge.dll (apps/ads-bridge, run through `dotnet`). */
   bridgePath: string;
-  targetAmsNetId: string;
-  targetAdsPort: number;
   /** Command used to run a bridge dll; defaults to `dotnet`. */
   dotnet?: string;
-}
+} & (
+  | { targetAmsNetId: string; targetAdsPort: number }
+  /** A Logix controller, read by the bridge's EtherNet/IP driver (libplctag, ADR 0025). */
+  | { eip: { gateway: string; path: string; plc: string } }
+);
 
 /** The command line that starts the bridge: an exe runs directly, a dll through `dotnet`. */
 export function bridgeLaunch(options: AdsBridgeOptions): { command: string; args: string[] } {
-  const { bridgePath, targetAmsNetId, targetAdsPort, dotnet = "dotnet" } = options;
-  const target = ["--ams-net-id", targetAmsNetId, "--ads-port", String(targetAdsPort)];
+  const { bridgePath, dotnet = "dotnet" } = options;
+  const target =
+    "eip" in options
+      ? ["--driver", "eip", "--gateway", options.eip.gateway, "--path", options.eip.path, "--plc", options.eip.plc]
+      : ["--ams-net-id", options.targetAmsNetId, "--ads-port", String(options.targetAdsPort)];
   return bridgePath.toLowerCase().endsWith(".exe")
     ? { command: bridgePath, args: target }
     : { command: dotnet, args: [bridgePath, ...target] };

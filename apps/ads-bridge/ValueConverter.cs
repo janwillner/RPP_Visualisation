@@ -78,14 +78,24 @@ internal static class ValueConverter
         return obj;
     }
 
-    /// <summary>
-    /// A counted array as changes: the ids of its first <paramref name="count"/> entries and the entries whose bytes
-    /// differ from <paramref name="previous"/> (the entries of the previous read by id), which then holds this read's.
-    /// </summary>
+    /// <summary>A counted array of an ADS symbol as changes.</summary>
     private static JsonObject ChangedEntries(IArrayType arrayType, ReadOnlySpan<byte> data, int count, int idOffset, Dictionary<uint, byte[]> previous)
     {
         var elementType = arrayType.ElementType ?? throw new InvalidOperationException($"No element type for {arrayType.Name}");
-        int size = elementType.ByteSize;
+        return ChangedEntries(data, count, elementType.ByteSize, idOffset, previous, entry => Convert(elementType, entry));
+    }
+
+    /// <summary>Converts one entry of a register.</summary>
+    public delegate JsonNode? EntryConverter(ReadOnlySpan<byte> entry);
+
+    /// <summary>
+    /// A register of entries of <paramref name="size"/> bytes as changes (ADR 0013), whatever the PLC's type system:
+    /// the ids of its first <paramref name="count"/> entries and the entries whose bytes differ from
+    /// <paramref name="previous"/>, converted by <paramref name="convert"/>; <paramref name="previous"/> then holds this
+    /// read's entries.
+    /// </summary>
+    public static JsonObject ChangedEntries(ReadOnlySpan<byte> data, int count, int size, int idOffset, Dictionary<uint, byte[]> previous, EntryConverter convert)
+    {
         count = Math.Min(count, data.Length / size);
         var ids = new JsonArray();
         var changed = new JsonArray();
@@ -101,7 +111,7 @@ internal static class ValueConverter
                 continue;
             }
             next[id] = entry.ToArray();
-            changed.Add(Convert(elementType, entry));
+            changed.Add(convert(entry));
         }
         previous.Clear();
         foreach (var (id, bytes) in next) previous[id] = bytes;
@@ -177,7 +187,7 @@ internal static class ValueConverter
     }
 
     /// <summary>Integers up to 32 bit as numbers; 64-bit values as decimal strings.</summary>
-    private static JsonNode ConvertInteger(ReadOnlySpan<byte> data, bool signed) => (data.Length, signed) switch
+    public static JsonNode ConvertInteger(ReadOnlySpan<byte> data, bool signed) => (data.Length, signed) switch
     {
         (1, true) => JsonValue.Create((sbyte)data[0]),
         (1, false) => JsonValue.Create(data[0]),

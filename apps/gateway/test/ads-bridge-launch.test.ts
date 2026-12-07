@@ -11,6 +11,14 @@ describe("bridgeLaunch", () => {
     });
   });
 
+  it("starts the bridge's EtherNet/IP driver for a Logix controller (ADR 0025)", () => {
+    const eip = { gateway: "192.168.1.10", path: "1,0", plc: "ControlLogix" };
+    expect(bridgeLaunch({ bridgePath: "C:\\RPP\\AdsBridge.exe", eip })).toEqual({
+      command: "C:\\RPP\\AdsBridge.exe",
+      args: ["--driver", "eip", "--gateway", "192.168.1.10", "--path", "1,0", "--plc", "ControlLogix"],
+    });
+  });
+
   it("runs the development dll through dotnet", () => {
     expect(bridgeLaunch({ bridgePath: "apps/ads-bridge/bin/Release/net9.0/AdsBridge.dll", ...target })).toEqual({
       command: "dotnet",
