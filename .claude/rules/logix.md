@@ -19,18 +19,29 @@ paths:
   `VisuString<n>`; array capacities come from the GVL constants (Logix arrays are 0-based); consecutive BOOLs become
   bits of a hidden SINT as Studio 5000 exports them.
 - Containers `FB_Visu<Type>` (conveyor, delta, cartesian, vision, sensor, station) hold `vo_Visu`, the contract
-  structure the gateway reads, and `sPath`, the tag path the application sets.
+  structure the gateway reads, `sPath`, the tag path the application sets, and the AOIs' own data (`m_...`: the id,
+  the conveyor's product index and modulo state), as the TwinCAT FB keeps it in its variables.
 - Tags: `GVL_Visu_stManifest`, `GVL_Visu_stMachine` (Logix has no GVL and no dots in tag names).
 - The L5X is one rung (`NOP();`) with every data type and tag as its context: importing the rung adds them.
 - Array capacities are the defaults of `VISU_GlobalConst_Param`; a Logix application cannot change them.
-- Until the AOIs (#68) are in, the L5X in `plc/library/` holds only the data types and is not released: the next
-  `Syn_Visu` release ships the first complete one.
+- The L5X is not released before it is imported into Studio 5000 (#66) and its test L5X passed (#69).
+
+## Add-On Instructions (`logix/aoi/`, `src/aoi.ts`)
+
+- One Logix ST file per method, `Visu<Type>_<Method>` per type with the component first; Machine takes
+  `GVL_Visu_stMachine` (no Register). The header format and the placeholders (constants, enum values, the version, a
+  timestamp, the index slot) are documented in `src/aoi.ts`; values come from the export, never typed in.
+- Logix ST as the AOIs need it: no pointers, MEMCMP or RETURN; compare member by member (BOOLs with XOR), copy with
+  `COP` entry by entry, BOOLs as 1 / 0, array indices in DINT locals. Every config change raises
+  `Manifest.nConfigVersion` (the AOIs take the manifest; no reference is kept). A Logix tag has no initial values:
+  what TwinCAT initialises (a conveyor's `bBody`) Register sets when it adds the component.
 
 ## Seam and tests
 
 `logix/test/l5x.test.ts` tests the generated L5X: every Logix component type and the machine entry map through the
 gateway's own mapping (`mapConfig` / `mapState` / `mapPlc`) from a zero-valued tag, types come before their use,
 names are Logix identifiers of at most 40 characters, no XTS, limits as in TwinCAT, and the L5X in `plc/library/`
-is the generator's output for the export (regenerate after a new export).
+is the generator's output for the export (regenerate after a new export). For the AOIs: one per non-XTS method of the
+method reference (section 19.2), Logix names, known types, callees first, no placeholder left, blocks closed.
 
 Importing into Studio 5000 is checked by hand on Logix Echo or a controller.

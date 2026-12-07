@@ -1,12 +1,13 @@
 import { XMLParser } from "fast-xml-parser";
+import { aoiDefinitions, type AoiDefinition, type AoiSource } from "./aoi";
 
 /**
- * Builds the L5X of the Logix library (ADR 0026) from a PLCopen XML export of Syn_Visu's DUTs and GVLs: the contract
- * structures as UDTs with the TwinCAT names, a container UDT per component type and the manifest and machine entry as
- * controller tags, packed as one rung to import with all of them as its context. XTS types are left out: only what the
- * Logix component types reach is generated.
+ * Builds the L5X of the Logix library (ADR 0026) from a PLCopen XML export of Syn_Visu's DUTs and GVLs and the Logix ST
+ * of its methods (`logix/aoi/`): the contract structures as UDTs with the TwinCAT names, a container UDT per component
+ * type, the Add-On Instructions and the manifest and machine entry as controller tags, packed as one rung to import with
+ * all of them as its context. XTS types are left out: only what the Logix component types reach is generated.
  */
-export function generateL5x(exportXml: string): string {
+export function generateL5x(exportXml: string, aoiSources: AoiSource[]): string {
   const plc = readExport(exportXml);
   const pathLength = stringLength(plc, "ST_VisuManifestEntry", "sPath");
   const structs = new Map<string, Variable[]>();
@@ -21,11 +22,13 @@ export function generateL5x(exportXml: string): string {
       structs.set(type.name, members); // after its members' types: Studio 5000 needs them first
     }
   };
-  const containers = Object.entries(CONTAINERS).map(([name, contract]): [string, Variable[]] => [
+  const containers = Object.entries(CONTAINERS).map(([name, { contract, internal }]): [string, Variable[]] => [
     name,
     [
       { name: "vo_Visu", type: { kind: "derived", name: contract }, doc: "the contract structure the gateway reads" },
       { name: "sPath", type: { kind: "string", length: pathLength }, doc: "tag path of this component, set by the application, e.g. 'Infeed1' or 'Program:Line1.Infeed1'" },
+      { name: "m_nId", type: { kind: "atomic", name: "UDINT" }, doc: "manifest id given to Register, 0 before; written by the AOIs" },
+      ...internal,
     ],
   ]);
   containers.forEach(([, members]) => members.forEach((m) => visit(m.type)));
@@ -58,15 +61,25 @@ export function generateL5x(exportXml: string): string {
       `<Tag Name="${name}" TagType="Base" DataType="${t.type}" Constant="false" ExternalAccess="Read/Write">\n` +
       `${description(t.doc)}</Tag>`,
   );
+  const aois = aoiDefinitions(aoiSources, {
+    enumValue: (name) => plc.enumValues.get(name),
+    constant: (name) => plc.constantText(name),
+    version: plc.version,
+  });
+  const revision = plc.version.split(".").slice(0, 2).join(".");
   const rungComment =
     `Syn_Visu ${plc.version} (protocol ${plc.protocol}) for Logix: importing this rung adds the contract data types, ` +
-    "the component data types FB_Visu... and the tags GVL_Visu_stManifest and GVL_Visu_stMachine.";
+    "the component data types FB_Visu..., the Add-On Instructions Visu... and the tags GVL_Visu_stManifest and " +
+    "GVL_Visu_stMachine.";
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="33.00" TargetType="Rung" TargetCount="1" ContainsContext="true" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
 <Controller Use="Context" Name="Syn_Visu">
 <DataTypes Use="Context">
 ${dataTypes.join("\n")}
 </DataTypes>
+<AddOnInstructionDefinitions Use="Context">
+${aois.map((a) => aoiDataType(a, revision)).join("\n")}
+</AddOnInstructionDefinitions>
 <Tags Use="Context">
 ${tags.join("\n")}
 </Tags>
@@ -94,14 +107,31 @@ export function libraryVersion(exportXml: string): string {
   return readExport(exportXml).version;
 }
 
-/** Per Logix component type its container UDT and the contract structure in its `vo_Visu`; no XTS (ADR 0026). */
-const CONTAINERS: Record<string, string> = {
-  FB_VisuConveyor: "ST_VisuConveyor",
-  FB_VisuDelta: "ST_VisuDelta",
-  FB_VisuCartesian: "ST_VisuCartesian",
-  FB_VisuVision: "ST_VisuDetector",
-  FB_VisuSensor: "ST_VisuDetector",
-  FB_VisuStation: "ST_VisuStation",
+/**
+ * Per Logix component type its container UDT: the contract structure in its `vo_Visu` and the internal data its AOIs
+ * keep, as the TwinCAT FB keeps it in its own variables; no XTS (ADR 0026).
+ */
+const CONTAINERS: Record<string, { contract: string; internal: Variable[] }> = {
+  FB_VisuConveyor: {
+    contract: "ST_VisuConveyor",
+    internal: [
+      {
+        name: "m_aIndexSlot",
+        type: { kind: "array", lower: "0", upper: "(VISU_GlobalConst_Param.VISU_un_PRODUCT_INDEX_SIZE - 1)", of: { kind: "atomic", name: "UINT" } },
+        doc: "product index: per slot the register index + 1 of a product whose id hashes there, 0 = free",
+      },
+      { name: "m_nIndexedCount", type: { kind: "atomic", name: "UINT" }, doc: "register entries the index holds" },
+      { name: "m_bIndexValid", type: { kind: "atomic", name: "BOOL" }, doc: "the index matches the register" },
+      { name: "m_bIndexFailed", type: { kind: "atomic", name: "BOOL" }, doc: "the index is too small for the register: search linearly" },
+      { name: "m_fLastModuloPosition", type: { kind: "atomic", name: "LREAL" }, doc: "[mm] modulo position of the previous cycle" },
+      { name: "m_bModuloInitialised", type: { kind: "atomic", name: "BOOL" }, doc: "SetModuloBeltPosition has a previous position" },
+    ],
+  },
+  FB_VisuDelta: { contract: "ST_VisuDelta", internal: [] },
+  FB_VisuCartesian: { contract: "ST_VisuCartesian", internal: [] },
+  FB_VisuVision: { contract: "ST_VisuDetector", internal: [] },
+  FB_VisuSensor: { contract: "ST_VisuDetector", internal: [] },
+  FB_VisuStation: { contract: "ST_VisuStation", internal: [] },
 };
 
 /** The controller tags of the library: GVL_Visu's members, named without the GVL Logix does not have. */
@@ -132,6 +162,10 @@ interface PlcExport {
   structs: Map<string, Variable[]>;
   /** Enumerations by name with their base type: Logix has none and stores the value. */
   enums: Map<string, string>;
+  /** Enumeration values by `E_Enum.VALUE`. */
+  enumValues: Map<string, number>;
+  /** A GVL constant's initial value as written in TwinCAT, by its name with or without its GVL. */
+  constantText(name: string): string | undefined;
   evaluate(expression: string): number;
   version: string;
   protocol: number;
@@ -147,10 +181,16 @@ function readExport(xml: string): PlcExport {
   }).parse(xml) as Node;
   const structs = new Map<string, Variable[]>();
   const enums = new Map<string, string>();
+  const enumValues = new Map<string, number>();
   for (const dt of findAll(doc, "dataType")) {
     const base = dt.baseType as Node;
     if (base.struct) structs.set(dt["@name"] as string, ((base.struct as Node).variable as Node[]).map(variable));
-    else if (base.enum) enums.set(dt["@name"] as string, Object.keys((base.enum as Node).baseType as Node)[0]!);
+    else if (base.enum) {
+      const e = base.enum as Node;
+      enums.set(dt["@name"] as string, Object.keys(e.baseType as Node)[0]!);
+      const values = (e.values as Node).value as Node | Node[];
+      for (const v of Array.isArray(values) ? values : [values]) enumValues.set(`${dt["@name"]}.${v["@name"]}`, Number(v["@value"]));
+    }
   }
   const constants = new Map<string, string>();
   for (const gvl of findAll(doc, "globalVars")) {
@@ -169,9 +209,13 @@ function readExport(xml: string): PlcExport {
     if (!/^[\d\s()+*-]+$/.test(arithmetic)) throw new Error(`cannot evaluate array bound ${expression}`);
     return Function(`return (${arithmetic});`)() as number;
   };
+  const constantText = (name: string) =>
+    constants.get(name) ?? [...constants].find(([key]) => key.endsWith(`.${name}`))?.[1];
   return {
     structs,
     enums,
+    enumValues,
+    constantText,
     evaluate,
     version: constant("VISU_GlobalConst.VISU_str_LIBRARY_VERSION").replace(/'/g, ""),
     protocol: Number(constant("VISU_GlobalConst.VISU_un_PROTOCOL_VERSION")),
@@ -243,6 +287,47 @@ function structDataType(name: string, members: Variable[], toLogix: (t: PlcType)
     lines.push(member(`<Member Name="${m.name}" DataType="${dataType}" Dimension="${dimension}" Radix="${radix}" Hidden="false" ${attributes}`, m.doc));
   }
   return `<DataType Name="${name}" Family="NoFamily" Class="User">\n<Members>\n${lines.join("\n")}\n</Members>\n</DataType>`;
+}
+
+/** An Add-On Instruction as Studio 5000 exports it: its parameters, local tags and ST routine `Logic`. */
+function aoiDataType(a: AoiDefinition, revision: string): string {
+  const radix = (dataType: string) => (/^(REAL|LREAL)$/.test(dataType) ? "Float" : /^(BOOL|U?[SDL]?INT)$/.test(dataType) ? "Decimal" : "NullType");
+  const system = (name: string, usage: string, text: string) =>
+    `<Parameter Name="${name}" TagType="Base" DataType="BOOL" Usage="${usage}" Radix="Decimal" Required="false" Visible="false" ` +
+    `ExternalAccess="Read Only">\n${description(text)}</Parameter>`;
+  const parameters = a.parameters.map((p) => {
+    const common = `Name="${p.name}" TagType="Base" DataType="${p.dataType}" Usage="${p.usage}"`;
+    const open =
+      p.usage === "InOut"
+        ? `<Parameter ${common} Required="true" Visible="true" Constant="false"`
+        : p.usage === "Input"
+          ? `<Parameter ${common} Radix="${radix(p.dataType)}" Required="true" Visible="true" ExternalAccess="Read/Write"`
+          : `<Parameter ${common} Radix="${radix(p.dataType)}" Required="false" Visible="true" ExternalAccess="Read Only"`;
+    return p.description ? `${open}>\n${description(p.description)}</Parameter>` : `${open}/>`;
+  });
+  const locals = a.locals.map((l) => {
+    const dimensions = l.dimension > 0 ? ` Dimensions="${l.dimension}"` : "";
+    const open = `<LocalTag Name="${l.name}" DataType="${l.dataType}"${dimensions} Radix="${radix(l.dataType)}" ExternalAccess="None"`;
+    return l.description ? `${open}>\n${description(l.description)}</LocalTag>` : `${open}/>`;
+  });
+  const lines = a.lines.map((line, i) => `<Line Number="${i}">${cdata(line)}</Line>`);
+  const dependencies = a.dependencies.map((d) => `<Dependency Type="AddOnInstructionDefinition" Name="${d}"/>`);
+  return [
+    `<AddOnInstructionDefinition Use="Context" Name="${a.name}" Revision="${revision}" ExecutePrescan="false" ExecutePostscan="false" ` +
+      `ExecuteEnableInFalse="false" SoftwareRevision="v33.00">`,
+    description(a.description).trimEnd(),
+    "<Parameters>",
+    system("EnableIn", "Input", "Enable Input - System Defined Parameter"),
+    system("EnableOut", "Output", "Enable Output - System Defined Parameter"),
+    ...parameters,
+    "</Parameters>",
+    ...(locals.length > 0 ? ["<LocalTags>", ...locals, "</LocalTags>"] : []),
+    '<Routines>\n<Routine Name="Logic" Type="ST">\n<STContent>',
+    ...lines,
+    "</STContent>\n</Routine>\n</Routines>",
+    ...(dependencies.length > 0 ? ["<Dependencies>", ...dependencies, "</Dependencies>"] : []),
+    "</AddOnInstructionDefinition>",
+  ].join("\n");
 }
 
 function member(open: string, doc: string | undefined): string {
