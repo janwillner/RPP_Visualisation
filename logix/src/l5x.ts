@@ -225,15 +225,14 @@ function structDataType(name: string, members: Variable[], toLogix: (t: PlcType)
   const lines: string[] = [];
   const attributes = `ExternalAccess="Read/Write"`;
   let host: { name: string; bits: number } | undefined;
-  let hosts = 0;
   for (const m of members) {
     const { dataType, dimension } = toLogix(m.type);
     if (dataType === "BOOL") {
       if (dimension > 0) throw new Error(`${name}.${m.name}: BOOL arrays are not supported`);
-      // Consecutive BOOLs share a hidden SINT, eight to one, named ZZZZZZZZZZ + the type's start + a counter as
-      // Studio 5000 names them in its own exports.
+      // Consecutive BOOLs share a hidden SINT, eight to one, named ZZZZZZZZZZ + the type's start + its position
+      // among the members, as Studio 5000 names them in its own exports.
       if (!host || host.bits === 8) {
-        host = { name: `ZZZZZZZZZZ${name.slice(0, 10)}${hosts++}`, bits: 0 };
+        host = { name: `ZZZZZZZZZZ${name.slice(0, 10)}${lines.length}`, bits: 0 };
         lines.push(`<Member Name="${host.name}" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ${attributes}/>`);
       }
       lines.push(member(`<Member Name="${m.name}" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="${host.name}" BitNumber="${host.bits++}" ${attributes}`, m.doc));

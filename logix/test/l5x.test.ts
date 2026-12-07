@@ -111,4 +111,13 @@ describe("Syn_Visu L5X", () => {
     expect(active).toMatchObject({ DataType: "BIT", BitNumber: "0" });
     expect(members.find((m) => m.Name === active.Target)).toMatchObject({ DataType: "SINT", Hidden: "true" });
   });
+
+  it("names each hidden SINT after its position, as Studio 5000 exports do", () => {
+    // In a v32 export of udtBit (BOOL, BOOL, BOOL, INT, BOOL) the hosts are ZZZZZZZZZZudtBit0 and ZZZZZZZZZZudtBit5.
+    for (const t of dataTypes) {
+      t.Members.Member.forEach((m, index) => {
+        if (m.Hidden === "true") expect(m.Name).toBe(`ZZZZZZZZZZ${t.Name.slice(0, 10)}${index}`);
+      });
+    }
+  });
 });

@@ -128,8 +128,8 @@
 </Member>
 <Member Name="nProductTypeCount" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
 <Member Name="aProductTypes" DataType="ST_VisuProductType" Dimension="8" Radix="NullType" Hidden="false" ExternalAccess="Read/Write"/>
-<Member Name="ZZZZZZZZZZST_VisuCon0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
-<Member Name="bBody" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZST_VisuCon0" BitNumber="0" ExternalAccess="Read/Write">
+<Member Name="ZZZZZZZZZZST_VisuCon5" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="bBody" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZST_VisuCon5" BitNumber="0" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[TRUE = the belt is drawn as a body; FALSE = a conveyor without one (products, zones and axis only)]]>
 </Description>
@@ -168,8 +168,8 @@
 <DataType Name="ST_VisuProduct" Family="NoFamily" Class="User">
 <Members>
 <Member Name="nId" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
-<Member Name="ZZZZZZZZZZST_VisuPro0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
-<Member Name="bValid" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZST_VisuPro0" BitNumber="0" ExternalAccess="Read/Write">
+<Member Name="ZZZZZZZZZZST_VisuPro1" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="bValid" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZST_VisuPro1" BitNumber="0" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[invalid entries are not shown]]>
 </Description>
@@ -332,8 +332,8 @@
 <![CDATA[mm relative to the base or the TCP]]>
 </Description>
 </Member>
-<Member Name="ZZZZZZZZZZST_VisuLim0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
-<Member Name="bActive" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZST_VisuLim0" BitNumber="0" ExternalAccess="Read/Write">
+<Member Name="ZZZZZZZZZZST_VisuLim6" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="bActive" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZST_VisuLim6" BitNumber="0" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[FALSE: no box, nothing is drawn or checked]]>
 </Description>
@@ -458,13 +458,13 @@
 <![CDATA[MCS, absolute: pose of the finger's frame (centre of its top face)]]>
 </Description>
 </Member>
-<Member Name="ZZZZZZZZZZST_VisuFin0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
-<Member Name="bPoseReported" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZST_VisuFin0" BitNumber="0" ExternalAccess="Read/Write">
+<Member Name="ZZZZZZZZZZST_VisuFin1" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="bPoseReported" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZST_VisuFin1" BitNumber="0" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[The application reported stPose (protocol 20, ADR 0018). FALSE: clients place the finger by its stOffset on the gripper flange. Set by the library, not by the application.]]>
 </Description>
 </Member>
-<Member Name="bActive" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZST_VisuFin0" BitNumber="1" ExternalAccess="Read/Write">
+<Member Name="bActive" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZST_VisuFin1" BitNumber="1" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[the finger grips]]>
 </Description>
@@ -612,8 +612,8 @@
 <![CDATA[mm, actual value]]>
 </Description>
 </Member>
-<Member Name="ZZZZZZZZZZST_VisuCar0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
-<Member Name="bGripperActive" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZST_VisuCar0" BitNumber="0" ExternalAccess="Read/Write">
+<Member Name="ZZZZZZZZZZST_VisuCar4" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="bGripperActive" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZST_VisuCar4" BitNumber="0" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[used only when no fingers are configured]]>
 </Description>
@@ -872,8 +872,8 @@
 <![CDATA[[ns] DC time when the message appeared last (since 2000-01-01)]]>
 </Description>
 </Member>
-<Member Name="ZZZZZZZZZZST_VisuMac0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
-<Member Name="bActive" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZST_VisuMac0" BitNumber="0" ExternalAccess="Read/Write">
+<Member Name="ZZZZZZZZZZST_VisuMac4" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="bActive" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZST_VisuMac4" BitNumber="0" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[FALSE: gone, kept until its place in the register is needed]]>
 </Description>
@@ -893,8 +893,8 @@
 <![CDATA[what the application says about its run state, e.g. why it is in a fault]]>
 </Description>
 </Member>
-<Member Name="ZZZZZZZZZZST_VisuMac0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
-<Member Name="bSimulation" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZST_VisuMac0" BitNumber="0" ExternalAccess="Read/Write">
+<Member Name="ZZZZZZZZZZST_VisuMac2" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="bSimulation" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZST_VisuMac2" BitNumber="0" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[TRUE: the application runs without real hardware (simulation mode)]]>
 </Description>
