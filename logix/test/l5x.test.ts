@@ -5,11 +5,11 @@ import { MachineSchema, type ComponentType } from "@rpp/protocol";
 import { COMPONENTS, mapConfig, mapState } from "../../apps/gateway/src/components";
 import { LOGIX_MANIFEST_PATH, machinePath } from "../../apps/gateway/src/plc-contract";
 import { mapPlc } from "../../apps/gateway/src/plc-mapping";
-import { EXPORT_FILE, l5xFile } from "../src/generate";
+import { EXPORT_FILE, l5xFile, readAoiSources } from "../src/generate";
 import { generateL5x, libraryVersion } from "../src/l5x";
 
 const exportXml = readFileSync(EXPORT_FILE, "utf8");
-const l5x = generateL5x(exportXml);
+const l5x = generateL5x(exportXml, readAoiSources());
 
 /** What Studio 5000 would import: the data types and controller tags of the L5X. */
 interface Member {
@@ -25,7 +25,9 @@ interface DataType {
   Family: string;
   Members: { Member: Member[] };
 }
-const parsed = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "", isArray: (n, _p, _l, isAttribute) => !isAttribute && ["DataType", "Member", "Tag"].includes(n) }).parse(l5x);
+const parsed = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "", isArray: (n, _p, _l, isAttribute) =>
+    !isAttribute && ["DataType", "Member", "Tag", "AddOnInstructionDefinition", "Parameter", "LocalTag", "Line", "Dependency"].includes(n),
+}).parse(l5x);
 const controller = parsed.RSLogix5000Content.Controller;
 const dataTypes: DataType[] = controller.DataTypes.DataType;
 const tags: { Name: string; DataType: string }[] = controller.Tags.Tag;
@@ -120,6 +122,92 @@ describe("Syn_Visu L5X", () => {
       t.Members.Member.forEach((m, index) => {
         if (m.Hidden === "true") expect(m.Name).toBe(`ZZZZZZZZZZ${t.Name.slice(0, 10)}${index}`);
       });
+    }
+  });
+});
+
+/** The Add-On Instructions of the L5X: parameters, local tags, ST lines and the AOIs they call. */
+interface Aoi {
+  Name: string;
+  Parameters: { Parameter: { Name: string; DataType: string; Usage: string; Required: string }[] };
+  LocalTags?: { LocalTag: { Name: string; DataType: string }[] };
+  Routines: { Routine: { STContent: { Line: { "#text"?: string }[] } } };
+  Dependencies?: { Dependency: { Name: string }[] };
+}
+const aois: Aoi[] = controller.AddOnInstructionDefinitions?.AddOnInstructionDefinition ?? [];
+const aoiText = (a: Aoi) => a.Routines.Routine.STContent.Line.map((l) => l["#text"] ?? "").join("\n");
+
+/**
+ * The AOIs the method reference (docs/plc-library-guide.md, section 19.2) asks for: per table the Logix types it
+ * applies to, so a base FB's methods become one AOI per concrete type (ADR 0026). XTS tables have none.
+ */
+function referenceAois(): string[] {
+  const guide = readFileSync(new URL("../../docs/plc-library-guide.md", import.meta.url), "utf8");
+  const section = guide.slice(guide.indexOf("### 19.2"), guide.indexOf("### 19.3"));
+  const tables: [RegExp, string[]][] = [
+    [/^All component FBs/, ["Conveyor", "Delta", "Cartesian", "Vision", "Sensor", "Station"]],
+    [/_FB_VisuZoneComponent/, ["Delta", "Cartesian", "Vision", "Sensor", "Station"]],
+    [/_FB_VisuRobot/, ["Delta", "Cartesian"]],
+    [/_FB_VisuXtsTrack|^`_FB_VisuXts/, []],
+    [/_FB_VisuBodyComponent/, ["Vision", "Sensor", "Station"]],
+    [/^`_FB_VisuConveyor`/, ["Conveyor"]],
+    [/^`_FB_VisuDelta`/, ["Delta"]],
+    [/^`_FB_VisuCartesian`/, ["Cartesian"]],
+    [/^`_FB_VisuVision`/, []], // its rows name their FB
+    [/^`_FB_VisuMachine`/, ["Machine"]],
+  ];
+  const names = new Set<string>();
+  let types: string[] = [];
+  for (const line of section.split("\n")) {
+    const table = tables.find(([heading]) => heading.test(line));
+    if (table) types = table[1];
+    if (!line.startsWith("| `")) continue;
+    for (const [, fb, method] of line.matchAll(/`(?:_FB_Visu(\w+)\.)?m_(\w+)\(/g)) {
+      for (const type of fb ? [fb] : types) names.add(`Visu${type}_${method}`);
+    }
+  }
+  // The machine entry is the tag the AOIs take; nothing to register (ADR 0026).
+  names.delete("VisuMachine_Register");
+  return [...names, "Visu_GetVersion", "Visu_SetMarkName"].sort();
+}
+
+describe("Syn_Visu L5X Add-On Instructions", () => {
+  it("has an AOI for every method of the method reference without XTS, and no other", () => {
+    expect(aois.map((a) => a.Name).sort()).toEqual(referenceAois());
+  });
+
+  it("names every AOI, parameter and local tag as a Logix identifier of at most 40 characters", () => {
+    const names = aois.flatMap((a) => [a.Name, ...a.Parameters.Parameter.map((p) => p.Name), ...(a.LocalTags?.LocalTag ?? []).map((t) => t.Name)]);
+    for (const name of names) expect(name).toMatch(/^(?!.*__)[A-Za-z_][A-Za-z0-9_]{0,39}(?<!_)$/);
+  });
+
+  it("uses only types the L5X defines, and AOIs it defines before", () => {
+    const atomic = ["BOOL", "SINT", "INT", "DINT", "LINT", "USINT", "UINT", "UDINT", "ULINT", "REAL", "LREAL"];
+    const defined = new Set<string>([...atomic, ...dataTypes.map((t) => t.Name)]);
+    for (const a of aois) {
+      const used = [...a.Parameters.Parameter, ...(a.LocalTags?.LocalTag ?? [])].map((p) => p.DataType);
+      for (const type of used) expect(defined, `${a.Name}: ${type}`).toContain(type);
+      for (const d of a.Dependencies?.Dependency ?? []) expect(defined, `${a.Name} calls ${d.Name}`).toContain(d.Name);
+      defined.add(a.Name);
+    }
+  });
+
+  it("leaves no placeholder in the logic and closes every block", () => {
+    for (const a of aois) {
+      const text = aoiText(a).replace(/\/\/.*$/gm, "").replace(/\(\*[\s\S]*?\*\)/g, "");
+      expect(text, a.Name).not.toMatch(/\{\{|\}\}/);
+      for (const [open, close] of [["IF", "END_IF"], ["WHILE", "END_WHILE"], ["FOR", "END_FOR"], ["CASE", "END_CASE"]] as const) {
+        const count = (word: string) => (text.match(new RegExp(`\b${word}\b`, "g")) ?? []).length;
+        expect(count(open), `${a.Name}: ${open}`).toBe(count(close));
+      }
+    }
+  });
+
+  it("takes the component, or the machine entry, as its first parameter", () => {
+    for (const a of aois.filter((a) => a.Name.startsWith("Visu") && !a.Name.startsWith("Visu_"))) {
+      const first = a.Parameters.Parameter.find((p) => p.Name !== "EnableIn" && p.Name !== "EnableOut")!;
+      const type = a.Name.slice(4, a.Name.indexOf("_"));
+      expect(first, a.Name).toMatchObject({ Usage: "InOut", DataType: type === "Machine" ? "ST_VisuMachine" : `FB_Visu${type}` });
     }
   });
 });
