@@ -2,12 +2,12 @@
 types: Conveyor
 description: Adds a product type, or updates the one with the same id. A CYLINDER's length and width are its diameters. nConfigVersion counts up only when a value changes. Result FALSE for Id = 0 or a full list.
 inout Manifest: ST_VisuManifest -- the application's GVL_Visu_stManifest
-input Id: DINT -- [-] referenced by LatchProduct's ProductType
-input Length: REAL -- [mm] along the conveying direction
-input Width: REAL -- [mm]
-input Height: REAL -- [mm]
-input Shape: INT -- E_VisuProductShape: 0 BOX, 1 CYLINDER, 2 ROUNDED_BOX
-input CornerRadius: REAL -- [mm] rounded vertical edges of a ROUNDED_BOX, 0 for other shapes
+input Id: UDINT -- [-] referenced by LatchProduct's ProductType
+input Length: LREAL -- [mm] along the conveying direction
+input Width: LREAL -- [mm]
+input Height: LREAL -- [mm]
+input Shape: UINT -- E_VisuProductShape: 0 BOX, 1 CYLINDER, 2 ROUNDED_BOX
+input CornerRadius: LREAL -- [mm] rounded vertical edges of a ROUNDED_BOX, 0 for other shapes
 output Result: BOOL -- TRUE if set
 local i: DINT
 local Found: BOOL

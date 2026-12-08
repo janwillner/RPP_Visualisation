@@ -1,7 +1,7 @@
 (*@
 types: Conveyor
 description: Removes a product from the register; the entries behind it move up. Result FALSE if it is not in the register.
-input Id: DINT -- [-] product id
+input Id: UDINT -- [-] product id
 output Result: BOOL -- TRUE if removed
 local Find: Visu{{Type}}_FindProduct
 local i: DINT

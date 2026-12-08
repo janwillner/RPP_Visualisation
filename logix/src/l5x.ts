@@ -39,12 +39,12 @@ export function generateLibrary(exportXml: string, aoiSources: AoiSource[]): L5x
   const toLogix = (type: PlcType): LogixType => {
     switch (type.kind) {
       case "atomic":
-        return { dataType: logixAtomic(type.name), dimension: 0 };
+        return { dataType: type.name, dimension: 0 };
       case "string":
         return { dataType: stringType(type.length), dimension: 0 };
       case "derived": {
         const base = plc.enums.get(type.name);
-        return { dataType: base ? logixAtomic(base) : type.name, dimension: 0 };
+        return { dataType: base ?? type.name, dimension: 0 };
       }
       case "array": {
         const of = toLogix(type.of);
@@ -121,13 +121,6 @@ export interface L5xFile {
   l5x: string;
 }
 
-/**
- * Studio 5000 rejects LREAL and the unsigned types when it imports the AOI exports: positions and dimensions become
- * REALs, unsigned integers the signed type of their size (ids and counts stay far below its limit).
- */
-const LOGIX_ATOMIC: Record<string, string> = { LREAL: "REAL", USINT: "SINT", UINT: "INT", UDINT: "DINT", ULINT: "LINT" };
-const logixAtomic = (name: string) => LOGIX_ATOMIC[name] ?? name;
-
 /** The library's version as the export reports it, for the file name. */
 export function libraryVersion(exportXml: string): string {
   return readExport(exportXml).version;
@@ -149,7 +142,7 @@ const CONTAINERS: Record<string, { contract: string; internal: Variable[] }> = {
       { name: "m_nIndexedCount", type: { kind: "atomic", name: "UINT" }, doc: "register entries the index holds" },
       { name: "m_bIndexValid", type: { kind: "atomic", name: "BOOL" }, doc: "the index matches the register" },
       { name: "m_bIndexFailed", type: { kind: "atomic", name: "BOOL" }, doc: "the index is too small for the register: search linearly" },
-      { name: "m_fLastModuloPosition", type: { kind: "atomic", name: "REAL" }, doc: "[mm] modulo position of the previous cycle" },
+      { name: "m_fLastModuloPosition", type: { kind: "atomic", name: "LREAL" }, doc: "[mm] modulo position of the previous cycle" },
       { name: "m_bModuloInitialised", type: { kind: "atomic", name: "BOOL" }, doc: "SetModuloBeltPosition has a previous position" },
     ],
   },
@@ -290,7 +283,7 @@ function stringDataType(length: number): string {
 </DataType>`;
 }
 
-const ATOMIC_RADIX: Record<string, string> = { REAL: "Float" };
+const ATOMIC_RADIX: Record<string, string> = { LREAL: "Float", REAL: "Float" };
 
 /** A UDT as Studio 5000 exports it: its members, then the library's data types they use (`uses`). */
 function structDataType(name: string, members: Variable[], toLogix: (t: PlcType) => LogixType, uses: string[]): string {
@@ -329,7 +322,7 @@ function structDataType(name: string, members: Variable[], toLogix: (t: PlcType)
  * AOIs it calls and the library's data types it declares (`types`). Only the export's target carries `Use="Target"`.
  */
 function aoiDefinition(a: AoiDefinition, revision: string, target: boolean, types: string[]): string {
-  const radix = (dataType: string) => (dataType === "REAL" ? "Float" : /^(BOOL|U?[SDL]?INT)$/.test(dataType) ? "Decimal" : "NullType");
+  const radix = (dataType: string) => (/^(REAL|LREAL)$/.test(dataType) ? "Float" : /^(BOOL|U?[SDL]?INT)$/.test(dataType) ? "Decimal" : "NullType");
   const system = (name: string, usage: string, text: string) =>
     `<Parameter Name="${name}" TagType="Base" DataType="BOOL" Usage="${usage}" Radix="Decimal" Required="false" Visible="false" ` +
     `ExternalAccess="Read Only">\n${description(text)}</Parameter>`;

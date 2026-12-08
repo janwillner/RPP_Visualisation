@@ -19,11 +19,6 @@ Logix has no methods, inheritance, pointers, enums or instance paths, so:
 - `nTimestamp` and `nTime` keep their meaning: the AOIs convert `WallClockTime` (µs since 1970) to ns since 2000.
 - Enum values are numbers documented in the PLC library guide, which gets a Studio 5000 section instead of a guide
   of its own.
-- LREAL members and parameters are REAL: Studio 5000 v38 rejects LREAL when importing them. The gateway reads either;
-  32 bits keep positions in mm to about 0.01 mm up to 100 m, an ever-growing belt position gets coarser (about 1 mm at
-  10 km), so Logix conveyors had better use the modulo belt position.
-- Unsigned integers are the signed type of their size (`UDINT` → `DINT`, enums `INT`), which Studio 5000 v38 rejects
-  on import too: ids, counts and versions stay far below the signed limits (ids up to 2^31 - 1).
 - XTS gantries and XTS loops are not ported: Logix machines have no XTS.
 
 The UDTs are generated from a PLCopen XML export of `Syn_Visu`, so TwinCAT stays the one truth for the structures.

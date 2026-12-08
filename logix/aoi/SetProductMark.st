@@ -1,8 +1,8 @@
 (*@
 types: Conveyor
 description: Marks a product of the register to single it out, e.g. as a sample: it is drawn in the mark's colour. 0 removes the mark. The mark stays through SetProductState and MoveProduct; a product latched again enters unmarked. Name the marks with Visu_SetMarkName. Result FALSE for a mark above VISU_un_MAX_MARKS or a product not in the register.
-input Id: DINT -- [-] product id
-input Mark: INT -- [-] product mark 1..VISU_un_MAX_MARKS, 0 = none
+input Id: UDINT -- [-] product id
+input Mark: UINT -- [-] product mark 1..VISU_un_MAX_MARKS, 0 = none
 output Result: BOOL -- TRUE if set
 local Find: Visu{{Type}}_FindProduct
 local i: DINT

@@ -28,12 +28,12 @@
 </DataType>
 <DataType Name="ST_VisuManifestEntry" Family="NoFamily" Class="User">
 <Members>
-<Member Name="nId" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="nId" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[unique within the manifest, > 0; used for all cross-references]]>
 </Description>
 </Member>
-<Member Name="eType" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="eType" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
 <Member Name="sName" DataType="VisuString80" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[display name]]>
@@ -52,17 +52,17 @@
 </DataType>
 <DataType Name="ST_VisuManifest" Family="NoFamily" Class="User">
 <Members>
-<Member Name="nProtocolVersion" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="nProtocolVersion" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[Discovery entry point. The application declares one instance at the fixed symbol GVL_Visu.stManifest; the gateway starts reading there.]]>
 </Description>
 </Member>
-<Member Name="nConfigVersion" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="nConfigVersion" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[Increment after any change to the manifest or to a component's stConfig.]]>
 </Description>
 </Member>
-<Member Name="nCount" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="nCount" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[entries [0..nCount-1] are evaluated]]>
 </Description>
@@ -107,7 +107,7 @@
 <![CDATA[the application's GVL_Visu_stManifest]]>
 </Description>
 </Parameter>
-<Parameter Name="Mark" TagType="Base" DataType="INT" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Parameter Name="Mark" TagType="Base" DataType="UINT" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[[-] product mark 1..VISU_un_MAX_MARKS]]>
 </Description>
