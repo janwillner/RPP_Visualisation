@@ -1,17 +1,18 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { XMLParser } from "fast-xml-parser";
 import { describe, expect, it } from "vitest";
 import { MachineSchema, type ComponentType } from "@rpp/protocol";
 import { COMPONENTS, mapConfig, mapState } from "../../apps/gateway/src/components";
 import { LOGIX_MANIFEST_PATH, machinePath } from "../../apps/gateway/src/plc-contract";
 import { mapPlc } from "../../apps/gateway/src/plc-mapping";
-import { EXPORT_FILE, l5xFile, readAoiSources } from "../src/generate";
-import { generateL5x, libraryVersion } from "../src/l5x";
+import { EXPORT_FILE, l5xFileName, libraryDir, readAoiSources } from "../src/generate";
+import { CONTROLLER_TAGS, generateLibrary, libraryVersion } from "../src/l5x";
 
 const exportXml = readFileSync(EXPORT_FILE, "utf8");
-const l5x = generateL5x(exportXml, readAoiSources());
+const files = generateLibrary(exportXml, readAoiSources());
 
-/** What Studio 5000 would import: the data types and controller tags of the L5X. */
+/** What Studio 5000 would import: the data types and Add-On Instructions of an L5X. */
 interface Member {
   Name: string;
   DataType: string;
@@ -25,13 +26,36 @@ interface DataType {
   Family: string;
   Members: { Member: Member[] };
 }
-const parsed = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "", isArray: (n, _p, _l, isAttribute) =>
-    !isAttribute && ["DataType", "Member", "Tag", "AddOnInstructionDefinition", "Parameter", "LocalTag", "Line", "Dependency"].includes(n),
-}).parse(l5x);
-const controller = parsed.RSLogix5000Content.Controller;
-const dataTypes: DataType[] = controller.DataTypes.DataType;
-const tags: { Name: string; DataType: string }[] = controller.Tags.Tag;
-const byName = new Map(dataTypes.map((t) => [t.Name, t]));
+/** The Add-On Instructions of an L5X: parameters, local tags, ST lines and what they depend on. */
+interface Aoi {
+  Name: string;
+  Use?: string;
+  Parameters: { Parameter: { Name: string; DataType: string; Usage: string; Required: string }[] };
+  LocalTags?: { LocalTag: { Name: string; DataType: string }[] };
+  Routines: { Routine: { STContent: { Line: { "#text"?: string }[] } } };
+  Dependencies?: { Dependency: { Type: string; Name: string }[] };
+}
+interface Export {
+  aoi: string;
+  content: { TargetName: string; TargetType: string; ContainsContext: string };
+  dataTypes: DataType[];
+  aois: Aoi[];
+}
+const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "", isArray: (n, _p, _l, isAttribute) =>
+    !isAttribute && ["DataType", "Member", "AddOnInstructionDefinition", "Parameter", "LocalTag", "Line", "Dependency"].includes(n),
+});
+const exports: Export[] = files.map(({ aoi, l5x }) => {
+  const content = parser.parse(l5x).RSLogix5000Content;
+  return {
+    aoi,
+    content,
+    dataTypes: content.Controller.DataTypes?.DataType ?? [],
+    aois: content.Controller.AddOnInstructionDefinitions.AddOnInstructionDefinition,
+  };
+});
+/** Every data type of the library, from whichever file holds it; the files agree on each (tested below). */
+const byName = new Map(exports.flatMap((e) => e.dataTypes).map((t) => [t.Name, t]));
+const dataTypes = [...byName.values()];
 
 /** A tag of a type with every value zero, as the EtherNet/IP driver will report it: strings as text, BOOLs by name. */
 function zero(type: string): unknown {
@@ -60,14 +84,13 @@ describe("Syn_Visu L5X", () => {
     expect(() => mapState(config, raw.stState)).not.toThrow();
   });
 
-  it("holds the manifest and the machine entry as controller tags", () => {
-    expect(tags).toEqual(
-      expect.arrayContaining([
-        // Where the gateway looks for them on a Logix source.
-        expect.objectContaining({ Name: LOGIX_MANIFEST_PATH, DataType: "ST_VisuManifest" }),
-        expect.objectContaining({ Name: machinePath(LOGIX_MANIFEST_PATH), DataType: "ST_VisuMachine" }),
-      ]),
-    );
+  it("names the controller tags for the manifest and the machine entry where the gateway looks for them", () => {
+    expect(CONTROLLER_TAGS).toMatchObject({
+      [LOGIX_MANIFEST_PATH]: { type: "ST_VisuManifest" },
+      [machinePath(LOGIX_MANIFEST_PATH)]: { type: "ST_VisuMachine" },
+    });
+    // Their types come with the AOIs that take them, so the application can create the tags.
+    for (const { type } of Object.values(CONTROLLER_TAGS)) expect(byName.has(type), type).toBe(true);
     expect(() => mapPlc(MachineSchema, zero("ST_VisuMachine"))).not.toThrow();
   });
 
@@ -80,16 +103,23 @@ describe("Syn_Visu L5X", () => {
     expect(members("ST_VisuManifestEntry")).toEqual(expect.arrayContaining(["nId", "eType", "sName", "sPath"]));
   });
 
-  it("defines every data type before a member uses it", () => {
-    const defined = new Set<string>(["BIT", "SINT", "INT", "DINT", "LINT", "USINT", "UINT", "UDINT", "ULINT", "REAL", "LREAL"]);
-    for (const t of dataTypes) {
-      for (const m of t.Members.Member) expect(defined, `${t.Name}.${m.Name}`).toContain(m.DataType);
-      defined.add(t.Name);
+  it("defines every data type in each file before a member uses it", () => {
+    for (const e of exports) {
+      const defined = new Set<string>(["BIT", "SINT", "INT", "DINT", "LINT", "USINT", "UINT", "UDINT", "ULINT", "REAL", "LREAL"]);
+      for (const t of e.dataTypes) {
+        for (const m of t.Members.Member) expect(defined, `${e.aoi}: ${t.Name}.${m.Name}`).toContain(m.DataType);
+        defined.add(t.Name);
+      }
     }
   });
 
+  it("gives a data type the same definition in every file", () => {
+    const xml = (t: DataType) => JSON.stringify(t);
+    for (const t of exports.flatMap((e) => e.dataTypes)) expect(xml(t), t.Name).toBe(xml(byName.get(t.Name)!));
+  });
+
   it("keeps every name a Logix identifier of at most 40 characters", () => {
-    const names = [...dataTypes.flatMap((t) => [t.Name, ...t.Members.Member.map((m) => m.Name)]), ...tags.map((t) => t.Name)];
+    const names = [...dataTypes.flatMap((t) => [t.Name, ...t.Members.Member.map((m) => m.Name)]), ...Object.keys(CONTROLLER_TAGS)];
     for (const name of names) expect(name).toMatch(/^(?!.*__)[A-Za-z_][A-Za-z0-9_]{0,39}(?<!_)$/);
   });
 
@@ -104,9 +134,13 @@ describe("Syn_Visu L5X", () => {
     expect(member("ST_VisuManifest", "aMarkNames")).toMatchObject({ DataType: "VisuString31", Dimension: "4" });
   });
 
-  it("is the L5X in plc/library for the exported version", () => {
-    // Git may check it out with CRLF line ends.
-    expect(readFileSync(l5xFile(libraryVersion(exportXml)), "utf8").replace(/\r\n/g, "\n")).toBe(l5x);
+  it("is the library in plc/library for the exported version, and nothing else is", () => {
+    const dir = libraryDir(libraryVersion(exportXml));
+    expect(readdirSync(dir).sort()).toEqual(files.map((f) => l5xFileName(f.aoi)).sort());
+    for (const { aoi, l5x } of files) {
+      // Git may check it out with CRLF line ends.
+      expect(readFileSync(join(dir, l5xFileName(aoi)), "utf8").replace(/\r\n/g, "\n"), aoi).toBe(l5x);
+    }
   });
 
   it("packs BOOLs into a hidden SINT as Studio 5000 does", () => {
@@ -126,15 +160,8 @@ describe("Syn_Visu L5X", () => {
   });
 });
 
-/** The Add-On Instructions of the L5X: parameters, local tags, ST lines and the AOIs they call. */
-interface Aoi {
-  Name: string;
-  Parameters: { Parameter: { Name: string; DataType: string; Usage: string; Required: string }[] };
-  LocalTags?: { LocalTag: { Name: string; DataType: string }[] };
-  Routines: { Routine: { STContent: { Line: { "#text"?: string }[] } } };
-  Dependencies?: { Dependency: { Name: string }[] };
-}
-const aois: Aoi[] = controller.AddOnInstructionDefinitions?.AddOnInstructionDefinition ?? [];
+/** Each file's target: every AOI of the library once. */
+const aois: Aoi[] = exports.map((e) => e.aois.at(-1)!);
 const aoiText = (a: Aoi) => a.Routines.Routine.STContent.Line.map((l) => l["#text"] ?? "").join("\n");
 
 /**
@@ -181,15 +208,33 @@ describe("Syn_Visu L5X Add-On Instructions", () => {
     for (const name of names) expect(name).toMatch(/^(?!.*__)[A-Za-z_][A-Za-z0-9_]{0,39}(?<!_)$/);
   });
 
-  it("uses only types the L5X defines, and AOIs it defines before", () => {
-    const atomic = ["BOOL", "SINT", "INT", "DINT", "LINT", "USINT", "UINT", "UDINT", "ULINT", "REAL", "LREAL"];
-    const defined = new Set<string>([...atomic, ...dataTypes.map((t) => t.Name)]);
-    for (const a of aois) {
-      const used = [...a.Parameters.Parameter, ...(a.LocalTags?.LocalTag ?? [])].map((p) => p.DataType);
-      for (const type of used) expect(defined, `${a.Name}: ${type}`).toContain(type);
-      for (const d of a.Dependencies?.Dependency ?? []) expect(defined, `${a.Name} calls ${d.Name}`).toContain(d.Name);
-      defined.add(a.Name);
+  it("is one AOI export per AOI, named after it, with that AOI as its target", () => {
+    for (const e of exports) {
+      expect(e.content).toMatchObject({ TargetName: e.aoi, TargetType: "AddOnInstructionDefinition", ContainsContext: "true" });
+      // Studio 5000 marks only the target; the AOIs it calls are context.
+      expect(e.aois.map((a) => a.Use)).toEqual([...e.aois.slice(1).map(() => undefined), "Target"]);
+      expect(e.aois.at(-1)!.Name).toBe(e.aoi);
     }
+  });
+
+  it("holds in each file every type and AOI its AOIs use, each before its use", () => {
+    const atomic = ["BOOL", "SINT", "INT", "DINT", "LINT", "USINT", "UINT", "UDINT", "ULINT", "REAL", "LREAL"];
+    for (const e of exports) {
+      const defined = new Set<string>([...atomic, ...e.dataTypes.map((t) => t.Name)]);
+      for (const a of e.aois) {
+        const used = [...a.Parameters.Parameter, ...(a.LocalTags?.LocalTag ?? [])].map((p) => p.DataType);
+        for (const type of used) expect(defined, `${e.aoi}: ${a.Name} uses ${type}`).toContain(type);
+        for (const d of a.Dependencies?.Dependency ?? []) expect(defined, `${e.aoi}: ${a.Name} depends on ${d.Name}`).toContain(d.Name);
+        defined.add(a.Name);
+      }
+    }
+  });
+
+  it("holds only what its target needs", () => {
+    // Register needs the manifest but no other component's container.
+    const register = exports.find((e) => e.aoi === "VisuDelta_Register")!;
+    expect(register.dataTypes.map((t) => t.Name)).toContain("ST_VisuManifest");
+    expect(register.dataTypes.map((t) => t.Name).filter((n) => n.startsWith("FB_Visu"))).toEqual(["FB_VisuDelta"]);
   });
 
   it("leaves no placeholder in the logic and closes every block", () => {

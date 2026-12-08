@@ -1,0 +1,531 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="33.00" TargetName="VisuDelta_SetPose" TargetType="AddOnInstructionDefinition" TargetRevision="10.0 " ContainsContext="true" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="Syn_Visu">
+<DataTypes Use="Context">
+<DataType Name="VisuString15" Family="StringFamily" Class="User">
+<Members>
+<Member Name="LEN" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DATA" DataType="SINT" Dimension="15" Radix="ASCII" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Name="VisuString31" Family="StringFamily" Class="User">
+<Members>
+<Member Name="LEN" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DATA" DataType="SINT" Dimension="31" Radix="ASCII" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Name="VisuString80" Family="StringFamily" Class="User">
+<Members>
+<Member Name="LEN" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DATA" DataType="SINT" Dimension="80" Radix="ASCII" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Name="VisuString255" Family="StringFamily" Class="User">
+<Members>
+<Member Name="LEN" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DATA" DataType="SINT" Dimension="255" Radix="ASCII" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Name="ST_VisuPose" Family="NoFamily" Class="User">
+<Members>
+<Member Name="fX" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+<Member Name="fY" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+<Member Name="fZ" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+<Member Name="fRx" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[degrees]]>
+</Description>
+</Member>
+<Member Name="fRy" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[degrees]]>
+</Description>
+</Member>
+<Member Name="fRz" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[degrees]]>
+</Description>
+</Member>
+</Members>
+</DataType>
+<DataType Name="ST_VisuPosition" Family="NoFamily" Class="User">
+<Members>
+<Member Name="fX" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+<Member Name="fY" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+<Member Name="fZ" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+</Members>
+</DataType>
+<DataType Name="ST_VisuPlanarPose" Family="NoFamily" Class="User">
+<Members>
+<Member Name="fX" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+<Member Name="fY" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+<Member Name="fZ" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+<Member Name="fRz" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[degrees]]>
+</Description>
+</Member>
+</Members>
+</DataType>
+<DataType Name="ST_VisuFault" Family="NoFamily" Class="User">
+<Members>
+<Member Name="ZZZZZZZZZZST_VisuFau0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="bActive" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZST_VisuFau0" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[TRUE while the fault is active]]>
+</Description>
+</Member>
+<Member Name="sMessage" DataType="VisuString80" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[shown to the operator; empty shows 'Fault']]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="VisuString80"/>
+</Dependencies>
+</DataType>
+<DataType Name="ST_VisuWorkingArea" Family="NoFamily" Class="User">
+<Members>
+<Member Name="fRadius" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+<Member Name="fZMin" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm relative to the base (below the base: negative)]]>
+</Description>
+</Member>
+<Member Name="fZMax" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm relative to the base]]>
+</Description>
+</Member>
+<Member Name="fConeHeight" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm below fZMin; 0 = no cone]]>
+</Description>
+</Member>
+<Member Name="fConeBottomRadius" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+</Members>
+</DataType>
+<DataType Name="ST_VisuLimitArea" Family="NoFamily" Class="User">
+<Members>
+<Member Name="fXMin" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+<Member Name="fXMax" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+<Member Name="fYMin" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+<Member Name="fYMax" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+<Member Name="fZMin" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm relative to the base or the TCP (below it: negative)]]>
+</Description>
+</Member>
+<Member Name="fZMax" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm relative to the base or the TCP]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZST_VisuLim6" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="bActive" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZST_VisuLim6" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[FALSE: no box, nothing is drawn or checked]]>
+</Description>
+</Member>
+</Members>
+</DataType>
+<DataType Name="ST_VisuZone" Family="NoFamily" Class="User">
+<Members>
+<Member Name="nConveyorId" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[manifest id of the conveyor]]>
+</Description>
+</Member>
+<Member Name="fStart" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm along the conveyor's local X (belt coordinates, not MCS)]]>
+</Description>
+</Member>
+<Member Name="fEnd" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm along the conveyor's local X]]>
+</Description>
+</Member>
+<Member Name="fAllocationOffset" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm before fEnd, against the conveying direction: the robot may allocate products in the zone only up to fEnd - fAllocationOffset, so it does not move out of the zone while approaching. 0 = no allocation limit.]]>
+</Description>
+</Member>
+<Member Name="fCcsOffset" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm along the conveyor's local X, like fStart / fEnd: position of the robot's conveyor coordinate system (CCS) on this conveyor. Drawn as a solid line across the zone; may lie outside the zone, but on the belt.]]>
+</Description>
+</Member>
+<Member Name="fStartY" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm along the conveyor's local Y (from its origin, like the products' latch pose): the zone's sides across the belt, in any order. fStartY = fEndY = the whole belt width. Clipped to the belt when drawn.]]>
+</Description>
+</Member>
+<Member Name="fEndY" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Name="ST_VisuFinger" Family="NoFamily" Class="User">
+<Members>
+<Member Name="fDiameter" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+<Member Name="fHeight" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+<Member Name="stOffset" DataType="ST_VisuPlanarPose" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm, degrees]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="ST_VisuPlanarPose"/>
+</Dependencies>
+</DataType>
+<DataType Name="ST_VisuDeltaConfig" Family="NoFamily" Class="User">
+<Members>
+<Member Name="stPose" DataType="ST_VisuPose" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[base centre in the MCS]]>
+</Description>
+</Member>
+<Member Name="fBaseRadius" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm, base centre to shoulder joint]]>
+</Description>
+</Member>
+<Member Name="fEffectorRadius" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm, effector centre to lower-arm joint]]>
+</Description>
+</Member>
+<Member Name="fUpperArmLength" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+<Member Name="fLowerArmLength" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+<Member Name="stWorkingArea" DataType="ST_VisuWorkingArea" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="stLimitArea" DataType="ST_VisuLimitArea" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[optional box that further restricts the working area]]>
+</Description>
+</Member>
+<Member Name="stTcpLimitArea" DataType="ST_VisuLimitArea" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[optional box around the TCP, relative to it along the robot frame's axes]]>
+</Description>
+</Member>
+<Member Name="nZoneCount" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="aZones" DataType="ST_VisuZone" Dimension="8" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[pick and place zones]]>
+</Description>
+</Member>
+<Member Name="nFingerCount" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[0 = no gripper definition]]>
+</Description>
+</Member>
+<Member Name="aFingers" DataType="ST_VisuFinger" Dimension="8" Radix="NullType" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="stOriginShift" DataType="ST_VisuPosition" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm in the local frame from stPose: origin of the robot's coordinate system as shown (origin triad, local measuring coordinates). The geometry, working area and limit area stay relative to stPose.]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="ST_VisuPose"/>
+<Dependency Type="DataType" Name="ST_VisuWorkingArea"/>
+<Dependency Type="DataType" Name="ST_VisuLimitArea"/>
+<Dependency Type="DataType" Name="ST_VisuZone"/>
+<Dependency Type="DataType" Name="ST_VisuFinger"/>
+<Dependency Type="DataType" Name="ST_VisuPosition"/>
+</Dependencies>
+</DataType>
+<DataType Name="ST_VisuFingerState" Family="NoFamily" Class="User">
+<Members>
+<Member Name="stPose" DataType="ST_VisuPose" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[MCS, absolute: pose of the finger's frame (centre of its top face)]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZST_VisuFin1" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="bPoseReported" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZST_VisuFin1" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[The application reported stPose (protocol 20, ADR 0018). FALSE: clients place the finger by its stOffset on the gripper flange. Set by the library, not by the application.]]>
+</Description>
+</Member>
+<Member Name="bActive" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZST_VisuFin1" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[the finger grips]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="ST_VisuPose"/>
+</Dependencies>
+</DataType>
+<DataType Name="ST_VisuDeltaState" Family="NoFamily" Class="User">
+<Members>
+<Member Name="nTimestamp" DataType="ULINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[DC time of the writing cycle, ns since 2000-01-01 (set by _FB_VisuDelta.m_SetTcp)]]>
+</Description>
+</Member>
+<Member Name="stActualTcp" DataType="ST_VisuPosition" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[MCS, effector centre (the gripper flange); the visualisation derives the arms from it]]>
+</Description>
+</Member>
+<Member Name="stSetpointTcp" DataType="ST_VisuPosition" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[MCS]]>
+</Description>
+</Member>
+<Member Name="aFingerStates" DataType="ST_VisuFingerState" Dimension="8" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[one per configured finger]]>
+</Description>
+</Member>
+<Member Name="stFault" DataType="ST_VisuFault" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[fault of the robot (set by _FB_VisuDelta.m_SetFault)]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="ST_VisuPosition"/>
+<Dependency Type="DataType" Name="ST_VisuFingerState"/>
+<Dependency Type="DataType" Name="ST_VisuFault"/>
+</Dependencies>
+</DataType>
+<DataType Name="ST_VisuDelta" Family="NoFamily" Class="User">
+<Members>
+<Member Name="stConfig" DataType="ST_VisuDeltaConfig" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[read at discovery and after nConfigVersion changes]]>
+</Description>
+</Member>
+<Member Name="stState" DataType="ST_VisuDeltaState" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[read every gateway cycle]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="ST_VisuDeltaConfig"/>
+<Dependency Type="DataType" Name="ST_VisuDeltaState"/>
+</Dependencies>
+</DataType>
+<DataType Name="ST_VisuManifestEntry" Family="NoFamily" Class="User">
+<Members>
+<Member Name="nId" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[unique within the manifest, > 0; used for all cross-references]]>
+</Description>
+</Member>
+<Member Name="eType" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="sName" DataType="VisuString80" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[display name]]>
+</Description>
+</Member>
+<Member Name="sPath" DataType="VisuString255" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[symbol path of the ST_VisuConveyor / ST_VisuDelta instance, e.g. 'MAIN.stInfeed']]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="VisuString80"/>
+<Dependency Type="DataType" Name="VisuString255"/>
+</Dependencies>
+</DataType>
+<DataType Name="ST_VisuManifest" Family="NoFamily" Class="User">
+<Members>
+<Member Name="nProtocolVersion" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Discovery entry point. The application declares one instance at the fixed symbol GVL_Visu.stManifest; the gateway starts reading there.]]>
+</Description>
+</Member>
+<Member Name="nConfigVersion" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Increment after any change to the manifest or to a component's stConfig.]]>
+</Description>
+</Member>
+<Member Name="nCount" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[entries [0..nCount-1] are evaluated]]>
+</Description>
+</Member>
+<Member Name="aEntries" DataType="ST_VisuManifestEntry" Dimension="32" Radix="NullType" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="sLibraryVersion" DataType="VisuString15" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Version of the Syn_Visu library actually running, e.g. '5.1.0', shown by the visualisation. Since 5.1.0; last, so the members before it keep their place.]]>
+</Description>
+</Member>
+<Member Name="aMarkNames" DataType="VisuString31" Dimension="4" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[What each product mark means for the whole PLC, e.g. 'Sample'; empty = unnamed. Set with _FC_VisuSetMarkName, which bumps nConfigVersion on a change. Since protocol 21.]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="ST_VisuManifestEntry"/>
+<Dependency Type="DataType" Name="VisuString15"/>
+<Dependency Type="DataType" Name="VisuString31"/>
+</Dependencies>
+</DataType>
+<DataType Name="FB_VisuDelta" Family="NoFamily" Class="User">
+<Members>
+<Member Name="vo_Visu" DataType="ST_VisuDelta" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[the contract structure the gateway reads]]>
+</Description>
+</Member>
+<Member Name="sPath" DataType="VisuString255" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[tag path of this component, set by the application, e.g. 'Infeed1' or 'Program:Line1.Infeed1']]>
+</Description>
+</Member>
+<Member Name="m_nId" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[manifest id given to Register, 0 before; written by the AOIs]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="ST_VisuDelta"/>
+<Dependency Type="DataType" Name="VisuString255"/>
+</Dependencies>
+</DataType>
+</DataTypes>
+<AddOnInstructionDefinitions Use="Context">
+<AddOnInstructionDefinition Use="Target" Name="VisuDelta_SetPose" Revision="10.0" ExecutePrescan="false" ExecutePostscan="false" ExecuteEnableInFalse="false" SoftwareRevision="v33.00">
+<Description>
+<![CDATA[Sets the component's pose in the MCS; which point of it the pose is says the guide. nConfigVersion counts up only when the pose changes, so it may be called every cycle. Result TRUE if the pose changed.]]>
+</Description>
+<Parameters>
+<Parameter Name="EnableIn" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Input - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="EnableOut" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Output - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="Component" TagType="Base" DataType="FB_VisuDelta" Usage="InOut" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[the component]]>
+</Description>
+</Parameter>
+<Parameter Name="Manifest" TagType="Base" DataType="ST_VisuManifest" Usage="InOut" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[the application's GVL_Visu_stManifest]]>
+</Description>
+</Parameter>
+<Parameter Name="Pose" TagType="Base" DataType="ST_VisuPose" Usage="InOut" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[MCS]]>
+</Description>
+</Parameter>
+<Parameter Name="Result" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read Only">
+<Description>
+<![CDATA[TRUE if the pose changed]]>
+</Description>
+</Parameter>
+</Parameters>
+<Routines>
+<Routine Name="Logic" Type="ST">
+<STContent>
+<Line Number="0"><![CDATA[Result := Component.vo_Visu.stConfig.stPose.fX <> Pose.fX OR Component.vo_Visu.stConfig.stPose.fY <> Pose.fY]]></Line>
+<Line Number="1"><![CDATA[    OR Component.vo_Visu.stConfig.stPose.fZ <> Pose.fZ OR Component.vo_Visu.stConfig.stPose.fRx <> Pose.fRx]]></Line>
+<Line Number="2"><![CDATA[    OR Component.vo_Visu.stConfig.stPose.fRy <> Pose.fRy OR Component.vo_Visu.stConfig.stPose.fRz <> Pose.fRz;]]></Line>
+<Line Number="3"><![CDATA[IF Result THEN]]></Line>
+<Line Number="4"><![CDATA[    COP(Pose, Component.vo_Visu.stConfig.stPose, 1);]]></Line>
+<Line Number="5"><![CDATA[    Manifest.nConfigVersion := Manifest.nConfigVersion + 1;]]></Line>
+<Line Number="6"><![CDATA[END_IF;]]></Line>
+</STContent>
+</Routine>
+</Routines>
+<Dependencies>
+<Dependency Type="DataType" Name="FB_VisuDelta"/>
+<Dependency Type="DataType" Name="ST_VisuManifest"/>
+<Dependency Type="DataType" Name="ST_VisuPose"/>
+</Dependencies>
+</AddOnInstructionDefinition>
+</AddOnInstructionDefinitions>
+</Controller>
+</RSLogix5000Content>

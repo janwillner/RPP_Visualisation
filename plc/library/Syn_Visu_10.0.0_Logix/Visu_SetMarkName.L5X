@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="33.00" TargetName="Visu_SetMarkName" TargetType="AddOnInstructionDefinition" TargetRevision="10.0 " ContainsContext="true" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="Syn_Visu">
+<DataTypes Use="Context">
+<DataType Name="VisuString15" Family="StringFamily" Class="User">
+<Members>
+<Member Name="LEN" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DATA" DataType="SINT" Dimension="15" Radix="ASCII" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Name="VisuString31" Family="StringFamily" Class="User">
+<Members>
+<Member Name="LEN" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DATA" DataType="SINT" Dimension="31" Radix="ASCII" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Name="VisuString80" Family="StringFamily" Class="User">
+<Members>
+<Member Name="LEN" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DATA" DataType="SINT" Dimension="80" Radix="ASCII" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Name="VisuString255" Family="StringFamily" Class="User">
+<Members>
+<Member Name="LEN" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DATA" DataType="SINT" Dimension="255" Radix="ASCII" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Name="ST_VisuManifestEntry" Family="NoFamily" Class="User">
+<Members>
+<Member Name="nId" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[unique within the manifest, > 0; used for all cross-references]]>
+</Description>
+</Member>
+<Member Name="eType" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="sName" DataType="VisuString80" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[display name]]>
+</Description>
+</Member>
+<Member Name="sPath" DataType="VisuString255" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[symbol path of the ST_VisuConveyor / ST_VisuDelta instance, e.g. 'MAIN.stInfeed']]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="VisuString80"/>
+<Dependency Type="DataType" Name="VisuString255"/>
+</Dependencies>
+</DataType>
+<DataType Name="ST_VisuManifest" Family="NoFamily" Class="User">
+<Members>
+<Member Name="nProtocolVersion" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Discovery entry point. The application declares one instance at the fixed symbol GVL_Visu.stManifest; the gateway starts reading there.]]>
+</Description>
+</Member>
+<Member Name="nConfigVersion" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Increment after any change to the manifest or to a component's stConfig.]]>
+</Description>
+</Member>
+<Member Name="nCount" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[entries [0..nCount-1] are evaluated]]>
+</Description>
+</Member>
+<Member Name="aEntries" DataType="ST_VisuManifestEntry" Dimension="32" Radix="NullType" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="sLibraryVersion" DataType="VisuString15" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Version of the Syn_Visu library actually running, e.g. '5.1.0', shown by the visualisation. Since 5.1.0; last, so the members before it keep their place.]]>
+</Description>
+</Member>
+<Member Name="aMarkNames" DataType="VisuString31" Dimension="4" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[What each product mark means for the whole PLC, e.g. 'Sample'; empty = unnamed. Set with _FC_VisuSetMarkName, which bumps nConfigVersion on a change. Since protocol 21.]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="ST_VisuManifestEntry"/>
+<Dependency Type="DataType" Name="VisuString15"/>
+<Dependency Type="DataType" Name="VisuString31"/>
+</Dependencies>
+</DataType>
+</DataTypes>
+<AddOnInstructionDefinitions Use="Context">
+<AddOnInstructionDefinition Use="Target" Name="Visu_SetMarkName" Revision="10.0" ExecutePrescan="false" ExecutePostscan="false" ExecuteEnableInFalse="false" SoftwareRevision="v33.00">
+<Description>
+<![CDATA[Names a product mark for the whole controller in the manifest, e.g. 1 = 'Sample': the visualisation shows the name with a marked product (VisuConveyor_SetProductMark). An empty name leaves the mark unnamed. nConfigVersion counts up only when the name changes, so it may be called every cycle. Result TRUE if the name changed.]]>
+</Description>
+<Parameters>
+<Parameter Name="EnableIn" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Input - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="EnableOut" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Output - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="Manifest" TagType="Base" DataType="ST_VisuManifest" Usage="InOut" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[the application's GVL_Visu_stManifest]]>
+</Description>
+</Parameter>
+<Parameter Name="Mark" TagType="Base" DataType="UINT" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[[-] product mark 1..VISU_un_MAX_MARKS]]>
+</Description>
+</Parameter>
+<Parameter Name="Name" TagType="Base" DataType="VisuString31" Usage="InOut" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[what the mark means, empty = unnamed]]>
+</Description>
+</Parameter>
+<Parameter Name="Result" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read Only">
+<Description>
+<![CDATA[TRUE if the name changed]]>
+</Description>
+</Parameter>
+</Parameters>
+<LocalTags>
+<LocalTag Name="i" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="k" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Same" DataType="BOOL" Radix="Decimal" ExternalAccess="None"/>
+</LocalTags>
+<Routines>
+<Routine Name="Logic" Type="ST">
+<STContent>
+<Line Number="0"><![CDATA[Result := 0;]]></Line>
+<Line Number="1"><![CDATA[IF Mark > 0 AND Mark <= 4 THEN]]></Line>
+<Line Number="2"><![CDATA[    // aMarkNames counts from 0 in Logix, marks from 1.]]></Line>
+<Line Number="3"><![CDATA[    i := Mark - 1;]]></Line>
+<Line Number="4"><![CDATA[    Same := Manifest.aMarkNames[i].LEN = Name.LEN;]]></Line>
+<Line Number="5"><![CDATA[    k := 0;]]></Line>
+<Line Number="6"><![CDATA[    WHILE Same AND k < Name.LEN DO]]></Line>
+<Line Number="7"><![CDATA[        Same := Manifest.aMarkNames[i].DATA[k] = Name.DATA[k];]]></Line>
+<Line Number="8"><![CDATA[        k := k + 1;]]></Line>
+<Line Number="9"><![CDATA[    END_WHILE;]]></Line>
+<Line Number="10"><![CDATA[    IF NOT Same THEN]]></Line>
+<Line Number="11"><![CDATA[        COP(Name, Manifest.aMarkNames[i], 1);]]></Line>
+<Line Number="12"><![CDATA[        Manifest.nConfigVersion := Manifest.nConfigVersion + 1;]]></Line>
+<Line Number="13"><![CDATA[        Result := 1;]]></Line>
+<Line Number="14"><![CDATA[    END_IF;]]></Line>
+<Line Number="15"><![CDATA[END_IF;]]></Line>
+</STContent>
+</Routine>
+</Routines>
+<Dependencies>
+<Dependency Type="DataType" Name="ST_VisuManifest"/>
+<Dependency Type="DataType" Name="VisuString31"/>
+</Dependencies>
+</AddOnInstructionDefinition>
+</AddOnInstructionDefinitions>
+</Controller>
+</RSLogix5000Content>

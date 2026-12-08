@@ -90,7 +90,7 @@ All PLCs must report positions in the same machine coordinate system (MCS). For 
 
 ### Rockwell Logix controllers (EtherNet/IP)
 
-A ControlLogix / CompactLogix 5x80 (firmware v33 or later) running the Logix library (`Syn_Visu_<version>.L5X`) is
+A ControlLogix / CompactLogix 5x80 (firmware v33 or later) running the Logix library (`Syn_Visu_<version>_Logix/`) is
 read over EtherNet/IP ([ADR 0025](adr/0025-ethernet-ip-through-libplctag-in-the-bridge.md)). It is an entry in
 `sources` with `"driver": "eip"`, next to ADS sources or alone:
 
@@ -109,6 +109,12 @@ there to the controller (default `1,0`: backplane, slot 0), `plc` libplctag's ki
 optional. The PC needs TCP 44818 to the controller, no TwinCAT and no ADS route: a gateway with only Logix sources runs
 on any Windows PC. Such a source is read-only: it has no parameter sets, recipes or Simulator. It updates as fast as the
 controller answers, which may be slower than an ADS source.
+
+Installing the Logix library (`plc\Syn_Visu_<version>_Logix\` of the package; not yet verified in Studio 5000) in
+Studio 5000 v33 or later: right-click **Assets → Add-On Instructions → Import Add-On Instruction** and import the
+`<AOI>.L5X` of each AOI the application calls; it brings the AOIs it calls and its data types along
+(keep **Use Existing** for those already in the project). Then create the controller tags `GVL_Visu_stManifest`
+(`ST_VisuManifest`) and `GVL_Visu_stMachine` (`ST_VisuMachine`), and a tag of type `FB_Visu<Type>` per component.
 
 ### TwinCAT HMI
 

@@ -1,10 +1,11 @@
-# Syn_Visu for Logix as UDTs and Add-On Instructions in one L5X
+# Syn_Visu for Logix as UDTs and Add-On Instructions in L5X files
 
 A Logix application needs the same contract as a TwinCAT one, and writing the product registers and manifest by hand
 is error-prone. So `Syn_Visu` is ported to Studio 5000 as an L5X with the contract structures as UDTs and the library's
 logic as Add-On Instructions (AOIs). The contract stays one: the UDTs and their members carry the TwinCAT names, the
 gateway maps them with the same code and both sides share `PROTOCOL_VERSION`. Every `Syn_Visu` release ships the
-matching `plc/library/Syn_Visu_<version>.L5X`; a release is complete only with both.
+matching `plc/library/Syn_Visu_<version>_Logix/`, one AOI export per AOI with the AOIs and UDTs it uses (a rung export
+cannot be imported as a library); a release is complete only with both.
 
 Logix has no methods, inheritance, pointers, enums or instance paths, so:
 
@@ -22,7 +23,7 @@ Logix has no methods, inheritance, pointers, enums or instance paths, so:
 
 The UDTs are generated from a PLCopen XML export of `Syn_Visu`, so TwinCAT stays the one truth for the structures.
 The AOI logic cannot be translated automatically and is written by hand as Logix ST in `logix/`, outside `plc/`, whose
-files only the TwinCAT tools change. A Node generator in `logix/` assembles UDTs and AOIs into the L5X.
+files only the TwinCAT tools change. A Node generator in `logix/` assembles UDTs and AOIs into the L5X files.
 
 ## Considered Options
 

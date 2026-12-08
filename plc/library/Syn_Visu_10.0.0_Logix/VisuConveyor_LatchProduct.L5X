@@ -1,0 +1,587 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="33.00" TargetName="VisuConveyor_LatchProduct" TargetType="AddOnInstructionDefinition" TargetRevision="10.0 " ContainsContext="true" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="Syn_Visu">
+<DataTypes Use="Context">
+<DataType Name="VisuString80" Family="StringFamily" Class="User">
+<Members>
+<Member Name="LEN" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DATA" DataType="SINT" Dimension="80" Radix="ASCII" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Name="VisuString255" Family="StringFamily" Class="User">
+<Members>
+<Member Name="LEN" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DATA" DataType="SINT" Dimension="255" Radix="ASCII" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Name="ST_VisuPose" Family="NoFamily" Class="User">
+<Members>
+<Member Name="fX" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+<Member Name="fY" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+<Member Name="fZ" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+<Member Name="fRx" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[degrees]]>
+</Description>
+</Member>
+<Member Name="fRy" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[degrees]]>
+</Description>
+</Member>
+<Member Name="fRz" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[degrees]]>
+</Description>
+</Member>
+</Members>
+</DataType>
+<DataType Name="ST_VisuProductType" Family="NoFamily" Class="User">
+<Members>
+<Member Name="nId" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="fLength" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm, along the conveying direction]]>
+</Description>
+</Member>
+<Member Name="fWidth" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+<Member Name="fHeight" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+<Member Name="eShape" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[solid of the product]]>
+</Description>
+</Member>
+<Member Name="fCornerRadius" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm, rounded vertical edges of a ROUNDED_BOX]]>
+</Description>
+</Member>
+</Members>
+</DataType>
+<DataType Name="ST_VisuPosition" Family="NoFamily" Class="User">
+<Members>
+<Member Name="fX" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+<Member Name="fY" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+<Member Name="fZ" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+</Members>
+</DataType>
+<DataType Name="ST_VisuConveyorConfig" Family="NoFamily" Class="User">
+<Members>
+<Member Name="stPose" DataType="ST_VisuPose" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[belt start on the belt surface; local +X = conveying direction]]>
+</Description>
+</Member>
+<Member Name="fLength" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+<Member Name="fWidth" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+<Member Name="nProductTypeCount" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="aProductTypes" DataType="ST_VisuProductType" Dimension="8" Radix="NullType" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="ZZZZZZZZZZST_VisuCon5" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="bBody" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZST_VisuCon5" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[TRUE = the belt is drawn as a body; FALSE = a conveyor without one (products, zones and axis only)]]>
+</Description>
+</Member>
+<Member Name="stOriginShift" DataType="ST_VisuPosition" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm in the local frame from stPose: origin of the conveyor's coordinate system. Belt coordinates (zones' fStart, fEnd, fCcsOffset) count from this origin. 0 = the belt start.]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="ST_VisuPose"/>
+<Dependency Type="DataType" Name="ST_VisuProductType"/>
+<Dependency Type="DataType" Name="ST_VisuPosition"/>
+</Dependencies>
+</DataType>
+<DataType Name="ST_VisuPlanarPose" Family="NoFamily" Class="User">
+<Members>
+<Member Name="fX" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+<Member Name="fY" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+<Member Name="fZ" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mm]]>
+</Description>
+</Member>
+<Member Name="fRz" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[degrees]]>
+</Description>
+</Member>
+</Members>
+</DataType>
+<DataType Name="ST_VisuProduct" Family="NoFamily" Class="User">
+<Members>
+<Member Name="nId" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="ZZZZZZZZZZST_VisuPro1" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="bValid" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZST_VisuPro1" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[invalid entries are not shown]]>
+</Description>
+</Member>
+<Member Name="stLatchPose" DataType="ST_VisuPlanarPose" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[conveyor coordinate system (stPose + stOriginShift), bottom centre at latch time]]>
+</Description>
+</Member>
+<Member Name="fLatchBeltPosition" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[conveyor fBeltPosition at latch time, mm]]>
+</Description>
+</Member>
+<Member Name="eState" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="ePreviousState" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[state before the last change; equals eState until the first change]]>
+</Description>
+</Member>
+<Member Name="nLastClientId" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Manifest id of the client that made the last change: the detector or station that latched it, the robot it is assigned to, picked by or placed by, the station that rejected it; 0 = none given.]]>
+</Description>
+</Member>
+<Member Name="nMoverId" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[mover of an XTS gantry or loop carrying the product, 0 = none]]>
+</Description>
+</Member>
+<Member Name="nFingerId" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[gripper finger (1-based) the product hangs from while picked, 0 = the gripper flange]]>
+</Description>
+</Member>
+<Member Name="nProductType" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[id in the conveyor's aProductTypes]]>
+</Description>
+</Member>
+<Member Name="nMark" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[product mark 1..VISU_un_MAX_MARKS singling the product out, 0 = none (m_SetProductMark)]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="ST_VisuPlanarPose"/>
+</Dependencies>
+</DataType>
+<DataType Name="ST_VisuFault" Family="NoFamily" Class="User">
+<Members>
+<Member Name="ZZZZZZZZZZST_VisuFau0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="bActive" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZST_VisuFau0" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[TRUE while the fault is active]]>
+</Description>
+</Member>
+<Member Name="sMessage" DataType="VisuString80" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[shown to the operator; empty shows 'Fault']]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="VisuString80"/>
+</Dependencies>
+</DataType>
+<DataType Name="ST_VisuConveyorState" Family="NoFamily" Class="User">
+<Members>
+<Member Name="nTimestamp" DataType="ULINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[DC time of the writing cycle, ns since 2000-01-01 (set by _FB_VisuConveyor)]]>
+</Description>
+</Member>
+<Member Name="fBeltPosition" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[continuous belt surface position, mm, no modulo (see _FB_VisuConveyor.m_SetModuloBeltPosition)]]>
+</Description>
+</Member>
+<Member Name="nProductCount" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[entries [0..nProductCount-1] are evaluated]]>
+</Description>
+</Member>
+<Member Name="aProducts" DataType="ST_VisuProduct" Dimension="4800" Radix="NullType" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="stFault" DataType="ST_VisuFault" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[fault of the conveyor (set by _FB_VisuConveyor.m_SetFault)]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="ST_VisuProduct"/>
+<Dependency Type="DataType" Name="ST_VisuFault"/>
+</Dependencies>
+</DataType>
+<DataType Name="ST_VisuConveyor" Family="NoFamily" Class="User">
+<Members>
+<Member Name="stConfig" DataType="ST_VisuConveyorConfig" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[read at discovery and after nConfigVersion changes]]>
+</Description>
+</Member>
+<Member Name="stState" DataType="ST_VisuConveyorState" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[read every gateway cycle]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="ST_VisuConveyorConfig"/>
+<Dependency Type="DataType" Name="ST_VisuConveyorState"/>
+</Dependencies>
+</DataType>
+<DataType Name="FB_VisuConveyor" Family="NoFamily" Class="User">
+<Members>
+<Member Name="vo_Visu" DataType="ST_VisuConveyor" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[the contract structure the gateway reads]]>
+</Description>
+</Member>
+<Member Name="sPath" DataType="VisuString255" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[tag path of this component, set by the application, e.g. 'Infeed1' or 'Program:Line1.Infeed1']]>
+</Description>
+</Member>
+<Member Name="m_nId" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[manifest id given to Register, 0 before; written by the AOIs]]>
+</Description>
+</Member>
+<Member Name="m_aIndexSlot" DataType="UINT" Dimension="16384" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[product index: per slot the register index + 1 of a product whose id hashes there, 0 = free]]>
+</Description>
+</Member>
+<Member Name="m_nIndexedCount" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[register entries the index holds]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZFB_VisuCon5" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="m_bIndexValid" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZFB_VisuCon5" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[the index matches the register]]>
+</Description>
+</Member>
+<Member Name="m_bIndexFailed" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZFB_VisuCon5" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[the index is too small for the register: search linearly]]>
+</Description>
+</Member>
+<Member Name="m_fLastModuloPosition" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[[mm] modulo position of the previous cycle]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZFB_VisuCon9" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="m_bModuloInitialised" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZFB_VisuCon9" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[SetModuloBeltPosition has a previous position]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="ST_VisuConveyor"/>
+<Dependency Type="DataType" Name="VisuString255"/>
+</Dependencies>
+</DataType>
+</DataTypes>
+<AddOnInstructionDefinitions Use="Context">
+<AddOnInstructionDefinition Name="VisuConveyor_FindProduct" Revision="10.0" ExecutePrescan="false" ExecutePostscan="false" ExecuteEnableInFalse="false" SoftwareRevision="v33.00">
+<Description>
+<![CDATA[Register index of the product with Id, -1 if not found. Looks it up in the product index by id, which it rebuilds first after the register was rearranged; searches linearly only if the index is too small.]]>
+</Description>
+<Parameters>
+<Parameter Name="EnableIn" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Input - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="EnableOut" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Output - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="Component" TagType="Base" DataType="FB_VisuConveyor" Usage="InOut" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[the component]]>
+</Description>
+</Parameter>
+<Parameter Name="Id" TagType="Base" DataType="UDINT" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[[-] product id]]>
+</Description>
+</Parameter>
+<Parameter Name="Index" TagType="Base" DataType="DINT" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read Only">
+<Description>
+<![CDATA[[-] register index, -1 = not found]]>
+</Description>
+</Parameter>
+</Parameters>
+<LocalTags>
+<LocalTag Name="i" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Slot" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Probe" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Entry" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Inserted" DataType="BOOL" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Searching" DataType="BOOL" Radix="Decimal" ExternalAccess="None"/>
+</LocalTags>
+<Routines>
+<Routine Name="Logic" Type="ST">
+<STContent>
+<Line Number="0"><![CDATA[Index := -1;]]></Line>
+<Line Number="1"><![CDATA[IF NOT Component.m_bIndexFailed]]></Line>
+<Line Number="2"><![CDATA[    AND (NOT Component.m_bIndexValid OR Component.m_nIndexedCount <> Component.vo_Visu.stState.nProductCount)]]></Line>
+<Line Number="3"><![CDATA[THEN]]></Line>
+<Line Number="4"><![CDATA[    // Rebuild the index from the register, e.g. after products were removed and the register moved up.]]></Line>
+<Line Number="5"><![CDATA[    FLL(0, Component.m_aIndexSlot[0], 16384);]]></Line>
+<Line Number="6"><![CDATA[    Component.m_bIndexValid := 1;]]></Line>
+<Line Number="7"><![CDATA[    i := 0;]]></Line>
+<Line Number="8"><![CDATA[    WHILE Component.m_bIndexValid AND i < Component.vo_Visu.stState.nProductCount DO]]></Line>
+<Line Number="9"><![CDATA[        Slot := (((Component.vo_Visu.stState.aProducts[i].nId) AND 16383) * 14769) AND 16383;]]></Line>
+<Line Number="10"><![CDATA[        Inserted := 0;]]></Line>
+<Line Number="11"><![CDATA[        Probe := 0;]]></Line>
+<Line Number="12"><![CDATA[        WHILE NOT Inserted AND Probe < 16384 DO]]></Line>
+<Line Number="13"><![CDATA[            IF Component.m_aIndexSlot[Slot] = 0 THEN]]></Line>
+<Line Number="14"><![CDATA[                Component.m_aIndexSlot[Slot] := i + 1;]]></Line>
+<Line Number="15"><![CDATA[                Inserted := 1;]]></Line>
+<Line Number="16"><![CDATA[            ELSE]]></Line>
+<Line Number="17"><![CDATA[                Slot := (Slot + 1) AND (16384 - 1);]]></Line>
+<Line Number="18"><![CDATA[                Probe := Probe + 1;]]></Line>
+<Line Number="19"><![CDATA[            END_IF;]]></Line>
+<Line Number="20"><![CDATA[        END_WHILE;]]></Line>
+<Line Number="21"><![CDATA[        IF NOT Inserted THEN]]></Line>
+<Line Number="22"><![CDATA[            // The index is too small for the register: give up for good and search linearly.]]></Line>
+<Line Number="23"><![CDATA[            Component.m_bIndexValid := 0;]]></Line>
+<Line Number="24"><![CDATA[            Component.m_bIndexFailed := 1;]]></Line>
+<Line Number="25"><![CDATA[        END_IF;]]></Line>
+<Line Number="26"><![CDATA[        i := i + 1;]]></Line>
+<Line Number="27"><![CDATA[    END_WHILE;]]></Line>
+<Line Number="28"><![CDATA[    Component.m_nIndexedCount := Component.vo_Visu.stState.nProductCount;]]></Line>
+<Line Number="29"><![CDATA[END_IF;]]></Line>
+<Line Number="30"><![CDATA[]]></Line>
+<Line Number="31"><![CDATA[IF Component.m_bIndexValid THEN]]></Line>
+<Line Number="32"><![CDATA[    Slot := (((Id) AND 16383) * 14769) AND 16383;]]></Line>
+<Line Number="33"><![CDATA[    Searching := 1;]]></Line>
+<Line Number="34"><![CDATA[    Probe := 0;]]></Line>
+<Line Number="35"><![CDATA[    WHILE Searching AND Probe < 16384 DO]]></Line>
+<Line Number="36"><![CDATA[        Entry := Component.m_aIndexSlot[Slot];]]></Line>
+<Line Number="37"><![CDATA[        IF Entry = 0 THEN]]></Line>
+<Line Number="38"><![CDATA[            Searching := 0;]]></Line>
+<Line Number="39"><![CDATA[        ELSE]]></Line>
+<Line Number="40"><![CDATA[            IF Entry <= Component.vo_Visu.stState.nProductCount THEN]]></Line>
+<Line Number="41"><![CDATA[                IF Component.vo_Visu.stState.aProducts[Entry - 1].nId = Id THEN]]></Line>
+<Line Number="42"><![CDATA[                    Index := Entry - 1;]]></Line>
+<Line Number="43"><![CDATA[                    Searching := 0;]]></Line>
+<Line Number="44"><![CDATA[                END_IF;]]></Line>
+<Line Number="45"><![CDATA[            END_IF;]]></Line>
+<Line Number="46"><![CDATA[            Slot := (Slot + 1) AND (16384 - 1);]]></Line>
+<Line Number="47"><![CDATA[            Probe := Probe + 1;]]></Line>
+<Line Number="48"><![CDATA[        END_IF;]]></Line>
+<Line Number="49"><![CDATA[    END_WHILE;]]></Line>
+<Line Number="50"><![CDATA[ELSE]]></Line>
+<Line Number="51"><![CDATA[    i := 0;]]></Line>
+<Line Number="52"><![CDATA[    WHILE Index < 0 AND i < Component.vo_Visu.stState.nProductCount DO]]></Line>
+<Line Number="53"><![CDATA[        IF Component.vo_Visu.stState.aProducts[i].nId = Id THEN]]></Line>
+<Line Number="54"><![CDATA[            Index := i;]]></Line>
+<Line Number="55"><![CDATA[        END_IF;]]></Line>
+<Line Number="56"><![CDATA[        i := i + 1;]]></Line>
+<Line Number="57"><![CDATA[    END_WHILE;]]></Line>
+<Line Number="58"><![CDATA[END_IF;]]></Line>
+</STContent>
+</Routine>
+</Routines>
+<Dependencies>
+<Dependency Type="DataType" Name="FB_VisuConveyor"/>
+</Dependencies>
+</AddOnInstructionDefinition>
+<AddOnInstructionDefinition Use="Target" Name="VisuConveyor_LatchProduct" Revision="10.0" ExecutePrescan="false" ExecutePostscan="false" ExecuteEnableInFalse="false" SoftwareRevision="v33.00">
+<Description>
+<![CDATA[Adds a product at the current belt position; call SetBeltPosition first in the cycle, or give the belt position at the latch moment. A product arriving enters as DETECTED, naming the client that latched it; one a robot puts down enters as PLACED with that robot. Its previous state is the state it enters in; it enters unmarked.]]>
+</Description>
+<Parameters>
+<Parameter Name="EnableIn" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Input - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="EnableOut" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Output - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="Component" TagType="Base" DataType="FB_VisuConveyor" Usage="InOut" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[the component]]>
+</Description>
+</Parameter>
+<Parameter Name="Id" TagType="Base" DataType="UDINT" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[[-] unique on this conveyor, > 0]]>
+</Description>
+</Parameter>
+<Parameter Name="LatchPose" TagType="Base" DataType="ST_VisuPlanarPose" Usage="InOut" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[conveyor coordinate system (from its origin shift), bottom centre at the latch moment]]>
+</Description>
+</Parameter>
+<Parameter Name="ProductType" TagType="Base" DataType="UDINT" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[[-] id given to SetProductType]]>
+</Description>
+</Parameter>
+<Parameter Name="LatchBeltPosition" TagType="Base" DataType="LREAL" Usage="Input" Radix="Float" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[[mm] used only if UseLatchBeltPosition, else 0]]>
+</Description>
+</Parameter>
+<Parameter Name="UseLatchBeltPosition" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[0: latch at the current belt position]]>
+</Description>
+</Parameter>
+<Parameter Name="State" TagType="Base" DataType="UINT" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[E_VisuProductState: DETECTED for a product arriving, PLACED for a product put down by a robot]]>
+</Description>
+</Parameter>
+<Parameter Name="ClientId" TagType="Base" DataType="UDINT" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[[-] manifest id of the client that latched it or put it down, 0 = none]]>
+</Description>
+</Parameter>
+<Parameter Name="Result" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read Only">
+<Description>
+<![CDATA[TRUE if added]]>
+</Description>
+</Parameter>
+</Parameters>
+<LocalTags>
+<LocalTag Name="Find" DataType="VisuConveyor_FindProduct" Radix="NullType" ExternalAccess="None"/>
+<LocalTag Name="i" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Slot" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Probe" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Inserted" DataType="BOOL" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] since 1970-01-01]]>
+</Description>
+</LocalTag>
+<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] from 1970-01-01 to 2000-01-01]]>
+</Description>
+</LocalTag>
+</LocalTags>
+<Routines>
+<Routine Name="Logic" Type="ST">
+<STContent>
+<Line Number="0"><![CDATA[Result := 0;]]></Line>
+<Line Number="1"><![CDATA[i := Component.vo_Visu.stState.nProductCount;]]></Line>
+<Line Number="2"><![CDATA[IF Id > 0 AND i < 4800 THEN]]></Line>
+<Line Number="3"><![CDATA[    VisuConveyor_FindProduct(Find, Component, Id);]]></Line>
+<Line Number="4"><![CDATA[    IF Find.Index < 0 THEN]]></Line>
+<Line Number="5"><![CDATA[        Component.vo_Visu.stState.aProducts[i].nId := Id;]]></Line>
+<Line Number="6"><![CDATA[        Component.vo_Visu.stState.aProducts[i].bValid := 1;]]></Line>
+<Line Number="7"><![CDATA[        COP(LatchPose, Component.vo_Visu.stState.aProducts[i].stLatchPose, 1);]]></Line>
+<Line Number="8"><![CDATA[        IF UseLatchBeltPosition THEN]]></Line>
+<Line Number="9"><![CDATA[            Component.vo_Visu.stState.aProducts[i].fLatchBeltPosition := LatchBeltPosition;]]></Line>
+<Line Number="10"><![CDATA[        ELSE]]></Line>
+<Line Number="11"><![CDATA[            Component.vo_Visu.stState.aProducts[i].fLatchBeltPosition := Component.vo_Visu.stState.fBeltPosition;]]></Line>
+<Line Number="12"><![CDATA[        END_IF;]]></Line>
+<Line Number="13"><![CDATA[        Component.vo_Visu.stState.aProducts[i].eState := State;]]></Line>
+<Line Number="14"><![CDATA[        Component.vo_Visu.stState.aProducts[i].ePreviousState := State;]]></Line>
+<Line Number="15"><![CDATA[        Component.vo_Visu.stState.aProducts[i].nLastClientId := ClientId;]]></Line>
+<Line Number="16"><![CDATA[        Component.vo_Visu.stState.aProducts[i].nMoverId := 0;]]></Line>
+<Line Number="17"><![CDATA[        Component.vo_Visu.stState.aProducts[i].nFingerId := 0;]]></Line>
+<Line Number="18"><![CDATA[        Component.vo_Visu.stState.aProducts[i].nProductType := ProductType;]]></Line>
+<Line Number="19"><![CDATA[        Component.vo_Visu.stState.aProducts[i].nMark := 0;]]></Line>
+<Line Number="20"><![CDATA[        Component.vo_Visu.stState.nProductCount := i + 1;]]></Line>
+<Line Number="21"><![CDATA[        // FindProduct brought the index up to the register; the new entry joins it.]]></Line>
+<Line Number="22"><![CDATA[        IF Component.m_bIndexValid AND Component.m_nIndexedCount = i THEN]]></Line>
+<Line Number="23"><![CDATA[            Slot := (((Id) AND 16383) * 14769) AND 16383;]]></Line>
+<Line Number="24"><![CDATA[            Inserted := 0;]]></Line>
+<Line Number="25"><![CDATA[            Probe := 0;]]></Line>
+<Line Number="26"><![CDATA[            WHILE NOT Inserted AND Probe < 16384 DO]]></Line>
+<Line Number="27"><![CDATA[                IF Component.m_aIndexSlot[Slot] = 0 THEN]]></Line>
+<Line Number="28"><![CDATA[                    Component.m_aIndexSlot[Slot] := i + 1;]]></Line>
+<Line Number="29"><![CDATA[                    Inserted := 1;]]></Line>
+<Line Number="30"><![CDATA[                ELSE]]></Line>
+<Line Number="31"><![CDATA[                    Slot := (Slot + 1) AND (16384 - 1);]]></Line>
+<Line Number="32"><![CDATA[                    Probe := Probe + 1;]]></Line>
+<Line Number="33"><![CDATA[                END_IF;]]></Line>
+<Line Number="34"><![CDATA[            END_WHILE;]]></Line>
+<Line Number="35"><![CDATA[            IF Inserted THEN]]></Line>
+<Line Number="36"><![CDATA[                Component.m_nIndexedCount := i + 1;]]></Line>
+<Line Number="37"><![CDATA[            ELSE]]></Line>
+<Line Number="38"><![CDATA[                Component.m_bIndexValid := 0;]]></Line>
+<Line Number="39"><![CDATA[                Component.m_bIndexFailed := 1;]]></Line>
+<Line Number="40"><![CDATA[            END_IF;]]></Line>
+<Line Number="41"><![CDATA[        END_IF;]]></Line>
+<Line Number="42"><![CDATA[        GSV(WallClockTime, , CurrentValue, Now);]]></Line>
+<Line Number="43"><![CDATA[        Epoch := 946684800;]]></Line>
+<Line Number="44"><![CDATA[        Epoch := Epoch * 1000000;]]></Line>
+<Line Number="45"><![CDATA[        Component.vo_Visu.stState.nTimestamp := (Now - Epoch) * 1000;]]></Line>
+<Line Number="46"><![CDATA[        Result := 1;]]></Line>
+<Line Number="47"><![CDATA[    END_IF;]]></Line>
+<Line Number="48"><![CDATA[END_IF;]]></Line>
+</STContent>
+</Routine>
+</Routines>
+<Dependencies>
+<Dependency Type="AddOnInstructionDefinition" Name="VisuConveyor_FindProduct"/>
+<Dependency Type="DataType" Name="FB_VisuConveyor"/>
+<Dependency Type="DataType" Name="ST_VisuPlanarPose"/>
+</Dependencies>
+</AddOnInstructionDefinition>
+</AddOnInstructionDefinitions>
+</Controller>
+</RSLogix5000Content>
