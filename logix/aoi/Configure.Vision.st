@@ -2,13 +2,13 @@
 types: Vision
 description: Describes bodies 1 to 3 around the lens, whose pose SetPose sets (looking along its local -Z): the housing above the lens, the lens and the field of view, a frustum from the lens down to the working distance, FieldLength x FieldWidth there. Result TRUE if anything changed.
 inout Manifest: ST_VisuManifest -- the application's GVL_Visu_stManifest
-input FieldLength: LREAL -- [mm] field of view at the working distance, along the local X
-input FieldWidth: LREAL -- [mm] field of view at the working distance, along the local Y
-input WorkingDistance: LREAL -- [mm] from the lens to the field of view, e.g. the belt surface
+input FieldLength: REAL -- [mm] field of view at the working distance, along the local X
+input FieldWidth: REAL -- [mm] field of view at the working distance, along the local Y
+input WorkingDistance: REAL -- [mm] from the lens to the field of view, e.g. the belt surface
 output Result: BOOL -- TRUE if anything changed
 local SetBody: Visu{{Type}}_SetBody
 local Pose: ST_VisuPose
-local Distance: LREAL
+local Distance: REAL
 local Before: UDINT
 @*)
 // Housing 100 x 80 x 140 mm, lens 50 mm across and 60 mm long, as in TwinCAT.

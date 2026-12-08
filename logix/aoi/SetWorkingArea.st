@@ -2,11 +2,11 @@
 types: Delta
 description: Sets the working area: a vertical cylinder in the robot frame with an optional cone below. Result TRUE if anything changed.
 inout Manifest: ST_VisuManifest -- the application's GVL_Visu_stManifest
-input Radius: LREAL -- [mm]
-input ZMin: LREAL -- [mm] relative to the base (below the base: negative)
-input ZMax: LREAL -- [mm] relative to the base
-input ConeHeight: LREAL -- [mm] below ZMin; 0 = no cone
-input ConeBottomRadius: LREAL -- [mm]
+input Radius: REAL -- [mm]
+input ZMin: REAL -- [mm] relative to the base (below the base: negative)
+input ZMax: REAL -- [mm] relative to the base
+input ConeHeight: REAL -- [mm] below ZMin; 0 = no cone
+input ConeBottomRadius: REAL -- [mm]
 output Result: BOOL -- TRUE if anything changed
 @*)
 Result := Component.vo_Visu.stConfig.stWorkingArea.fRadius <> Radius

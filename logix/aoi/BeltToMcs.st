@@ -3,16 +3,16 @@ types: Conveyor
 description: A pose in the conveyor's coordinate system (from its pose moved by its origin shift, as GetProduct gives it) in the MCS, as the visualisation places it: the position through the conveyor's pose with its whole rotation, fRz about the MCS Z (exact for a level conveyor). The inverse of McsToBelt.
 inout Pose: ST_VisuPlanarPose -- conveyor coordinate system
 inout Converted: ST_VisuPlanarPose -- MCS
-local R: LREAL[9] -- [-] rotation of the conveyor's pose, row by row
-local Cx: LREAL
-local Sx: LREAL
-local Cy: LREAL
-local Sy: LREAL
-local Cz: LREAL
-local Sz: LREAL
-local X: LREAL
-local Y: LREAL
-local Z: LREAL
+local R: REAL[9] -- [-] rotation of the conveyor's pose, row by row
+local Cx: REAL
+local Sx: REAL
+local Cy: REAL
+local Sy: REAL
+local Cz: REAL
+local Sz: REAL
+local X: REAL
+local Y: REAL
+local Z: REAL
 @*)
 Cx := COS(Component.vo_Visu.stConfig.stPose.fRx * {{VISU_lr_DEG_TO_RAD}});
 Sx := SIN(Component.vo_Visu.stConfig.stPose.fRx * {{VISU_lr_DEG_TO_RAD}});

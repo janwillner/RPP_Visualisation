@@ -2,12 +2,12 @@
 types: Delta Cartesian
 description: Sets and activates the TCP limit area: an axis-aligned box around the TCP, its bounds relative to the TCP along the robot frame's axes; it moves with the TCP and never turns. Equal bounds make a flat box. nConfigVersion counts up only when a value changes. Result TRUE if anything changed.
 inout Manifest: ST_VisuManifest -- the application's GVL_Visu_stManifest
-input XMin: LREAL -- [mm] relative to the TCP
-input XMax: LREAL -- [mm]
-input YMin: LREAL -- [mm]
-input YMax: LREAL -- [mm]
-input ZMin: LREAL -- [mm] (below: negative)
-input ZMax: LREAL -- [mm]
+input XMin: REAL -- [mm] relative to the TCP
+input XMax: REAL -- [mm]
+input YMin: REAL -- [mm]
+input YMax: REAL -- [mm]
+input ZMin: REAL -- [mm] (below: negative)
+input ZMax: REAL -- [mm]
 output Result: BOOL -- TRUE if anything changed
 @*)
 Result := NOT Component.vo_Visu.stConfig.stTcpLimitArea.bActive

@@ -16,7 +16,8 @@ same version. No XTS.
   tool `plc_export_plcopen`. TwinCAT stays the one truth for the structures; never edit the export by hand.
 - `pnpm --filter @rpp/logix generate` (`src/generate.ts`) writes the folder anew for the export's version.
 - `src/l5x.ts` (`generateLibrary`): from the component containers and the two tags it takes every structure they reach,
-  in dependency order. Names stay the TwinCAT ones; enums become their base type (`UINT`); `STRING(n)` becomes
+  in dependency order. Names stay the TwinCAT ones; enums become their base type (`UINT`); `LREAL` becomes `REAL`
+  (Studio 5000 rejects LREAL on import; AOI sources declare REAL too); `STRING(n)` becomes
   `VisuString<n>`; array capacities come from the GVL constants (Logix arrays are 0-based); consecutive BOOLs become
   bits of a hidden SINT as Studio 5000 exports them.
 - Containers `FB_Visu<Type>` (conveyor, delta, cartesian, vision, sensor, station) hold `vo_Visu`, the contract
