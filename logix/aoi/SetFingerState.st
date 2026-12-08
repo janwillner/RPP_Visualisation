@@ -1,7 +1,7 @@
 (*@
 types: Delta Cartesian
 description: Reports finger Finger (1-based): the pose of its frame (centre of its top face), absolute in the MCS, and whether it grips. Call once per cycle per configured finger. A finger never reported is drawn at its offset on the flange. Result FALSE outside 1..VISU_un_MAX_FINGERS.
-input Finger: UINT -- [-] 1-based
+input Finger: INT -- [-] 1-based
 inout Pose: ST_VisuPose -- MCS
 input Active: BOOL -- 1 while the finger grips
 output Result: BOOL -- TRUE if set

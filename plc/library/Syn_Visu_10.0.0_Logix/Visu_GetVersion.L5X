@@ -25,7 +25,7 @@
 <![CDATA[[-] 1 = major, 2 = minor, 3 = revision]]>
 </Description>
 </Parameter>
-<Parameter Name="Value" TagType="Base" DataType="UINT" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read Only">
+<Parameter Name="Value" TagType="Base" DataType="DINT" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read Only">
 <Description>
 <![CDATA[[-] the element, 65535 for another VersionElement]]>
 </Description>

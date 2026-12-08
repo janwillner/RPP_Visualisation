@@ -2,9 +2,9 @@
 types: Vision Sensor Station
 description: Describes body Body (1-based), a solid the component is drawn from: standing on its bottom centre Pose in the component's frame and extending along its local +Z. The body count grows to Body. nConfigVersion counts up only when a value changes. Result FALSE outside 1..VISU_un_MAX_BODIES.
 inout Manifest: ST_VisuManifest -- the application's GVL_Visu_stManifest
-input Body: UINT -- [-] 1-based
-input Shape: UINT -- E_VisuBodyShape: 0 BOX, 1 CYLINDER, 2 FRUSTUM
-input Role: UINT -- E_VisuBodyRole, sets its look: 0 STRUCTURE, 1 SENSOR, 2 BEAM, 3 FIELD_OF_VIEW
+input Body: INT -- [-] 1-based
+input Shape: INT -- E_VisuBodyShape: 0 BOX, 1 CYLINDER, 2 FRUSTUM
+input Role: INT -- E_VisuBodyRole, sets its look: 0 STRUCTURE, 1 SENSOR, 2 BEAM, 3 FIELD_OF_VIEW
 inout Pose: ST_VisuPose -- bottom centre in the component's frame, not MCS
 input Length: REAL -- [mm] along the body's local X; a cylinder's diameter
 input Width: REAL -- [mm] along the body's local Y; a cylinder's diameter

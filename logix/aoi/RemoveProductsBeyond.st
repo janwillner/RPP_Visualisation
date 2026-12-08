@@ -2,7 +2,7 @@
 types: Conveyor
 description: Housekeeping: drops invalid entries and products that have travelled beyond BeltX (along the conveyor from its start). Products a robot is working on (ASSIGNED or PICKED) are kept wherever they are. The entries that stay keep their order.
 input BeltX: REAL -- [mm] e.g. belt length + some margin so missed products stay visible briefly
-output Count: UINT -- [-] products removed
+output Count: INT -- [-] products removed
 local Total: DINT
 local Read: DINT
 local Write: DINT

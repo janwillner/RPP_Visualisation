@@ -2,7 +2,7 @@
 name: Visu_GetVersion
 description: The version of the Logix library at runtime, the same as Syn_Visu's of TwinCAT.
 input VersionElement: INT -- [-] 1 = major, 2 = minor, 3 = revision
-output Value: UINT -- [-] the element, 65535 for another VersionElement
+output Value: DINT -- [-] the element, 65535 for another VersionElement
 @*)
 CASE VersionElement OF
     1: Value := {{VERSION_MAJOR}};
