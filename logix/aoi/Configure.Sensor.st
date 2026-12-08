@@ -2,11 +2,11 @@
 types: Sensor
 description: Describes body 1, the head, whose pose SetPose sets, and body 2, the beam: a thin cylinder from the head along its local +Y, BeamLength long. Result TRUE if anything changed.
 inout Manifest: ST_VisuManifest -- the application's GVL_Visu_stManifest
-input BeamLength: LREAL -- [mm] e.g. across the belt to the reflector
+input BeamLength: REAL -- [mm] e.g. across the belt to the reflector
 output Result: BOOL -- TRUE if anything changed
 local SetBody: Visu{{Type}}_SetBody
 local Pose: ST_VisuPose
-local Length: LREAL
+local Length: REAL
 local Before: UDINT
 @*)
 // Head 30 x 40 x 60 mm, beam 8 mm across, as in TwinCAT.

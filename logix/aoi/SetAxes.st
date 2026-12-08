@@ -1,9 +1,9 @@
 (*@
 types: Cartesian
 description: Reports the axes' actual values (the flange) and the gripper. Call once per cycle; it also stamps the state.
-input X: LREAL -- [mm]
-input Y: LREAL -- [mm]
-input Z: LREAL -- [mm]
+input X: REAL -- [mm]
+input Y: REAL -- [mm]
+input Z: REAL -- [mm]
 input GripperActive: BOOL -- used only when no fingers are configured, else 0
 output Result: BOOL -- always 1
 @*)

@@ -3,10 +3,10 @@ types: Delta Cartesian
 description: Places finger Finger (1-based, defined with SetFinger) on the gripper flange (ADR 0018): the position of its frame in the flange frame and its rotation about the flange's Z. While no pose is reported for it (SetFingerState), it is drawn there. Result FALSE for a finger outside 1..the finger count.
 inout Manifest: ST_VisuManifest -- the application's GVL_Visu_stManifest
 input Finger: UINT -- [-] 1-based
-input X: LREAL -- [mm] along the flange's X
-input Y: LREAL -- [mm] along the flange's Y
-input Z: LREAL -- [mm] along the flange's Z (towards the product: negative)
-input Rz: LREAL -- [deg] about the flange's Z
+input X: REAL -- [mm] along the flange's X
+input Y: REAL -- [mm] along the flange's Y
+input Z: REAL -- [mm] along the flange's Z (towards the product: negative)
+input Rz: REAL -- [deg] about the flange's Z
 output Result: BOOL -- TRUE if the finger exists
 local i: DINT
 @*)
