@@ -2,11 +2,11 @@
 types: Machine
 description: Sets a machine message by its level: call it every cycle with Active = 1 while the condition lasts. A message that becomes active gets the current time; while active its severity, text and component follow the inputs. Once Active is 0 it is gone but stays listed until its place is needed. A new message is appended; in a full register the gone message that appeared earliest makes room. Result FALSE for Id = 0 and for a new active message while every listed one is active.
 inout Machine: ST_VisuMachine -- the application's GVL_Visu_stMachine
-input Id: UDINT -- [-] the application's number of the message, > 0
+input Id: DINT -- [-] the application's number of the message, > 0
 input Active: BOOL -- 1 while the message is active
-input Severity: UINT -- E_VisuMessageSeverity: 0 INFO, 1 WARNING, 2 ERROR
+input Severity: INT -- E_VisuMessageSeverity: 0 INFO, 1 WARNING, 2 ERROR
 inout Text: VisuString80 -- shown to the operator, empty = 'Message <id>'
-input ComponentId: UDINT -- [-] manifest id of the component it is about, 0 = the whole machine
+input ComponentId: DINT -- [-] manifest id of the component it is about, 0 = the whole machine
 output Result: BOOL -- TRUE if set
 local i: DINT
 local Gone: DINT

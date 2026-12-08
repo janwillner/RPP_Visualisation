@@ -50,7 +50,7 @@
 </DataType>
 <DataType Name="ST_VisuProductType" Family="NoFamily" Class="User">
 <Members>
-<Member Name="nId" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="nId" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
 <Member Name="fLength" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm, along the conveying direction]]>
@@ -66,7 +66,7 @@
 <![CDATA[mm]]>
 </Description>
 </Member>
-<Member Name="eShape" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="eShape" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[solid of the product]]>
 </Description>
@@ -114,7 +114,7 @@
 <![CDATA[mm]]>
 </Description>
 </Member>
-<Member Name="nProductTypeCount" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="nProductTypeCount" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
 <Member Name="aProductTypes" DataType="ST_VisuProductType" Dimension="8" Radix="NullType" Hidden="false" ExternalAccess="Read/Write"/>
 <Member Name="ZZZZZZZZZZST_VisuCon5" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
 <Member Name="bBody" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZST_VisuCon5" BitNumber="0" ExternalAccess="Read/Write">
@@ -160,7 +160,7 @@
 </DataType>
 <DataType Name="ST_VisuProduct" Family="NoFamily" Class="User">
 <Members>
-<Member Name="nId" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="nId" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
 <Member Name="ZZZZZZZZZZST_VisuPro1" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
 <Member Name="bValid" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZST_VisuPro1" BitNumber="0" ExternalAccess="Read/Write">
 <Description>
@@ -177,33 +177,33 @@
 <![CDATA[conveyor fBeltPosition at latch time, mm]]>
 </Description>
 </Member>
-<Member Name="eState" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
-<Member Name="ePreviousState" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="eState" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="ePreviousState" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[state before the last change; equals eState until the first change]]>
 </Description>
 </Member>
-<Member Name="nLastClientId" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="nLastClientId" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[Manifest id of the client that made the last change: the detector or station that latched it, the robot it is assigned to, picked by or placed by, the station that rejected it; 0 = none given.]]>
 </Description>
 </Member>
-<Member Name="nMoverId" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="nMoverId" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mover of an XTS gantry or loop carrying the product, 0 = none]]>
 </Description>
 </Member>
-<Member Name="nFingerId" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="nFingerId" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[gripper finger (1-based) the product hangs from while picked, 0 = the gripper flange]]>
 </Description>
 </Member>
-<Member Name="nProductType" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="nProductType" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[id in the conveyor's aProductTypes]]>
 </Description>
 </Member>
-<Member Name="nMark" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="nMark" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[product mark 1..VISU_un_MAX_MARKS singling the product out, 0 = none (m_SetProductMark)]]>
 </Description>
@@ -233,7 +233,7 @@
 </DataType>
 <DataType Name="ST_VisuConveyorState" Family="NoFamily" Class="User">
 <Members>
-<Member Name="nTimestamp" DataType="ULINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="nTimestamp" DataType="LINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[DC time of the writing cycle, ns since 2000-01-01 (set by _FB_VisuConveyor)]]>
 </Description>
@@ -243,7 +243,7 @@
 <![CDATA[continuous belt surface position, mm, no modulo (see _FB_VisuConveyor.m_SetModuloBeltPosition)]]>
 </Description>
 </Member>
-<Member Name="nProductCount" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="nProductCount" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[entries [0..nProductCount-1] are evaluated]]>
 </Description>
@@ -290,17 +290,17 @@
 <![CDATA[tag path of this component, set by the application, e.g. 'Infeed1' or 'Program:Line1.Infeed1']]>
 </Description>
 </Member>
-<Member Name="m_nId" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="m_nId" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[manifest id given to Register, 0 before; written by the AOIs]]>
 </Description>
 </Member>
-<Member Name="m_aIndexSlot" DataType="UINT" Dimension="16384" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="m_aIndexSlot" DataType="INT" Dimension="16384" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[product index: per slot the register index + 1 of a product whose id hashes there, 0 = free]]>
 </Description>
 </Member>
-<Member Name="m_nIndexedCount" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="m_nIndexedCount" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[register entries the index holds]]>
 </Description>

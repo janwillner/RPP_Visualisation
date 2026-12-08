@@ -1,11 +1,11 @@
 (*@
 types: Conveyor
 description: Changes a product's state and names the client that changed it: the robot that is assigned to, picks, places or releases it, the station that rejects it. The state before is kept as ePreviousState when the state changes. The product keeps its mark. Result FALSE if the product is not in the register.
-input Id: UDINT -- [-] product id
-input State: UINT -- E_VisuProductState
-input ClientId: UDINT -- [-] manifest id of the client making the change, 0 = none
-input MoverId: UDINT -- [-] mover carrying the product, 0 = none (XTS only)
-input FingerId: UDINT -- [-] gripper finger (1-based) the product hangs from while picked, 0 = the flange
+input Id: DINT -- [-] product id
+input State: INT -- E_VisuProductState
+input ClientId: DINT -- [-] manifest id of the client making the change, 0 = none
+input MoverId: DINT -- [-] mover carrying the product, 0 = none (XTS only)
+input FingerId: DINT -- [-] gripper finger (1-based) the product hangs from while picked, 0 = the flange
 output Result: BOOL -- TRUE if the product is in the register
 local Find: Visu{{Type}}_FindProduct
 local i: DINT

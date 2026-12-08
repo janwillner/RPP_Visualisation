@@ -2,7 +2,7 @@
 name: Visu_SetMarkName
 description: Names a product mark for the whole controller in the manifest, e.g. 1 = 'Sample': the visualisation shows the name with a marked product (VisuConveyor_SetProductMark). An empty name leaves the mark unnamed. nConfigVersion counts up only when the name changes, so it may be called every cycle. Result TRUE if the name changed.
 inout Manifest: ST_VisuManifest -- the application's GVL_Visu_stManifest
-input Mark: UINT -- [-] product mark 1..VISU_un_MAX_MARKS
+input Mark: INT -- [-] product mark 1..VISU_un_MAX_MARKS
 inout Name: VisuString31 -- what the mark means, empty = unnamed
 output Result: BOOL -- TRUE if the name changed
 local i: DINT

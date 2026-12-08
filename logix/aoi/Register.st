@@ -3,7 +3,7 @@ types: Conveyor Delta Cartesian Vision Sensor Station
 description: Adds the component to the manifest; its path is Component.sPath + '.vo_Visu'. nConfigVersion counts up when the entry is new. Idempotent: call it every cycle. A vision system, sensor or station also stamps its state here. Result FALSE for Id = 0, an empty or too long sPath, an id another entry uses, or a full manifest.
 inout Manifest: ST_VisuManifest -- the application's GVL_Visu_stManifest
 inout Name: VisuString80 -- display name
-input Id: UDINT -- [-] unique, > 0
+input Id: DINT -- [-] unique, > 0
 output Result: BOOL -- TRUE while registered
 local Path: VisuString255 -- sPath + '.vo_Visu'
 local Suffix: VisuString15

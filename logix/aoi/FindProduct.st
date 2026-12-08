@@ -1,7 +1,7 @@
 (*@
 types: Conveyor
 description: Register index of the product with Id, -1 if not found. Looks it up in the product index by id, which it rebuilds first after the register was rearranged; searches linearly only if the index is too small.
-input Id: UDINT -- [-] product id
+input Id: DINT -- [-] product id
 output Index: DINT -- [-] register index, -1 = not found
 local i: DINT
 local Slot: DINT
