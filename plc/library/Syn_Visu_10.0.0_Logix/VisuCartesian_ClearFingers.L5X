@@ -502,7 +502,7 @@
 </Parameter>
 </Parameters>
 <LocalTags>
-<LocalTag Name="Empty" DataType="ST_VisuFinger" Radix="NullType" ExternalAccess="None">
+<LocalTag Name="Empty" DataType="ST_VisuFinger" ExternalAccess="None">
 <Description>
 <![CDATA[never written: all zero]]>
 </Description>

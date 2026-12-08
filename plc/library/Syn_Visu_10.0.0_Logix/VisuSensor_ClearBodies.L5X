@@ -370,7 +370,7 @@
 </Parameter>
 </Parameters>
 <LocalTags>
-<LocalTag Name="Empty" DataType="ST_VisuBody" Radix="NullType" ExternalAccess="None">
+<LocalTag Name="Empty" DataType="ST_VisuBody" ExternalAccess="None">
 <Description>
 <![CDATA[never written: all zero]]>
 </Description>

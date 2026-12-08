@@ -338,7 +338,9 @@ function aoiDefinition(a: AoiDefinition, revision: string, target: boolean, type
   });
   const locals = a.locals.map((l) => {
     const dimensions = l.dimension > 0 ? ` Dimensions="${l.dimension}"` : "";
-    const open = `<LocalTag Name="${l.name}" DataType="${l.dataType}"${dimensions} Radix="${radix(l.dataType)}" ExternalAccess="None"`;
+    // A structure, string or AOI has no radix: Studio 5000 rejects one on a local tag.
+    const display = radix(l.dataType) === "NullType" ? "" : ` Radix="${radix(l.dataType)}"`;
+    const open = `<LocalTag Name="${l.name}" DataType="${l.dataType}"${dimensions}${display} ExternalAccess="None"`;
     return l.description ? `${open}>\n${description(l.description)}</LocalTag>` : `${open}/>`;
   });
   const lines = a.lines.map((line, i) => `<Line Number="${i}">${cdata(line)}</Line>`);

@@ -367,7 +367,7 @@
 </Parameter>
 </Parameters>
 <LocalTags>
-<LocalTag Name="SetBodyActive" DataType="VisuSensor_SetBodyActive" Radix="NullType" ExternalAccess="None"/>
+<LocalTag Name="SetBodyActive" DataType="VisuSensor_SetBodyActive" ExternalAccess="None"/>
 </LocalTags>
 <Routines>
 <Routine Name="Logic" Type="ST">
