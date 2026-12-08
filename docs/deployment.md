@@ -110,7 +110,7 @@ optional. The PC needs TCP 44818 to the controller, no TwinCAT and no ADS route:
 on any Windows PC. Such a source is read-only: it has no parameter sets, recipes or Simulator. It updates as fast as the
 controller answers, which may be slower than an ADS source.
 
-Installing the Logix library (`plc\Syn_Visu_<version>_Logix\` of the package; not yet verified in Studio 5000) in
+Installing the Logix library (`plc\Syn_Visu_<version>_Logix\` of the package) in
 Studio 5000 v33 or later: right-click **Assets → Add-On Instructions → Import Add-On Instruction** and import the
 `<AOI>.L5X` of each AOI the application calls; it brings the AOIs it calls and its data types along
 (keep **Use Existing** for those already in the project). Then create the controller tags `GVL_Visu_stManifest`
