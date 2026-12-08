@@ -29,7 +29,7 @@ same version. No XTS.
   AOI export holds no tags, so the application creates them; their types come with Register and the machine's AOIs.
 - Array capacities are the defaults of `VISU_GlobalConst_Param`; a Logix application cannot change them.
 - `pnpm package` ships the folder of the packaged Syn_Visu version as `plc/Syn_Visu_<version>_Logix/`. It is
-  released unverified: importing into Studio 5000 and the test L5X (#69) are still open.
+  imported into Studio 5000 v38 on a 5x80; the test L5X (#69) on Logix Echo or a controller is still open.
 
 ## Add-On Instructions (`logix/aoi/`, `src/aoi.ts`)
 
