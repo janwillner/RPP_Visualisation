@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="33.00" TargetName="VisuMachine_SetMessage" TargetType="AddOnInstructionDefinition" TargetRevision="10.0 " ContainsContext="true" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="Syn_Visu">
+<DataTypes Use="Context">
+<DataType Name="VisuString80" Family="StringFamily" Class="User">
+<Members>
+<Member Name="LEN" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DATA" DataType="SINT" Dimension="80" Radix="ASCII" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Name="ST_VisuMachineMessage" Family="NoFamily" Class="User">
+<Members>
+<Member Name="nId" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[the application's number of the message, > 0, unique in the register]]>
+</Description>
+</Member>
+<Member Name="eSeverity" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="sText" DataType="VisuString80" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[shown to the operator; empty shows 'Message <nId>']]>
+</Description>
+</Member>
+<Member Name="nTime" DataType="ULINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[[ns] DC time when the message appeared last (since 2000-01-01)]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZST_VisuMac4" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="bActive" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZST_VisuMac4" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[FALSE: gone, kept until its place in the register is needed]]>
+</Description>
+</Member>
+<Member Name="nComponentId" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[manifest id of the component it is about, 0 = the whole machine]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="VisuString80"/>
+</Dependencies>
+</DataType>
+<DataType Name="ST_VisuMachine" Family="NoFamily" Class="User">
+<Members>
+<Member Name="eRunState" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="sRunStateText" DataType="VisuString80" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[what the application says about its run state, e.g. why it is in a fault]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZST_VisuMac2" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="bSimulation" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZST_VisuMac2" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[TRUE: the application runs without real hardware (simulation mode)]]>
+</Description>
+</Member>
+<Member Name="nMessageCount" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[entries [0..nMessageCount-1] are listed]]>
+</Description>
+</Member>
+<Member Name="aMessages" DataType="ST_VisuMachineMessage" Dimension="32" Radix="NullType" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="VisuString80"/>
+<Dependency Type="DataType" Name="ST_VisuMachineMessage"/>
+</Dependencies>
+</DataType>
+</DataTypes>
+<AddOnInstructionDefinitions Use="Context">
+<AddOnInstructionDefinition Use="Target" Name="VisuMachine_SetMessage" Revision="10.0" ExecutePrescan="false" ExecutePostscan="false" ExecuteEnableInFalse="false" SoftwareRevision="v33.00">
+<Description>
+<![CDATA[Sets a machine message by its level: call it every cycle with Active = 1 while the condition lasts. A message that becomes active gets the current time; while active its severity, text and component follow the inputs. Once Active is 0 it is gone but stays listed until its place is needed. A new message is appended; in a full register the gone message that appeared earliest makes room. Result FALSE for Id = 0 and for a new active message while every listed one is active.]]>
+</Description>
+<Parameters>
+<Parameter Name="EnableIn" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Input - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="EnableOut" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Output - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="Machine" TagType="Base" DataType="ST_VisuMachine" Usage="InOut" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[the application's GVL_Visu_stMachine]]>
+</Description>
+</Parameter>
+<Parameter Name="Id" TagType="Base" DataType="UDINT" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[[-] the application's number of the message, > 0]]>
+</Description>
+</Parameter>
+<Parameter Name="Active" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[1 while the message is active]]>
+</Description>
+</Parameter>
+<Parameter Name="Severity" TagType="Base" DataType="UINT" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[E_VisuMessageSeverity: 0 INFO, 1 WARNING, 2 ERROR]]>
+</Description>
+</Parameter>
+<Parameter Name="Text" TagType="Base" DataType="VisuString80" Usage="InOut" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[shown to the operator, empty = 'Message <id>']]>
+</Description>
+</Parameter>
+<Parameter Name="ComponentId" TagType="Base" DataType="UDINT" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[[-] manifest id of the component it is about, 0 = the whole machine]]>
+</Description>
+</Parameter>
+<Parameter Name="Result" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read Only">
+<Description>
+<![CDATA[TRUE if set]]>
+</Description>
+</Parameter>
+</Parameters>
+<LocalTags>
+<LocalTag Name="i" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Gone" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Found" DataType="BOOL" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="GoneFound" DataType="BOOL" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Listed" DataType="BOOL" Radix="Decimal" ExternalAccess="None"/>
+<LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] since 1970-01-01]]>
+</Description>
+</LocalTag>
+<LocalTag Name="Epoch" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[[us] from 1970-01-01 to 2000-01-01]]>
+</Description>
+</LocalTag>
+</LocalTags>
+<Routines>
+<Routine Name="Logic" Type="ST">
+<STContent>
+<Line Number="0"><![CDATA[Result := 0;]]></Line>
+<Line Number="1"><![CDATA[IF Id > 0 THEN]]></Line>
+<Line Number="2"><![CDATA[    // The message's entry, if it is listed.]]></Line>
+<Line Number="3"><![CDATA[    Found := 0;]]></Line>
+<Line Number="4"><![CDATA[    i := 0;]]></Line>
+<Line Number="5"><![CDATA[    WHILE NOT Found AND i < Machine.nMessageCount AND i < 32 DO]]></Line>
+<Line Number="6"><![CDATA[        IF Machine.aMessages[i].nId = Id THEN]]></Line>
+<Line Number="7"><![CDATA[            Found := 1;]]></Line>
+<Line Number="8"><![CDATA[        ELSE]]></Line>
+<Line Number="9"><![CDATA[            i := i + 1;]]></Line>
+<Line Number="10"><![CDATA[        END_IF;]]></Line>
+<Line Number="11"><![CDATA[    END_WHILE;]]></Line>
+<Line Number="12"><![CDATA[]]></Line>
+<Line Number="13"><![CDATA[    IF NOT Active THEN]]></Line>
+<Line Number="14"><![CDATA[        // Cleared: a listed message is gone from now on; one not listed stays unlisted.]]></Line>
+<Line Number="15"><![CDATA[        IF Found THEN]]></Line>
+<Line Number="16"><![CDATA[            Machine.aMessages[i].bActive := 0;]]></Line>
+<Line Number="17"><![CDATA[        END_IF;]]></Line>
+<Line Number="18"><![CDATA[        Result := 1;]]></Line>
+<Line Number="19"><![CDATA[    ELSE]]></Line>
+<Line Number="20"><![CDATA[        Listed := Found;]]></Line>
+<Line Number="21"><![CDATA[        IF NOT Found THEN]]></Line>
+<Line Number="22"><![CDATA[            // A new message is appended. In a full register the gone one that appeared earliest makes room; its gap]]></Line>
+<Line Number="23"><![CDATA[            // closes, so the others keep their order. Without a gone one the new message is not listed.]]></Line>
+<Line Number="24"><![CDATA[            IF Machine.nMessageCount >= 32 THEN]]></Line>
+<Line Number="25"><![CDATA[                GoneFound := 0;]]></Line>
+<Line Number="26"><![CDATA[                Gone := 0;]]></Line>
+<Line Number="27"><![CDATA[                FOR i := 0 TO 32 - 1 DO]]></Line>
+<Line Number="28"><![CDATA[                    IF NOT Machine.aMessages[i].bActive THEN]]></Line>
+<Line Number="29"><![CDATA[                        IF NOT GoneFound OR Machine.aMessages[i].nTime < Machine.aMessages[Gone].nTime THEN]]></Line>
+<Line Number="30"><![CDATA[                            Gone := i;]]></Line>
+<Line Number="31"><![CDATA[                            GoneFound := 1;]]></Line>
+<Line Number="32"><![CDATA[                        END_IF;]]></Line>
+<Line Number="33"><![CDATA[                    END_IF;]]></Line>
+<Line Number="34"><![CDATA[                END_FOR;]]></Line>
+<Line Number="35"><![CDATA[                IF GoneFound THEN]]></Line>
+<Line Number="36"><![CDATA[                    FOR i := Gone TO 32 - 2 DO]]></Line>
+<Line Number="37"><![CDATA[                        COP(Machine.aMessages[i + 1], Machine.aMessages[i], 1);]]></Line>
+<Line Number="38"><![CDATA[                    END_FOR;]]></Line>
+<Line Number="39"><![CDATA[                    Machine.nMessageCount := 32 - 1;]]></Line>
+<Line Number="40"><![CDATA[                END_IF;]]></Line>
+<Line Number="41"><![CDATA[            END_IF;]]></Line>
+<Line Number="42"><![CDATA[            IF Machine.nMessageCount < 32 THEN]]></Line>
+<Line Number="43"><![CDATA[                i := Machine.nMessageCount;]]></Line>
+<Line Number="44"><![CDATA[                Machine.aMessages[i].nId := Id;]]></Line>
+<Line Number="45"><![CDATA[                Machine.aMessages[i].bActive := 0;]]></Line>
+<Line Number="46"><![CDATA[                Machine.nMessageCount := Machine.nMessageCount + 1;]]></Line>
+<Line Number="47"><![CDATA[                Listed := 1;]]></Line>
+<Line Number="48"><![CDATA[            END_IF;]]></Line>
+<Line Number="49"><![CDATA[        END_IF;]]></Line>
+<Line Number="50"><![CDATA[        IF Listed THEN]]></Line>
+<Line Number="51"><![CDATA[            // Appearing, new or again: the message gets the current time; an active one keeps its time.]]></Line>
+<Line Number="52"><![CDATA[            IF NOT Machine.aMessages[i].bActive THEN]]></Line>
+<Line Number="53"><![CDATA[                GSV(WallClockTime, , CurrentValue, Now);]]></Line>
+<Line Number="54"><![CDATA[                Epoch := 946684800;]]></Line>
+<Line Number="55"><![CDATA[                Epoch := Epoch * 1000000;]]></Line>
+<Line Number="56"><![CDATA[                Machine.aMessages[i].nTime := (Now - Epoch) * 1000;]]></Line>
+<Line Number="57"><![CDATA[                Machine.aMessages[i].bActive := 1;]]></Line>
+<Line Number="58"><![CDATA[            END_IF;]]></Line>
+<Line Number="59"><![CDATA[            Machine.aMessages[i].eSeverity := Severity;]]></Line>
+<Line Number="60"><![CDATA[            COP(Text, Machine.aMessages[i].sText, 1);]]></Line>
+<Line Number="61"><![CDATA[            Machine.aMessages[i].nComponentId := ComponentId;]]></Line>
+<Line Number="62"><![CDATA[            Result := 1;]]></Line>
+<Line Number="63"><![CDATA[        END_IF;]]></Line>
+<Line Number="64"><![CDATA[    END_IF;]]></Line>
+<Line Number="65"><![CDATA[END_IF;]]></Line>
+</STContent>
+</Routine>
+</Routines>
+<Dependencies>
+<Dependency Type="DataType" Name="ST_VisuMachine"/>
+<Dependency Type="DataType" Name="VisuString80"/>
+</Dependencies>
+</AddOnInstructionDefinition>
+</AddOnInstructionDefinitions>
+</Controller>
+</RSLogix5000Content>

@@ -2,7 +2,9 @@
 //   dist/rpp-visualisation-<version>-win-x64.zip
 // containing node.exe, the bundled gateway, the web app, the self-contained ADS bridge, the WinSW service
 // wrapper, the install scripts and the compiled PLC libraries (plc/Syn_Visu_<version>.compiled-library and
-// plc/Syn_Config_<version>.compiled-library, the newest of each in plc/library, without source code). Needs Windows, Node and the .NET SDK; downloads are cached in .cache/.
+// plc/Syn_Config_<version>.compiled-library, the newest of each in plc/library, without source code) with the Logix
+// library of that Syn_Visu version (plc/Syn_Visu_<version>_Logix/). Needs Windows, Node and the .NET SDK; downloads
+// are cached in .cache/.
 //
 // Version: see app-version.mjs (1.2.3 from a CI tag, else e.g. 0.1.0+aa29151). It goes into the gateway bundle, the
 // web app, the VERSION file and the zip name.
@@ -129,6 +131,11 @@ for (const name of ["Syn_Visu", "Syn_Config"]) {
   step(`Adding the PLC library ${library}`);
   cpSync(join(root, "plc/library", library), join(out, "plc", library));
 }
+// The Logix library of the same Syn_Visu version (ADR 0026): one AOI export per AOI.
+const logix = newestCompiledLibrary("Syn_Visu").replace(/\.compiled-library$/, "_Logix");
+if (!existsSync(join(root, "plc/library", logix))) fail(`No plc/library/${logix}: run "pnpm --filter @rpp/logix generate".`);
+step(`Adding the Logix library ${logix}`);
+cpSync(join(root, "plc/library", logix), join(out, "plc", logix), { recursive: true });
 
 step("Zipping");
 run("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", `Compress-Archive -Path '${out}\\*' -DestinationPath '${zip}'`]);

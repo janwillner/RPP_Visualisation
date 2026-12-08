@@ -2,12 +2,14 @@ import { XMLParser } from "fast-xml-parser";
 import { aoiDefinitions, type AoiDefinition, type AoiSource } from "./aoi";
 
 /**
- * Builds the L5X of the Logix library (ADR 0026) from a PLCopen XML export of Syn_Visu's DUTs and GVLs and the Logix ST
- * of its methods (`logix/aoi/`): the contract structures as UDTs with the TwinCAT names, a container UDT per component
- * type, the Add-On Instructions and the manifest and machine entry as controller tags, packed as one rung to import with
- * all of them as its context. XTS types are left out: only what the Logix component types reach is generated.
+ * Builds the Logix library (ADR 0026) from a PLCopen XML export of Syn_Visu's DUTs and GVLs and the Logix ST of its
+ * methods (`logix/aoi/`): the contract structures as UDTs with the TwinCAT names, a container UDT per component type and
+ * the Add-On Instructions, as one AOI export per AOI: Studio 5000's "Import Add-On Instruction" takes each with the AOIs
+ * it calls and the data types they use as its context. The manifest and the machine entry are controller tags the
+ * application creates (`CONTROLLER_TAGS`): an AOI export holds no tags. XTS types are left out: only what the Logix
+ * component types reach is generated.
  */
-export function generateL5x(exportXml: string, aoiSources: AoiSource[]): string {
+export function generateLibrary(exportXml: string, aoiSources: AoiSource[]): L5xFile[] {
   const plc = readExport(exportXml);
   const pathLength = stringLength(plc, "ST_VisuManifestEntry", "sPath");
   const structs = new Map<string, Variable[]>();
@@ -32,7 +34,7 @@ export function generateL5x(exportXml: string, aoiSources: AoiSource[]): string 
     ],
   ]);
   containers.forEach(([, members]) => members.forEach((m) => visit(m.type)));
-  Object.values(TAGS).forEach((t) => visit({ kind: "derived", name: t.type }));
+  Object.values(CONTROLLER_TAGS).forEach((t) => visit({ kind: "derived", name: t.type }));
 
   const toLogix = (type: PlcType): LogixType => {
     switch (type.kind) {
@@ -52,54 +54,71 @@ export function generateL5x(exportXml: string, aoiSources: AoiSource[]): string 
     }
   };
 
+  // In dependency order: a data type comes after the types of its members.
+  const structures = [...structs, ...containers];
   const dataTypes = [
-    ...[...strings].sort((a, b) => a - b).map(stringDataType),
-    ...[...structs, ...containers].map(([name, members]) => structDataType(name, members, toLogix)),
+    ...[...strings].sort((a, b) => a - b).map((length) => ({ name: stringType(length), xml: stringDataType(length), uses: [] })),
+    ...structures.map(([name, members]) => {
+      const uses = libraryTypes(members.map((m) => toLogix(m.type).dataType));
+      return { name, xml: structDataType(name, members, toLogix, uses), uses };
+    }),
   ];
-  const tags = Object.entries(TAGS).map(
-    ([name, t]) =>
-      `<Tag Name="${name}" TagType="Base" DataType="${t.type}" Constant="false" ExternalAccess="Read/Write">\n` +
-      `${description(t.doc)}</Tag>`,
-  );
+  function libraryTypes(types: string[]): string[] {
+    const names = new Set<string>([...[...strings].map(stringType), ...structures.map(([name]) => name)]);
+    return [...new Set(types)].filter((t) => names.has(t));
+  }
   const aois = aoiDefinitions(aoiSources, {
     enumValue: (name) => plc.enumValues.get(name),
     constant: (name) => plc.constantText(name),
     version: plc.version,
   });
+  const aoiByName = new Map(aois.map((a) => [a.name, a]));
+  const typeByName = new Map(dataTypes.map((t) => [t.name, t]));
+  const declared = (a: AoiDefinition) => libraryTypes([...a.parameters, ...a.locals].map((d) => d.dataType));
   const revision = plc.version.split(".").slice(0, 2).join(".");
-  const rungComment =
-    `Syn_Visu ${plc.version} (protocol ${plc.protocol}) for Logix: importing this rung adds the contract data types, ` +
-    "the component data types FB_Visu..., the Add-On Instructions Visu... and the tags GVL_Visu_stManifest and " +
-    "GVL_Visu_stMachine.";
-  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="33.00" TargetType="Rung" TargetCount="1" ContainsContext="true" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+
+  return aois.map((target) => {
+    const called = new Set<string>();
+    const call = (name: string) => {
+      if (called.has(name)) return;
+      called.add(name);
+      aoiByName.get(name)!.dependencies.forEach(call);
+    };
+    call(target.name);
+    const needed = new Set<string>();
+    const need = (type: string) => {
+      if (needed.has(type)) return;
+      needed.add(type);
+      typeByName.get(type)!.uses.forEach(need);
+    };
+    // aoiDefinitions puts callees first, so the target comes last, as in Studio 5000's exports.
+    const context = aois.filter((a) => called.has(a.name));
+    context.forEach((a) => declared(a).forEach(need));
+    return {
+      aoi: target.name,
+      l5x: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="33.00" TargetName="${target.name}" TargetType="AddOnInstructionDefinition" TargetRevision="${revision} " ContainsContext="true" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
 <Controller Use="Context" Name="Syn_Visu">
 <DataTypes Use="Context">
-${dataTypes.join("\n")}
+${dataTypes
+  .filter((t) => needed.has(t.name))
+  .map((t) => t.xml)
+  .join("\n")}
 </DataTypes>
 <AddOnInstructionDefinitions Use="Context">
-${aois.map((a) => aoiDataType(a, revision)).join("\n")}
+${context.map((a) => aoiDefinition(a, revision, a === target, declared(a))).join("\n")}
 </AddOnInstructionDefinitions>
-<Tags Use="Context">
-${tags.join("\n")}
-</Tags>
-<Programs Use="Context">
-<Program Use="Context" Name="MainProgram" TestEdits="false" MainRoutineName="MainRoutine" Disabled="false" UseAsFolder="false">
-<Routines Use="Context">
-<Routine Use="Context" Name="MainRoutine" Type="RLL">
-<RLLContent Use="Context">
-<Rung Use="Target" Number="0" Type="N">
-<Comment>${cdata(rungComment)}</Comment>
-<Text>${cdata("NOP();")}</Text>
-</Rung>
-</RLLContent>
-</Routine>
-</Routines>
-</Program>
-</Programs>
 </Controller>
 </RSLogix5000Content>
-`;
+`,
+    };
+  });
+}
+
+/** One file of the Logix library: the AOI export of one Add-On Instruction, to import on its own. */
+export interface L5xFile {
+  aoi: string;
+  l5x: string;
 }
 
 /** The library's version as the export reports it, for the file name. */
@@ -134,8 +153,11 @@ const CONTAINERS: Record<string, { contract: string; internal: Variable[] }> = {
   FB_VisuStation: { contract: "ST_VisuStation", internal: [] },
 };
 
-/** The controller tags of the library: GVL_Visu's members, named without the GVL Logix does not have. */
-const TAGS: Record<string, { type: string; doc: string }> = {
+/**
+ * The controller tags the application creates for the library: GVL_Visu's members, named without the GVL Logix does
+ * not have. Their types come with the AOIs that take them (Register, the machine's AOIs).
+ */
+export const CONTROLLER_TAGS: Record<string, { type: string; doc: string }> = {
   GVL_Visu_stManifest: { type: "ST_VisuManifest", doc: "the components this controller registers; where the gateway starts" },
   GVL_Visu_stMachine: { type: "ST_VisuMachine", doc: "run state, simulation mode and machine messages" },
 };
@@ -168,7 +190,6 @@ interface PlcExport {
   constantText(name: string): string | undefined;
   evaluate(expression: string): number;
   version: string;
-  protocol: number;
 }
 
 type Node = Record<string, unknown>;
@@ -218,7 +239,6 @@ function readExport(xml: string): PlcExport {
     constantText,
     evaluate,
     version: constant("VISU_GlobalConst.VISU_str_LIBRARY_VERSION").replace(/'/g, ""),
-    protocol: Number(constant("VISU_GlobalConst.VISU_un_PROTOCOL_VERSION")),
   };
 }
 
@@ -265,7 +285,8 @@ function stringDataType(length: number): string {
 
 const ATOMIC_RADIX: Record<string, string> = { LREAL: "Float", REAL: "Float" };
 
-function structDataType(name: string, members: Variable[], toLogix: (t: PlcType) => LogixType): string {
+/** A UDT as Studio 5000 exports it: its members, then the library's data types they use (`uses`). */
+function structDataType(name: string, members: Variable[], toLogix: (t: PlcType) => LogixType, uses: string[]): string {
   const lines: string[] = [];
   const attributes = `ExternalAccess="Read/Write"`;
   let host: { name: string; bits: number } | undefined;
@@ -286,11 +307,21 @@ function structDataType(name: string, members: Variable[], toLogix: (t: PlcType)
     const radix = dataType in ATOMIC_RADIX ? ATOMIC_RADIX[dataType] : /^U?[SDL]?INT$/.test(dataType) ? "Decimal" : "NullType";
     lines.push(member(`<Member Name="${m.name}" DataType="${dataType}" Dimension="${dimension}" Radix="${radix}" Hidden="false" ${attributes}`, m.doc));
   }
-  return `<DataType Name="${name}" Family="NoFamily" Class="User">\n<Members>\n${lines.join("\n")}\n</Members>\n</DataType>`;
+  return [
+    `<DataType Name="${name}" Family="NoFamily" Class="User">`,
+    "<Members>",
+    ...lines,
+    "</Members>",
+    ...dependencies(uses.map((t): [string, string] => ["DataType", t])),
+    "</DataType>",
+  ].join("\n");
 }
 
-/** An Add-On Instruction as Studio 5000 exports it: its parameters, local tags and ST routine `Logic`. */
-function aoiDataType(a: AoiDefinition, revision: string): string {
+/**
+ * An Add-On Instruction as Studio 5000 exports it: its parameters, local tags, ST routine `Logic` and dependencies, the
+ * AOIs it calls and the library's data types it declares (`types`). Only the export's target carries `Use="Target"`.
+ */
+function aoiDefinition(a: AoiDefinition, revision: string, target: boolean, types: string[]): string {
   const radix = (dataType: string) => (/^(REAL|LREAL)$/.test(dataType) ? "Float" : /^(BOOL|U?[SDL]?INT)$/.test(dataType) ? "Decimal" : "NullType");
   const system = (name: string, usage: string, text: string) =>
     `<Parameter Name="${name}" TagType="Base" DataType="BOOL" Usage="${usage}" Radix="Decimal" Required="false" Visible="false" ` +
@@ -311,9 +342,8 @@ function aoiDataType(a: AoiDefinition, revision: string): string {
     return l.description ? `${open}>\n${description(l.description)}</LocalTag>` : `${open}/>`;
   });
   const lines = a.lines.map((line, i) => `<Line Number="${i}">${cdata(line)}</Line>`);
-  const dependencies = a.dependencies.map((d) => `<Dependency Type="AddOnInstructionDefinition" Name="${d}"/>`);
   return [
-    `<AddOnInstructionDefinition Use="Context" Name="${a.name}" Revision="${revision}" ExecutePrescan="false" ExecutePostscan="false" ` +
+    `<AddOnInstructionDefinition${target ? ' Use="Target"' : ""} Name="${a.name}" Revision="${revision}" ExecutePrescan="false" ExecutePostscan="false" ` +
       `ExecuteEnableInFalse="false" SoftwareRevision="v33.00">`,
     description(a.description).trimEnd(),
     "<Parameters>",
@@ -325,9 +355,18 @@ function aoiDataType(a: AoiDefinition, revision: string): string {
     '<Routines>\n<Routine Name="Logic" Type="ST">\n<STContent>',
     ...lines,
     "</STContent>\n</Routine>\n</Routines>",
-    ...(dependencies.length > 0 ? ["<Dependencies>", ...dependencies, "</Dependencies>"] : []),
+    ...dependencies([
+      ...a.dependencies.map((d): [string, string] => ["AddOnInstructionDefinition", d]),
+      ...types.map((t): [string, string] => ["DataType", t]),
+    ]),
     "</AddOnInstructionDefinition>",
   ].join("\n");
+}
+
+/** A `Dependencies` element of [type, name] pairs; none without any. */
+function dependencies(list: [string, string][]): string[] {
+  if (list.length === 0) return [];
+  return ["<Dependencies>", ...list.map(([type, name]) => `<Dependency Type="${type}" Name="${name}"/>`), "</Dependencies>"];
 }
 
 function member(open: string, doc: string | undefined): string {
