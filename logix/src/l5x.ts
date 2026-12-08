@@ -39,12 +39,13 @@ export function generateLibrary(exportXml: string, aoiSources: AoiSource[]): L5x
   const toLogix = (type: PlcType): LogixType => {
     switch (type.kind) {
       case "atomic":
-        return { dataType: logixAtomic(type.name), dimension: 0 };
+        // Studio 5000 rejects LREAL on import: positions and dimensions are REALs in Logix.
+        return { dataType: type.name === "LREAL" ? "REAL" : type.name, dimension: 0 };
       case "string":
         return { dataType: stringType(type.length), dimension: 0 };
       case "derived": {
         const base = plc.enums.get(type.name);
-        return { dataType: base ? logixAtomic(base) : type.name, dimension: 0 };
+        return { dataType: base ?? type.name, dimension: 0 };
       }
       case "array": {
         const of = toLogix(type.of);
@@ -120,13 +121,6 @@ export interface L5xFile {
   aoi: string;
   l5x: string;
 }
-
-/**
- * Studio 5000 rejects LREAL and the unsigned types when it imports the AOI exports: positions and dimensions become
- * REALs, unsigned integers the signed type of their size (ids and counts stay far below its limit).
- */
-const LOGIX_ATOMIC: Record<string, string> = { LREAL: "REAL", USINT: "SINT", UINT: "INT", UDINT: "DINT", ULINT: "LINT" };
-const logixAtomic = (name: string) => LOGIX_ATOMIC[name] ?? name;
 
 /** The library's version as the export reports it, for the file name. */
 export function libraryVersion(exportXml: string): string {

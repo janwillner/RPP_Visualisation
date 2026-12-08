@@ -7,7 +7,7 @@
  *     types: Delta Cartesian
  *     description: Sets zone Zone (1-based) ...
  *     inout Manifest: ST_VisuManifest -- GVL_Visu_stManifest
- *     input Zone: INT -- [-] 1-based
+ *     input Zone: UINT -- [-] 1-based
  *     output Result: BOOL -- TRUE if set
  *     local i: DINT
  *     @*)
@@ -19,7 +19,7 @@
  * Placeholders: `{{Type}}`, `{{ComponentType}}` (its E_VisuComponentType value), `{{E_Enum.VALUE}}`, `{{CONSTANT}}`
  * (a GVL constant), `{{VERSION_MAJOR}}` / `MINOR` / `PATCH`; statements: `{{SET_STRING target 'text'}}` or
  * `{{SET_STRING target CONSTANT}}` (a string's characters and length), `{{TIMESTAMP target}}` on a line of its own
- * (the current time in ns since 2000 into a LINT; it declares its locals `Now` and `Epoch`) and the expression
+ * (the current time in ns since 2000 into a ULINT; it declares its locals `Now` and `Epoch`) and the expression
  * `{{INDEX_SLOT id}}` (the product index's first slot for an id). Lines between `//@if Type ...` and `//@end` are
  * kept only for those types. A local tag whose type is an AOI calls it: a dependency.
  */

@@ -17,8 +17,7 @@ same version. No XTS.
 - `pnpm --filter @rpp/logix generate` (`src/generate.ts`) writes the folder anew for the export's version.
 - `src/l5x.ts` (`generateLibrary`): from the component containers and the two tags it takes every structure they reach,
   in dependency order. Names stay the TwinCAT ones; enums become their base type (`UINT`); `LREAL` becomes `REAL`
-  and an unsigned integer the signed one of its size (`UDINT` → `DINT`; Studio 5000 rejects both on import; AOI
-  sources declare the Logix types too); `STRING(n)` becomes
+  (Studio 5000 rejects LREAL on import; AOI sources declare REAL too); `STRING(n)` becomes
   `VisuString<n>`; array capacities come from the GVL constants (Logix arrays are 0-based); consecutive BOOLs become
   bits of a hidden SINT as Studio 5000 exports them.
 - Containers `FB_Visu<Type>` (conveyor, delta, cartesian, vision, sensor, station) hold `vo_Visu`, the contract

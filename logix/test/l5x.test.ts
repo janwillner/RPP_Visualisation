@@ -105,7 +105,7 @@ describe("Syn_Visu L5X", () => {
 
   it("defines every data type in each file before a member uses it", () => {
     for (const e of exports) {
-      const defined = new Set<string>(["BIT", "SINT", "INT", "DINT", "LINT", "REAL"]);
+      const defined = new Set<string>(["BIT", "SINT", "INT", "DINT", "LINT", "USINT", "UINT", "UDINT", "ULINT", "REAL"]);
       for (const t of e.dataTypes) {
         for (const m of t.Members.Member) expect(defined, `${e.aoi}: ${t.Name}.${m.Name}`).toContain(m.DataType);
         defined.add(t.Name);
@@ -130,14 +130,6 @@ describe("Syn_Visu L5X", () => {
   it("holds no LREAL, which Studio 5000 rejects on import: TwinCAT's LREAL is a REAL", () => {
     for (const { aoi, l5x } of files) expect(l5x, aoi).not.toMatch(/DataType="LREAL"/);
     expect(byName.get("ST_VisuPose")?.Members.Member.find((m) => m.Name === "fX")?.DataType).toBe("REAL");
-  });
-
-  it("holds no unsigned type, which Studio 5000 rejects on import: each is the signed type of its size", () => {
-    for (const { aoi, l5x } of files) expect(l5x, aoi).not.toMatch(/DataType="U(S|D|L)?INT"/);
-    const member = (type: string, name: string) => byName.get(type)?.Members.Member.find((m) => m.Name === name)?.DataType;
-    expect(member("ST_VisuManifestEntry", "nId")).toBe("DINT"); // UDINT
-    expect(member("ST_VisuManifestEntry", "eType")).toBe("INT"); // an enum of base type UINT
-    expect(member("ST_VisuManifest", "nCount")).toBe("INT"); // UINT
   });
 
   it("sizes arrays by the library's limits", () => {
@@ -231,7 +223,7 @@ describe("Syn_Visu L5X Add-On Instructions", () => {
   });
 
   it("holds in each file every type and AOI its AOIs use, each before its use", () => {
-    const atomic = ["BOOL", "SINT", "INT", "DINT", "LINT", "REAL"];
+    const atomic = ["BOOL", "SINT", "INT", "DINT", "LINT", "USINT", "UINT", "UDINT", "ULINT", "REAL"];
     for (const e of exports) {
       const defined = new Set<string>([...atomic, ...e.dataTypes.map((t) => t.Name)]);
       for (const a of e.aois) {

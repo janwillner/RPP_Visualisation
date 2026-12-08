@@ -99,7 +99,7 @@
 </DataType>
 <DataType Name="ST_VisuZone" Family="NoFamily" Class="User">
 <Members>
-<Member Name="nConveyorId" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="nConveyorId" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[manifest id of the conveyor]]>
 </Description>
@@ -134,12 +134,12 @@
 </DataType>
 <DataType Name="ST_VisuBody" Family="NoFamily" Class="User">
 <Members>
-<Member Name="eShape" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="eShape" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[One solid a component is drawn from, so the visualisation needs no code of its own for it. It stands on its bottom face and extends along its local +Z.]]>
 </Description>
 </Member>
-<Member Name="eRole" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="eRole" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
 <Member Name="stPose" DataType="ST_VisuPose" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[bottom centre in the component's frame (from its stPose), not MCS]]>
@@ -192,13 +192,13 @@
 <![CDATA[MCS, the station's origin; its bodies are placed relative to it]]>
 </Description>
 </Member>
-<Member Name="nZoneCount" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="nZoneCount" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
 <Member Name="aZones" DataType="ST_VisuZone" Dimension="8" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[where it works on products]]>
 </Description>
 </Member>
-<Member Name="nBodyCount" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="nBodyCount" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
 <Member Name="aBodies" DataType="ST_VisuBody" Dimension="16" Radix="NullType" Hidden="false" ExternalAccess="Read/Write"/>
 <Member Name="stOriginShift" DataType="ST_VisuPosition" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
 <Description>
@@ -215,7 +215,7 @@
 </DataType>
 <DataType Name="ST_VisuStationState" Family="NoFamily" Class="User">
 <Members>
-<Member Name="nTimestamp" DataType="LINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="nTimestamp" DataType="ULINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[DC time of the writing cycle, ns since 2000-01-01 (set by _FB_VisuStation)]]>
 </Description>
@@ -256,12 +256,12 @@
 </DataType>
 <DataType Name="ST_VisuManifestEntry" Family="NoFamily" Class="User">
 <Members>
-<Member Name="nId" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="nId" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[unique within the manifest, > 0; used for all cross-references]]>
 </Description>
 </Member>
-<Member Name="eType" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="eType" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
 <Member Name="sName" DataType="VisuString80" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[display name]]>
@@ -280,17 +280,17 @@
 </DataType>
 <DataType Name="ST_VisuManifest" Family="NoFamily" Class="User">
 <Members>
-<Member Name="nProtocolVersion" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="nProtocolVersion" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[Discovery entry point. The application declares one instance at the fixed symbol GVL_Visu.stManifest; the gateway starts reading there.]]>
 </Description>
 </Member>
-<Member Name="nConfigVersion" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="nConfigVersion" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[Increment after any change to the manifest or to a component's stConfig.]]>
 </Description>
 </Member>
-<Member Name="nCount" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="nCount" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[entries [0..nCount-1] are evaluated]]>
 </Description>
@@ -325,7 +325,7 @@
 <![CDATA[tag path of this component, set by the application, e.g. 'Infeed1' or 'Program:Line1.Infeed1']]>
 </Description>
 </Member>
-<Member Name="m_nId" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="m_nId" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[manifest id given to Register, 0 before; written by the AOIs]]>
 </Description>
@@ -363,12 +363,12 @@
 <![CDATA[the application's GVL_Visu_stManifest]]>
 </Description>
 </Parameter>
-<Parameter Name="Zone" TagType="Base" DataType="INT" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Parameter Name="Zone" TagType="Base" DataType="UINT" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[[-] 1-based]]>
 </Description>
 </Parameter>
-<Parameter Name="ConveyorId" TagType="Base" DataType="DINT" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Parameter Name="ConveyorId" TagType="Base" DataType="UDINT" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[[-] manifest id of the conveyor]]>
 </Description>

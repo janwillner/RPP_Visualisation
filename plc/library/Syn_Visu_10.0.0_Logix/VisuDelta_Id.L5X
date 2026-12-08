@@ -180,7 +180,7 @@
 </DataType>
 <DataType Name="ST_VisuZone" Family="NoFamily" Class="User">
 <Members>
-<Member Name="nConveyorId" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="nConveyorId" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[manifest id of the conveyor]]>
 </Description>
@@ -273,13 +273,13 @@
 <![CDATA[optional box around the TCP, relative to it along the robot frame's axes]]>
 </Description>
 </Member>
-<Member Name="nZoneCount" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="nZoneCount" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
 <Member Name="aZones" DataType="ST_VisuZone" Dimension="8" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[pick and place zones]]>
 </Description>
 </Member>
-<Member Name="nFingerCount" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="nFingerCount" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[0 = no gripper definition]]>
 </Description>
@@ -325,7 +325,7 @@
 </DataType>
 <DataType Name="ST_VisuDeltaState" Family="NoFamily" Class="User">
 <Members>
-<Member Name="nTimestamp" DataType="LINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="nTimestamp" DataType="ULINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[DC time of the writing cycle, ns since 2000-01-01 (set by _FB_VisuDelta.m_SetTcp)]]>
 </Description>
@@ -387,7 +387,7 @@
 <![CDATA[tag path of this component, set by the application, e.g. 'Infeed1' or 'Program:Line1.Infeed1']]>
 </Description>
 </Member>
-<Member Name="m_nId" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="m_nId" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[manifest id given to Register, 0 before; written by the AOIs]]>
 </Description>
@@ -420,7 +420,7 @@
 <![CDATA[the component]]>
 </Description>
 </Parameter>
-<Parameter Name="Id" TagType="Base" DataType="DINT" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read Only">
+<Parameter Name="Id" TagType="Base" DataType="UDINT" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read Only">
 <Description>
 <![CDATA[[-] manifest id, 0 = not registered]]>
 </Description>

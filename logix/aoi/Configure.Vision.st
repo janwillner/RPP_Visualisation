@@ -9,7 +9,7 @@ output Result: BOOL -- TRUE if anything changed
 local SetBody: Visu{{Type}}_SetBody
 local Pose: ST_VisuPose
 local Distance: REAL
-local Before: DINT
+local Before: UDINT
 @*)
 // Housing 100 x 80 x 140 mm, lens 50 mm across and 60 mm long, as in TwinCAT.
 Before := Manifest.nConfigVersion;

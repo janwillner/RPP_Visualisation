@@ -1,13 +1,13 @@
 (*@
 types: Conveyor
 description: Adds a product at the current belt position; call SetBeltPosition first in the cycle, or give the belt position at the latch moment. A product arriving enters as DETECTED, naming the client that latched it; one a robot puts down enters as PLACED with that robot. Its previous state is the state it enters in; it enters unmarked.
-input Id: DINT -- [-] unique on this conveyor, > 0
+input Id: UDINT -- [-] unique on this conveyor, > 0
 inout LatchPose: ST_VisuPlanarPose -- conveyor coordinate system (from its origin shift), bottom centre at the latch moment
-input ProductType: DINT -- [-] id given to SetProductType
+input ProductType: UDINT -- [-] id given to SetProductType
 input LatchBeltPosition: REAL -- [mm] used only if UseLatchBeltPosition, else 0
 input UseLatchBeltPosition: BOOL -- 0: latch at the current belt position
-input State: INT -- E_VisuProductState: DETECTED for a product arriving, PLACED for a product put down by a robot
-input ClientId: DINT -- [-] manifest id of the client that latched it or put it down, 0 = none
+input State: UINT -- E_VisuProductState: DETECTED for a product arriving, PLACED for a product put down by a robot
+input ClientId: UDINT -- [-] manifest id of the client that latched it or put it down, 0 = none
 output Result: BOOL -- TRUE if added
 local Find: Visu{{Type}}_FindProduct
 local i: DINT

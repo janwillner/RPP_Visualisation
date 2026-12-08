@@ -7,7 +7,7 @@ output Result: BOOL -- TRUE if anything changed
 local SetBody: Visu{{Type}}_SetBody
 local Pose: ST_VisuPose
 local Length: REAL
-local Before: DINT
+local Before: UDINT
 @*)
 // Head 30 x 40 x 60 mm, beam 8 mm across, as in TwinCAT.
 Before := Manifest.nConfigVersion;

@@ -10,18 +10,18 @@
 </DataType>
 <DataType Name="ST_VisuMachineMessage" Family="NoFamily" Class="User">
 <Members>
-<Member Name="nId" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="nId" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[the application's number of the message, > 0, unique in the register]]>
 </Description>
 </Member>
-<Member Name="eSeverity" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="eSeverity" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
 <Member Name="sText" DataType="VisuString80" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[shown to the operator; empty shows 'Message <nId>']]>
 </Description>
 </Member>
-<Member Name="nTime" DataType="LINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="nTime" DataType="ULINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[[ns] DC time when the message appeared last (since 2000-01-01)]]>
 </Description>
@@ -32,7 +32,7 @@
 <![CDATA[FALSE: gone, kept until its place in the register is needed]]>
 </Description>
 </Member>
-<Member Name="nComponentId" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="nComponentId" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[manifest id of the component it is about, 0 = the whole machine]]>
 </Description>
@@ -44,7 +44,7 @@
 </DataType>
 <DataType Name="ST_VisuMachine" Family="NoFamily" Class="User">
 <Members>
-<Member Name="eRunState" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="eRunState" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
 <Member Name="sRunStateText" DataType="VisuString80" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[what the application says about its run state, e.g. why it is in a fault]]>
@@ -56,7 +56,7 @@
 <![CDATA[TRUE: the application runs without real hardware (simulation mode)]]>
 </Description>
 </Member>
-<Member Name="nMessageCount" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="nMessageCount" DataType="UINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[entries [0..nMessageCount-1] are listed]]>
 </Description>
@@ -90,7 +90,7 @@
 <![CDATA[the application's GVL_Visu_stMachine]]>
 </Description>
 </Parameter>
-<Parameter Name="Id" TagType="Base" DataType="DINT" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Parameter Name="Id" TagType="Base" DataType="UDINT" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[[-] the application's number of the message, > 0]]>
 </Description>
@@ -100,7 +100,7 @@
 <![CDATA[1 while the message is active]]>
 </Description>
 </Parameter>
-<Parameter Name="Severity" TagType="Base" DataType="INT" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Parameter Name="Severity" TagType="Base" DataType="UINT" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[E_VisuMessageSeverity: 0 INFO, 1 WARNING, 2 ERROR]]>
 </Description>
@@ -110,7 +110,7 @@
 <![CDATA[shown to the operator, empty = 'Message <id>']]>
 </Description>
 </Parameter>
-<Parameter Name="ComponentId" TagType="Base" DataType="DINT" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Parameter Name="ComponentId" TagType="Base" DataType="UDINT" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[[-] manifest id of the component it is about, 0 = the whole machine]]>
 </Description>
