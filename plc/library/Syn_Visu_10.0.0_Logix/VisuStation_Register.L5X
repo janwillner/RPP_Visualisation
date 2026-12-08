@@ -380,12 +380,12 @@
 </Parameter>
 </Parameters>
 <LocalTags>
-<LocalTag Name="Path" DataType="VisuString255" Radix="NullType" ExternalAccess="None">
+<LocalTag Name="Path" DataType="VisuString255" ExternalAccess="None">
 <Description>
 <![CDATA[sPath + '.vo_Visu']]>
 </Description>
 </LocalTag>
-<LocalTag Name="Suffix" DataType="VisuString15" Radix="NullType" ExternalAccess="None"/>
+<LocalTag Name="Suffix" DataType="VisuString15" ExternalAccess="None"/>
 <LocalTag Name="i" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
 <LocalTag Name="k" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
 <LocalTag Name="Found" DataType="BOOL" Radix="Decimal" ExternalAccess="None"/>

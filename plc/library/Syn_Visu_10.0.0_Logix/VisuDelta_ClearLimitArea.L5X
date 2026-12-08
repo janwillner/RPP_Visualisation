@@ -503,7 +503,7 @@
 </Parameter>
 </Parameters>
 <LocalTags>
-<LocalTag Name="Empty" DataType="ST_VisuLimitArea" Radix="NullType" ExternalAccess="None">
+<LocalTag Name="Empty" DataType="ST_VisuLimitArea" ExternalAccess="None">
 <Description>
 <![CDATA[never written: all zero]]>
 </Description>

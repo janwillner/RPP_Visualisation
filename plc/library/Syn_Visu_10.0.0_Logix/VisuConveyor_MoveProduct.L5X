@@ -480,7 +480,7 @@
 </Parameter>
 </Parameters>
 <LocalTags>
-<LocalTag Name="Find" DataType="VisuConveyor_FindProduct" Radix="NullType" ExternalAccess="None"/>
+<LocalTag Name="Find" DataType="VisuConveyor_FindProduct" ExternalAccess="None"/>
 <LocalTag Name="i" DataType="DINT" Radix="Decimal" ExternalAccess="None"/>
 <LocalTag Name="Now" DataType="LINT" Radix="Decimal" ExternalAccess="None">
 <Description>

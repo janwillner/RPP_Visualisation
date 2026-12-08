@@ -493,8 +493,8 @@
 </Parameter>
 </Parameters>
 <LocalTags>
-<LocalTag Name="SetBody" DataType="VisuSensor_SetBody" Radix="NullType" ExternalAccess="None"/>
-<LocalTag Name="Pose" DataType="ST_VisuPose" Radix="NullType" ExternalAccess="None"/>
+<LocalTag Name="SetBody" DataType="VisuSensor_SetBody" ExternalAccess="None"/>
+<LocalTag Name="Pose" DataType="ST_VisuPose" ExternalAccess="None"/>
 <LocalTag Name="Length" DataType="LREAL" Radix="Float" ExternalAccess="None"/>
 <LocalTag Name="Before" DataType="UDINT" Radix="Decimal" ExternalAccess="None"/>
 </LocalTags>

@@ -31,7 +31,7 @@ interface Aoi {
   Name: string;
   Use?: string;
   Parameters: { Parameter: { Name: string; DataType: string; Usage: string; Required: string }[] };
-  LocalTags?: { LocalTag: { Name: string; DataType: string }[] };
+  LocalTags?: { LocalTag: { Name: string; DataType: string; Radix?: string }[] };
   Routines: { Routine: { STContent: { Line: { "#text"?: string }[] } } };
   Dependencies?: { Dependency: { Type: string; Name: string }[] };
 }
@@ -253,6 +253,14 @@ describe("Syn_Visu L5X Add-On Instructions", () => {
       const first = a.Parameters.Parameter.find((p) => p.Name !== "EnableIn" && p.Name !== "EnableOut")!;
       const type = a.Name.slice(4, a.Name.indexOf("_"));
       expect(first, a.Name).toMatchObject({ Usage: "InOut", DataType: type === "Machine" ? "ST_VisuMachine" : `FB_Visu${type}` });
+    }
+  });
+
+  it("gives a local tag a radix only for an atomic type, as Studio 5000 exports them", () => {
+    // Studio 5000 rejects a radix on a structure ("failed to set the Radix property: invalid display style").
+    const atomic = /^(BOOL|U?[SDL]?INT|L?REAL)$/;
+    for (const a of aois) {
+      for (const t of a.LocalTags?.LocalTag ?? []) expect(t.Radix !== undefined, `${a.Name}.${t.Name}`).toBe(atomic.test(t.DataType));
     }
   });
 });
