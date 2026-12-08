@@ -2,13 +2,13 @@
 types: Cartesian
 description: Sets strokes and rail height; the pose (SetPose) is the axis origin X = Y = 0 with Z up. Result TRUE if anything changed.
 inout Manifest: ST_VisuManifest -- the application's GVL_Visu_stManifest
-input XMin: REAL -- [mm]
-input XMax: REAL -- [mm]
-input YMin: REAL -- [mm]
-input YMax: REAL -- [mm]
-input ZMin: REAL -- [mm]
-input ZMax: REAL -- [mm]
-input RailHeight: REAL -- [mm] top of the rails above the local origin
+input XMin: LREAL -- [mm]
+input XMax: LREAL -- [mm]
+input YMin: LREAL -- [mm]
+input YMax: LREAL -- [mm]
+input ZMin: LREAL -- [mm]
+input ZMax: LREAL -- [mm]
+input RailHeight: LREAL -- [mm] top of the rails above the local origin
 output Result: BOOL -- TRUE if anything changed
 @*)
 Result := Component.vo_Visu.stConfig.fXMin <> XMin OR Component.vo_Visu.stConfig.fXMax <> XMax

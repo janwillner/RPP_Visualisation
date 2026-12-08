@@ -28,32 +28,32 @@
 </DataType>
 <DataType Name="ST_VisuPose" Family="NoFamily" Class="User">
 <Members>
-<Member Name="fX" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fX" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
 </Member>
-<Member Name="fY" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fY" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
 </Member>
-<Member Name="fZ" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fZ" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
 </Member>
-<Member Name="fRx" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fRx" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[degrees]]>
 </Description>
 </Member>
-<Member Name="fRy" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fRy" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[degrees]]>
 </Description>
 </Member>
-<Member Name="fRz" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fRz" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[degrees]]>
 </Description>
@@ -62,17 +62,17 @@
 </DataType>
 <DataType Name="ST_VisuPosition" Family="NoFamily" Class="User">
 <Members>
-<Member Name="fX" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fX" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
 </Member>
-<Member Name="fY" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fY" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
 </Member>
-<Member Name="fZ" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fZ" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
@@ -81,22 +81,22 @@
 </DataType>
 <DataType Name="ST_VisuPlanarPose" Family="NoFamily" Class="User">
 <Members>
-<Member Name="fX" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fX" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
 </Member>
-<Member Name="fY" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fY" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
 </Member>
-<Member Name="fZ" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fZ" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
 </Member>
-<Member Name="fRz" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fRz" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[degrees]]>
 </Description>
@@ -123,32 +123,32 @@
 </DataType>
 <DataType Name="ST_VisuLimitArea" Family="NoFamily" Class="User">
 <Members>
-<Member Name="fXMin" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fXMin" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
 </Member>
-<Member Name="fXMax" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fXMax" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
 </Member>
-<Member Name="fYMin" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fYMin" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
 </Member>
-<Member Name="fYMax" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fYMax" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
 </Member>
-<Member Name="fZMin" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fZMin" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm relative to the base or the TCP (below it: negative)]]>
 </Description>
 </Member>
-<Member Name="fZMax" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fZMax" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm relative to the base or the TCP]]>
 </Description>
@@ -168,42 +168,42 @@
 <![CDATA[manifest id of the conveyor]]>
 </Description>
 </Member>
-<Member Name="fStart" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fStart" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm along the conveyor's local X (belt coordinates, not MCS)]]>
 </Description>
 </Member>
-<Member Name="fEnd" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fEnd" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm along the conveyor's local X]]>
 </Description>
 </Member>
-<Member Name="fAllocationOffset" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fAllocationOffset" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm before fEnd, against the conveying direction: the robot may allocate products in the zone only up to fEnd - fAllocationOffset, so it does not move out of the zone while approaching. 0 = no allocation limit.]]>
 </Description>
 </Member>
-<Member Name="fCcsOffset" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fCcsOffset" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm along the conveyor's local X, like fStart / fEnd: position of the robot's conveyor coordinate system (CCS) on this conveyor. Drawn as a solid line across the zone; may lie outside the zone, but on the belt.]]>
 </Description>
 </Member>
-<Member Name="fStartY" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fStartY" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm along the conveyor's local Y (from its origin, like the products' latch pose): the zone's sides across the belt, in any order. fStartY = fEndY = the whole belt width. Clipped to the belt when drawn.]]>
 </Description>
 </Member>
-<Member Name="fEndY" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="fEndY" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
 </Members>
 </DataType>
 <DataType Name="ST_VisuFinger" Family="NoFamily" Class="User">
 <Members>
-<Member Name="fDiameter" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fDiameter" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
 </Member>
-<Member Name="fHeight" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fHeight" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
@@ -253,37 +253,37 @@
 <![CDATA[which axes the robot has (set by m_SetKinematics)]]>
 </Description>
 </Member>
-<Member Name="fXMin" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fXMin" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm, X stroke]]>
 </Description>
 </Member>
-<Member Name="fXMax" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fXMax" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
 </Member>
-<Member Name="fYMin" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fYMin" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm, Y stroke]]>
 </Description>
 </Member>
-<Member Name="fYMax" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fYMax" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
 </Member>
-<Member Name="fZMin" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fZMin" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm, Z stroke]]>
 </Description>
 </Member>
-<Member Name="fZMax" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fZMax" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
 </Member>
-<Member Name="fRailHeight" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fRailHeight" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm, top of the rails above the local origin; the bridge sits on them]]>
 </Description>
@@ -331,17 +331,17 @@
 <![CDATA[DC time of the writing cycle, ns since 2000-01-01 (set by _FB_VisuCartesian)]]>
 </Description>
 </Member>
-<Member Name="fX" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fX" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm, actual value: the gripper flange]]>
 </Description>
 </Member>
-<Member Name="fY" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fY" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm, actual value]]>
 </Description>
 </Member>
-<Member Name="fZ" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fZ" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm, actual value]]>
 </Description>
@@ -495,32 +495,32 @@
 <![CDATA[the application's GVL_Visu_stManifest]]>
 </Description>
 </Parameter>
-<Parameter Name="XMin" TagType="Base" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Parameter Name="XMin" TagType="Base" DataType="LREAL" Usage="Input" Radix="Float" Required="true" Visible="true" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[[mm] in the robot frame]]>
 </Description>
 </Parameter>
-<Parameter Name="XMax" TagType="Base" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Parameter Name="XMax" TagType="Base" DataType="LREAL" Usage="Input" Radix="Float" Required="true" Visible="true" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[[mm]]]>
 </Description>
 </Parameter>
-<Parameter Name="YMin" TagType="Base" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Parameter Name="YMin" TagType="Base" DataType="LREAL" Usage="Input" Radix="Float" Required="true" Visible="true" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[[mm]]]>
 </Description>
 </Parameter>
-<Parameter Name="YMax" TagType="Base" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Parameter Name="YMax" TagType="Base" DataType="LREAL" Usage="Input" Radix="Float" Required="true" Visible="true" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[[mm]]]>
 </Description>
 </Parameter>
-<Parameter Name="ZMin" TagType="Base" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Parameter Name="ZMin" TagType="Base" DataType="LREAL" Usage="Input" Radix="Float" Required="true" Visible="true" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[[mm] (below: negative)]]>
 </Description>
 </Parameter>
-<Parameter Name="ZMax" TagType="Base" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Parameter Name="ZMax" TagType="Base" DataType="LREAL" Usage="Input" Radix="Float" Required="true" Visible="true" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[[mm]]]>
 </Description>

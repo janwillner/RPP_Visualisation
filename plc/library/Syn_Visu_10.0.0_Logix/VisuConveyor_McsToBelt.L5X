@@ -16,32 +16,32 @@
 </DataType>
 <DataType Name="ST_VisuPose" Family="NoFamily" Class="User">
 <Members>
-<Member Name="fX" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fX" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
 </Member>
-<Member Name="fY" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fY" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
 </Member>
-<Member Name="fZ" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fZ" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
 </Member>
-<Member Name="fRx" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fRx" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[degrees]]>
 </Description>
 </Member>
-<Member Name="fRy" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fRy" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[degrees]]>
 </Description>
 </Member>
-<Member Name="fRz" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fRz" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[degrees]]>
 </Description>
@@ -51,17 +51,17 @@
 <DataType Name="ST_VisuProductType" Family="NoFamily" Class="User">
 <Members>
 <Member Name="nId" DataType="UDINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
-<Member Name="fLength" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fLength" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm, along the conveying direction]]>
 </Description>
 </Member>
-<Member Name="fWidth" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fWidth" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
 </Member>
-<Member Name="fHeight" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fHeight" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
@@ -71,7 +71,7 @@
 <![CDATA[solid of the product]]>
 </Description>
 </Member>
-<Member Name="fCornerRadius" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fCornerRadius" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm, rounded vertical edges of a ROUNDED_BOX]]>
 </Description>
@@ -80,17 +80,17 @@
 </DataType>
 <DataType Name="ST_VisuPosition" Family="NoFamily" Class="User">
 <Members>
-<Member Name="fX" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fX" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
 </Member>
-<Member Name="fY" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fY" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
 </Member>
-<Member Name="fZ" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fZ" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
@@ -104,12 +104,12 @@
 <![CDATA[belt start on the belt surface; local +X = conveying direction]]>
 </Description>
 </Member>
-<Member Name="fLength" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fLength" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
 </Member>
-<Member Name="fWidth" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fWidth" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
@@ -136,22 +136,22 @@
 </DataType>
 <DataType Name="ST_VisuPlanarPose" Family="NoFamily" Class="User">
 <Members>
-<Member Name="fX" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fX" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
 </Member>
-<Member Name="fY" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fY" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
 </Member>
-<Member Name="fZ" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fZ" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[mm]]>
 </Description>
 </Member>
-<Member Name="fRz" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fRz" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[degrees]]>
 </Description>
@@ -172,7 +172,7 @@
 <![CDATA[conveyor coordinate system (stPose + stOriginShift), bottom centre at latch time]]>
 </Description>
 </Member>
-<Member Name="fLatchBeltPosition" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fLatchBeltPosition" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[conveyor fBeltPosition at latch time, mm]]>
 </Description>
@@ -238,7 +238,7 @@
 <![CDATA[DC time of the writing cycle, ns since 2000-01-01 (set by _FB_VisuConveyor)]]>
 </Description>
 </Member>
-<Member Name="fBeltPosition" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="fBeltPosition" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[continuous belt surface position, mm, no modulo (see _FB_VisuConveyor.m_SetModuloBeltPosition)]]>
 </Description>
@@ -316,7 +316,7 @@
 <![CDATA[the index is too small for the register: search linearly]]>
 </Description>
 </Member>
-<Member Name="m_fLastModuloPosition" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="m_fLastModuloPosition" DataType="LREAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[[mm] modulo position of the previous cycle]]>
 </Description>
@@ -367,20 +367,20 @@
 </Parameter>
 </Parameters>
 <LocalTags>
-<LocalTag Name="R" DataType="REAL" Dimensions="9" Radix="Float" ExternalAccess="None">
+<LocalTag Name="R" DataType="LREAL" Dimensions="9" Radix="Float" ExternalAccess="None">
 <Description>
 <![CDATA[[-] rotation of the conveyor's pose, row by row]]>
 </Description>
 </LocalTag>
-<LocalTag Name="Cx" DataType="REAL" Radix="Float" ExternalAccess="None"/>
-<LocalTag Name="Sx" DataType="REAL" Radix="Float" ExternalAccess="None"/>
-<LocalTag Name="Cy" DataType="REAL" Radix="Float" ExternalAccess="None"/>
-<LocalTag Name="Sy" DataType="REAL" Radix="Float" ExternalAccess="None"/>
-<LocalTag Name="Cz" DataType="REAL" Radix="Float" ExternalAccess="None"/>
-<LocalTag Name="Sz" DataType="REAL" Radix="Float" ExternalAccess="None"/>
-<LocalTag Name="X" DataType="REAL" Radix="Float" ExternalAccess="None"/>
-<LocalTag Name="Y" DataType="REAL" Radix="Float" ExternalAccess="None"/>
-<LocalTag Name="Z" DataType="REAL" Radix="Float" ExternalAccess="None"/>
+<LocalTag Name="Cx" DataType="LREAL" Radix="Float" ExternalAccess="None"/>
+<LocalTag Name="Sx" DataType="LREAL" Radix="Float" ExternalAccess="None"/>
+<LocalTag Name="Cy" DataType="LREAL" Radix="Float" ExternalAccess="None"/>
+<LocalTag Name="Sy" DataType="LREAL" Radix="Float" ExternalAccess="None"/>
+<LocalTag Name="Cz" DataType="LREAL" Radix="Float" ExternalAccess="None"/>
+<LocalTag Name="Sz" DataType="LREAL" Radix="Float" ExternalAccess="None"/>
+<LocalTag Name="X" DataType="LREAL" Radix="Float" ExternalAccess="None"/>
+<LocalTag Name="Y" DataType="LREAL" Radix="Float" ExternalAccess="None"/>
+<LocalTag Name="Z" DataType="LREAL" Radix="Float" ExternalAccess="None"/>
 </LocalTags>
 <Routines>
 <Routine Name="Logic" Type="ST">

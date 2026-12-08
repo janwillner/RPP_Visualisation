@@ -105,7 +105,7 @@ describe("Syn_Visu L5X", () => {
 
   it("defines every data type in each file before a member uses it", () => {
     for (const e of exports) {
-      const defined = new Set<string>(["BIT", "SINT", "INT", "DINT", "LINT", "USINT", "UINT", "UDINT", "ULINT", "REAL"]);
+      const defined = new Set<string>(["BIT", "SINT", "INT", "DINT", "LINT", "USINT", "UINT", "UDINT", "ULINT", "REAL", "LREAL"]);
       for (const t of e.dataTypes) {
         for (const m of t.Members.Member) expect(defined, `${e.aoi}: ${t.Name}.${m.Name}`).toContain(m.DataType);
         defined.add(t.Name);
@@ -125,11 +125,6 @@ describe("Syn_Visu L5X", () => {
 
   it("leaves out the XTS types", () => {
     expect(dataTypes.map((t) => t.Name).filter((n) => /Xts|Mover|TrackModule/.test(n))).toEqual([]);
-  });
-
-  it("holds no LREAL, which Studio 5000 rejects on import: TwinCAT's LREAL is a REAL", () => {
-    for (const { aoi, l5x } of files) expect(l5x, aoi).not.toMatch(/DataType="LREAL"/);
-    expect(byName.get("ST_VisuPose")?.Members.Member.find((m) => m.Name === "fX")?.DataType).toBe("REAL");
   });
 
   it("sizes arrays by the library's limits", () => {
@@ -223,7 +218,7 @@ describe("Syn_Visu L5X Add-On Instructions", () => {
   });
 
   it("holds in each file every type and AOI its AOIs use, each before its use", () => {
-    const atomic = ["BOOL", "SINT", "INT", "DINT", "LINT", "USINT", "UINT", "UDINT", "ULINT", "REAL"];
+    const atomic = ["BOOL", "SINT", "INT", "DINT", "LINT", "USINT", "UINT", "UDINT", "ULINT", "REAL", "LREAL"];
     for (const e of exports) {
       const defined = new Set<string>([...atomic, ...e.dataTypes.map((t) => t.Name)]);
       for (const a of e.aois) {

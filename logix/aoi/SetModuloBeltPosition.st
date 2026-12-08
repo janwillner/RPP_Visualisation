@@ -1,12 +1,12 @@
 (*@
 types: Conveyor
 description: Like SetBeltPosition, for a modulo axis: unwraps the position so the belt position stays continuous. Call once per cycle.
-input ModuloPosition: REAL -- [mm] in [0, ModuloPeriod)
-input ModuloPeriod: REAL -- [mm] <= 0 passes ModuloPosition through unchanged
+input ModuloPosition: LREAL -- [mm] in [0, ModuloPeriod)
+input ModuloPeriod: LREAL -- [mm] <= 0 passes ModuloPosition through unchanged
 input Reset: BOOL -- 1: restart the belt position at ModuloPosition
 output Result: BOOL -- always 1
-local Position: REAL
-local Delta: REAL
+local Position: LREAL
+local Delta: LREAL
 @*)
 IF Reset OR NOT Component.m_bModuloInitialised OR ModuloPeriod <= 0 THEN
     Position := ModuloPosition;

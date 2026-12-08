@@ -4,12 +4,12 @@ description: Sets zone Zone (1-based): a stretch of a conveyor that belongs to t
 inout Manifest: ST_VisuManifest -- the application's GVL_Visu_stManifest
 input Zone: UINT -- [-] 1-based
 input ConveyorId: UDINT -- [-] manifest id of the conveyor
-input StartX: REAL -- [mm] along the conveyor from its origin (belt coordinates, not MCS)
-input EndX: REAL -- [mm] along the conveyor from its origin
-input AllocationOffset: REAL -- [mm] before EndX up to which products may be allocated; 0 = no limit
-input CcsOffset: REAL -- [mm] along the conveyor from its origin: the component's conveyor coordinate system
-input StartY: REAL -- [mm] across the conveyor from its origin: one side of the zone
-input EndY: REAL -- [mm] the other side; = StartY for the whole belt width
+input StartX: LREAL -- [mm] along the conveyor from its origin (belt coordinates, not MCS)
+input EndX: LREAL -- [mm] along the conveyor from its origin
+input AllocationOffset: LREAL -- [mm] before EndX up to which products may be allocated; 0 = no limit
+input CcsOffset: LREAL -- [mm] along the conveyor from its origin: the component's conveyor coordinate system
+input StartY: LREAL -- [mm] across the conveyor from its origin: one side of the zone
+input EndY: LREAL -- [mm] the other side; = StartY for the whole belt width
 output Result: BOOL -- TRUE if set
 local i: DINT
 local Changed: BOOL

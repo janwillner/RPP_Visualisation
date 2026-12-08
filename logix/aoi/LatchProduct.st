@@ -4,7 +4,7 @@ description: Adds a product at the current belt position; call SetBeltPosition f
 input Id: UDINT -- [-] unique on this conveyor, > 0
 inout LatchPose: ST_VisuPlanarPose -- conveyor coordinate system (from its origin shift), bottom centre at the latch moment
 input ProductType: UDINT -- [-] id given to SetProductType
-input LatchBeltPosition: REAL -- [mm] used only if UseLatchBeltPosition, else 0
+input LatchBeltPosition: LREAL -- [mm] used only if UseLatchBeltPosition, else 0
 input UseLatchBeltPosition: BOOL -- 0: latch at the current belt position
 input State: UINT -- E_VisuProductState: DETECTED for a product arriving, PLACED for a product put down by a robot
 input ClientId: UDINT -- [-] manifest id of the client that latched it or put it down, 0 = none
