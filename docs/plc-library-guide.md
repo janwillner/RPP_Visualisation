@@ -794,6 +794,7 @@ marks a message appearing on the timeline; a click on a message about a componen
 | `m_Command()`, `m_AnswerCommand(vi_b_Accepted, vi_str_Reason)` | The waiting command (START, STOP, RESET; NONE while none waits) and your answer to it: you alone decide whether it is carried out |
 
 The Simulator writes a recipe or sends a command only while the machine reports simulation mode (`m_SetSimulation`).
+It offers Start, Stop and Reset in every run state: your `m_AnswerCommand` decides, and its reason is shown.
 
 The demo application (`Syn_Visu_Demo`) shows the whole wiring: its `P_VisuDemoMachine` declares the recipe of Infeed 1,
 Delta 1 and the product pattern, answers Start, Stop and Reset, ramps the belt and reports the run state and machine

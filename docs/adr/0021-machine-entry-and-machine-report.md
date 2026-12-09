@@ -44,5 +44,5 @@ So:
 ## Consequences
 
 - Recordings of protocol 21 still play (they hold no `machine`); a recording with machine reports needs this version.
-- The Simulator (#45) takes the run state and simulation mode from `SourceInfo.machine` to enable its commands, and the
-  gateway refuses writes while `simulation` is false (#43).
+- The Simulator (#45) takes the simulation mode from `SourceInfo.machine` to enable its commands, in every run state
+  (the application decides with its answer), and the gateway refuses writes while `simulation` is false (#43).
