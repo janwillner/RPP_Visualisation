@@ -11,7 +11,6 @@ import {
   type RecipeField,
   type RecipeFile,
   type RecipeValue,
-  type RunState,
   recipeProgramValue,
   writeBlockedReason,
 } from "@rpp/protocol";
@@ -160,13 +159,6 @@ type Values = Record<string, RecipeValue>;
 
 /** The machine commands, in the order the page shows them. */
 export const COMMANDS: readonly MachineCommandKind[] = ["start", "stop", "reset"];
-
-/** The run states in which a command makes sense; the application decides all the same. */
-const COMMAND_RUN_STATES: Record<MachineCommandKind, { states: readonly RunState[]; reason: string }> = {
-  start: { states: ["stopped"], reason: "The machine is not stopped." },
-  stop: { states: ["starting", "running"], reason: "The machine is not running." },
-  reset: { states: ["stopped", "fault"], reason: "Stop the machine first." },
-};
 
 /**
  * The fields that apply with these values (#49): a field without a visibility condition, or one whose condition's
@@ -536,12 +528,9 @@ export class Simulator {
       Object.entries(edits).every(([name, value]) => this.savedValues[s]?.[name] === value),
     );
     const blocked = this.blocked(sourceId);
+    // In every run state: the application decides with its answer whether it carries a command out.
     const commands = Object.fromEntries(
-      COMMANDS.map((c): [MachineCommandKind, CommandAvailability] => {
-        if (blocked) return [c, { enabled: false, reason: blocked }];
-        const { states, reason } = COMMAND_RUN_STATES[c];
-        return [c, states.includes(source!.machine!.runState) ? { enabled: true } : { enabled: false, reason }];
-      }),
+      COMMANDS.map((c): [MachineCommandKind, CommandAvailability] => [c, blocked ? { enabled: false, reason: blocked } : { enabled: true }]),
     ) as Record<MachineCommandKind, CommandAvailability>;
     return {
       sources,

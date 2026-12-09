@@ -48,12 +48,11 @@ async function openAtProgramValues(page: Page): Promise<void> {
   }
   await expect(runState(page)).toHaveText(/^(Starting|Running|Stopping|Stopped)/);
   if ((await runState(page).textContent())?.startsWith("Stopping")) await expect(runState(page)).toHaveText(/^Stopped/);
-  const start = page.getByRole("button", { name: "Start", exact: true });
-  if (await start.isEnabled()) await start.click();
+  if ((await runState(page).textContent())?.startsWith("Stopped")) await page.getByRole("button", { name: "Start", exact: true }).click();
   await expect(runState(page)).toHaveText(/^Running/, { timeout: 10_000 });
 }
 
-test("shows the demo's recipe grouped by component, its run state and the commands it takes now", async ({ page }) => {
+test("shows the demo's recipe grouped by component, its run state and its commands, which the demo decides on", async ({ page }) => {
   await openAtProgramValues(page);
   const legends = await recipe(page).locator("fieldset legend").allTextContents();
   expect(legends).toEqual(["Infeed 1", "Delta 1", "Machine"]);
@@ -62,10 +61,12 @@ test("shows the demo's recipe grouped by component, its run state and the comman
   await expect(recipe(page).getByLabel("Belt speed", { exact: true })).toHaveValue("150");
   await expect(recipe(page).getByLabel("Type mix")).toHaveValue("0");
   await expect(recipe(page).getByLabel("Feed")).toBeChecked();
-  // Running: it can be stopped, not started or reset.
-  await expect(page.getByRole("button", { name: "Start", exact: true })).toBeDisabled();
+  // Every command can be sent; the demo, running, rejects Start with its reason.
   await expect(page.getByRole("button", { name: "Stop", exact: true })).toBeEnabled();
-  await expect(page.getByRole("button", { name: "Reset", exact: true })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Reset", exact: true })).toBeEnabled();
+  await page.getByRole("button", { name: "Start", exact: true }).click();
+  await expect(page.locator(".toolbar")).toContainText("Start rejected: The machine is not stopped");
+  await expect(runState(page)).toHaveText(/^Running/);
 });
 
 test("shows only the fields of the chosen product pattern, labelled and described as the demo declares them", async ({ page }) => {

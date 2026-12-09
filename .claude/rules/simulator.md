@@ -26,8 +26,8 @@ the component faults. View state:
 - **Writing**: `writePlan` (the changed values, or `blocked` from `writeBlockedReason`, or errors in the form),
   `write` (only the changed values, on the active version), `resetRecipe`, `discardEdits`. `GatewayLive` follows the
   write; applied values stop being edits.
-- **Commands** (`commands`): Start while stopped, Stop while starting or running, Reset while stopped or in a fault,
-  all only when not blocked; `command` in the snapshot follows the answer (sent, accepted, rejected, failed).
+- **Commands** (`commands`): Start, Stop and Reset in every run state, only when not blocked: the application decides
+  with its answer; `command` in the snapshot follows the answer (sent, accepted, rejected, failed).
 - **Messages**: the shown source's active machine messages (with id and time) and the faults the 3D view reports for
   it (`setFaults`), each selecting its component.
 - **Recipe file** `<name>.rpp-sim.json` (`RecipeFileSchema`, format `rpp-sim`, values per source by group and field

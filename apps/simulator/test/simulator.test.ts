@@ -258,22 +258,13 @@ describe("Simulator: fields shown by their conditions, with the application's te
 });
 
 describe("Simulator: machine commands", () => {
-  const cases: [RunState, { start: boolean; stop: boolean; reset: boolean }][] = [
-    ["stopped", { start: true, stop: false, reset: true }],
-    ["starting", { start: false, stop: true, reset: false }],
-    ["running", { start: false, stop: true, reset: false }],
-    ["stopping", { start: false, stop: false, reset: false }],
-    ["fault", { start: false, stop: false, reset: true }],
-  ];
+  const cases: RunState[] = ["stopped", "starting", "running", "stopping", "fault"];
 
-  it.each(cases)("while %s enables %o", (runState, enabled) => {
+  it.each(cases)("while %s enables every command: the application decides whether it carries one out", (runState) => {
     const { live, sim } = simulator();
     live.machine(A, { runState });
     const c = sim.getSnapshot().commands;
-    expect({ start: c.start.enabled, stop: c.stop.enabled, reset: c.reset.enabled }).toEqual(enabled);
-    for (const kind of ["start", "stop", "reset"] as const) {
-      if (!c[kind].enabled) expect(c[kind].reason, kind).toBeTruthy();
-    }
+    expect([c.start, c.stop, c.reset]).toEqual([{ enabled: true }, { enabled: true }, { enabled: true }]);
   });
 
   it.each(cases)("while %s enables nothing without simulation mode, without write access or without a machine FB", (runState) => {
@@ -313,8 +304,10 @@ describe("Simulator: machine commands", () => {
 
   it("sends no command that is not enabled, and reports one the gateway refused", async () => {
     const { live, sim } = simulator();
+    live.machine(A, { simulation: false });
     await sim.command("stop");
     expect(live.commands).toEqual([]);
+    live.machine(A, { simulation: true });
     live.answer = () => ({ ok: false, error: "Not connected to the gateway." });
     await sim.command("start");
     expect(sim.getSnapshot().command).toEqual({ command: "start", state: "failed", message: "Not connected to the gateway." });
